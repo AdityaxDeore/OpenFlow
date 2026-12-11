@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTrackTopics, learningTracks, trackLibraryHref } from "@/lib/learning-tracks";
+import { getTrackTopics, learningTracks } from "@/lib/learning-tracks";
 import { isDrill } from "@/lib/catalog";
-import { TrackIcon } from "@/components/tracks/TrackGrid";
+import { TrackHero } from "@/components/tracks/TrackHero";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,14 +27,7 @@ export default async function TrackPage({ params }: Props) {
 
   return (
     <main className={`wrap track-page track-${track.slug}`}>
-      <Link className="back" href="/tracks">← All learning tracks</Link>
-      <section className="track-hero">
-        <span className="track-icon-box"><TrackIcon slug={track.slug} /></span>
-        <h1>{track.title}</h1>
-        <p>{track.description}</p>
-        <p>{topics.length} topics · {count} exercises</p>
-        <Link className="secondary" href={trackLibraryHref(track)}>Open filtered practice library →</Link>
-      </section>
+      <TrackHero track={track} topicCount={topics.length} exerciseCount={count} />
       <section aria-labelledby="topic-heading" className="learning-tracks">
         <h2 id="topic-heading">Explore topics</h2>
         {topics.length === 0 && <p>No exercises are available in this track yet.</p>}
