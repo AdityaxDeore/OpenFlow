@@ -283,5 +283,20 @@
     ],
     "answer": 0,
     "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way."
+  },
+  {
+    "id": "mixed-salt-concentration",
+    "track": "Aptitude",
+    "topic": "Mixtures & concentration",
+    "title": "Mix two salt solutions",
+    "prompt": "300 mL of a 12% salt solution (by volume) is mixed with 200 mL of a 27% salt solution (by volume). Assuming the volumes are additive, what is the concentration of salt in the mixture?",
+    "options": [
+      "15%",
+      "18%",
+      "19.5%",
+      "21%"
+    ],
+    "answer": 1,
+    "explanation": "Solute is conserved when the solutions are mixed: no salt is created or lost. The first solution contributes 12% of 300 mL = 36 mL of salt, and the second contributes 27% of 200 mL = 54 mL, giving 90 mL of salt in total. With additive volumes the mixture is 300 + 200 = 500 mL, so its concentration is 90 mL ÷ 500 mL × 100 = 18%. Averaging 12% and 27% directly would give 19.5%, but that ignores the unequal volumes."
   }
 ]
