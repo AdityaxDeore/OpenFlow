@@ -297,6 +297,6 @@
       "21%"
     ],
     "answer": 1,
-    "explanation": "Solute is conserved when the solutions are mixed: no salt is created or lost. The first solution is 12% salt by volume and the second is 27% salt by volume. With additive volumes the mixture concentration is (12% × 300 + 27% × 200) / (300 + 200) × 100 = 18%. Averaging 12% and 27% directly would give 19.5%, but that ignores the unequal volumes."
+    "explanation": "Solute is conserved when the solutions are mixed: no salt is created or lost. The first solution is 12% salt by volume and the second is 27% salt by volume. With additive volumes the mixture concentration is: 12% of 300 mL = 36 mL of salt, and 27% of 200 mL = 54 mL of salt. The total salt is 36 + 54 = 90 mL, and the total volume is 300 + 200 = 500 mL. Thus 90 mL / 500 mL = 18%. Averaging 12% and 27% directly would give 19.5%, but that ignores the unequal volumes."
   }
 ]
