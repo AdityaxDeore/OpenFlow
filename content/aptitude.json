@@ -289,7 +289,7 @@
     "track": "Aptitude",
     "topic": "Mixtures & concentration",
     "title": "Mix two salt solutions",
-    "prompt": "300 mL of a 12% salt solution (by volume) is mixed with 200 mL of a 27% salt solution (by volume). Assuming the volumes are additive, what is the concentration of salt in the mixture?",
+    "prompt": "300 mL of a 12% salt solution (by volume, idealized volume/volume mix) is mixed with 200 mL of a 27% salt solution (by volume, idealized volume/volume mix). Assuming the volumes are additive, what is the concentration of salt in the mixture?",
     "options": [
       "15%",
       "18%",
