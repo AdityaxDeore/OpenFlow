@@ -2,7 +2,7 @@
 
 **Learn by track. Practise by topic. Contribute to open source.**
 
-OpenFlow is a beginner-friendly, open-source learning platform for campus placements and technical interviews. Explore structured DSA, aptitude and computer science practice with **50 exercises**, timed assessments, study tools and optional personalized learning progress. Start without an account or API key.
+OpenFlow is a beginner-friendly, open-source learning platform for campus placements and technical interviews. Explore structured DSA, aptitude and computer science practice with **51 exercises**, timed assessments, study tools and optional personalized learning progress. Start without an account or API key.
 
 [Explore learning tracks](https://open-flow-sable.vercel.app/tracks) · [Study tools](https://open-flow-sable.vercel.app/study) · [Live practice library](https://open-flow-sable.vercel.app/dashboard) · [Run locally](#run-locally) · [Find a good first issue](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
 
