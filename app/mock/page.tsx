@@ -138,6 +138,9 @@ export default function Mock() {
   const score = questions.filter(
     (q) => session?.answers[q.id] === q.answer,
   ).length;
+  const answeredCount = questions.filter(
+    (q) => session?.answers[q.id] !== undefined,
+  ).length;
   return (
     <main className="wrap narrow">
       <h1>Placement mock</h1>
@@ -169,10 +172,39 @@ export default function Mock() {
               <button onClick={start}>Start another mock</button>
             </section>
           )}
+          <nav className="mock-nav" aria-label="Mock questions">
+            <ol>
+              {questions.map((q, index) => {
+                const answered = session.answers[q.id] !== undefined;
+                return (
+                  <li key={q.id}>
+                    <a
+                      href={`#mock-question-${index + 1}`}
+                      className={answered ? "mock-nav-link is-answered" : "mock-nav-link"}
+                    >
+                      {answered && <span aria-hidden="true">{"✓ "}</span>}
+                      {index + 1}
+                      <span className="mock-sr-only">
+                        {answered ? ", answered" : ", not answered"}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mock-nav-summary" aria-live="polite">
+              {answeredCount} of {questions.length} answered
+            </p>
+          </nav>
           {questions.map((q, index) => (
-            <section className="mock-item" key={q.id}>
-              <small>
-                {index + 1} of 6 · {q.topic}
+            <section
+              className="mock-item"
+              id={`mock-question-${index + 1}`}
+              key={q.id}
+            >
+              <small className="mock-question-meta">
+                <span className="mock-question-count">{index + 1} of 6</span>
+                <span>{q.topic}</span>
               </small>
               <h2>{q.title}</h2>
               <p>{q.prompt}</p>
@@ -180,7 +212,12 @@ export default function Mock() {
                 <fieldset>
                   <legend>Choose one answer</legend>
                   {q.options.map((option, i) => (
-                    <label key={option} className="option">
+                    <label
+                      key={option}
+                      className={
+                        session.answers[q.id] === i ? "option is-selected" : "option"
+                      }
+                    >
                       <input
                         type="radio"
                         name={q.id}
@@ -204,7 +241,10 @@ export default function Mock() {
             </section>
           ))}
           {active && (
-            <button onClick={() => save({ ...session, finished: true })}>
+            <button
+              className="mock-finish"
+              onClick={() => save({ ...session, finished: true })}
+            >
               Finish and review
             </button>
           )}

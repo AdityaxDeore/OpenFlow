@@ -22,14 +22,14 @@ export default function RootLayout({
             <Link className="brand" href="/">
               OpenFlow
             </Link>
-            <div>
+            <div className="top-links">
               <Link href="/tracks">Learn</Link>
               <Link href="/dashboard">Practice</Link>
               <Link href="/mock">Mock</Link>
               <Link href="/study">Study tools</Link>
               <AccountLink />
               <a href="https://github.com/ali0786mehdi/OpenFlow/blob/main/CONTRIBUTING.md">
-                Contribute ↗
+                Contribute <span aria-hidden="true">↗</span>
               </a>
             </div>
           </nav>

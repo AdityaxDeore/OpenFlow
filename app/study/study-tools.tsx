@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
+import LearningInsights from "@/components/study/LearningInsights";
 
 const storageKey = "openflow.study.bookmarks.v1";
 type Question = (typeof catalog)[number];
@@ -80,6 +81,7 @@ export default function StudyTools() {
     <h1>Study tools</h1>
     <p>Plan your next practice session and revisit saved exercises.</p>
     {warning && <p role="status">{warning} <button onClick={retryLoad}>Retry</button></p>}
+    <LearningInsights answers={answers} ready={ready} />
     <section className="feedback" aria-label="Daily challenge">
       <h2>Daily challenge</h2>
       {daily ? <p><Link href={"/practice/" + daily.id}>{daily.title}</Link> · {daily.track}</p> : <p>Loading today's challenge…</p>}
