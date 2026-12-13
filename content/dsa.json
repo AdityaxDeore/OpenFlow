@@ -348,6 +348,146 @@
     ]
   },
   {
+    "id": "course-prerequisite-cycle",
+    "track": "DSA",
+    "topic": "Graphs & BFS",
+    "title": "Can you complete every course?",
+    "level": "Medium",
+    "prompt": "Your department offers n courses numbered 0 through n − 1. Each pair [course, prerequisite] means you must finish prerequisite before course, so [2, 0] gives the directed edge 0 → 2. Return True if you can complete every course in some order, otherwise False. All IDs are valid. Repeated pairs express the same requirement, and a course that requires itself cannot be completed. There are 0 to 100,000 courses and 0 to 200,000 pairs. With no courses, return True.",
+    "hint": "Which courses can you take immediately? Keep a queue of those courses and a count of unmet prerequisites for each remaining course.",
+    "explanation": "Use Kahn’s topological sort. Start with every course of indegree zero, including isolated courses. When you finish a course, decrement the indegree of each course it unlocks. Enqueue a course exactly when its count reaches zero. Duplicate pairs add matching increments and decrements, so completing a prerequisite once clears all copies. If the queue empties early, every remaining course still depends on another remaining course. Following those dependencies must eventually revisit a course, proving a cycle. For example, with four courses and pairs [[1, 0], [2, 3], [3, 2]], you can finish 0 and 1, but 2 and 3 wait for each other.",
+    "complexity": "O(V + E) time and O(V + E) space for V courses and E input pairs, including duplicates. Each course enters the queue at most once. Each edge is stored once and scanned at most once. The adjacency lists hold V lists and E entries, and the queue and indegrees use O(V) space.",
+    "code": "from collections import deque\n\ndef solve(n, prerequisites):\n    dependents = [[] for _ in range(n)]\n    indegree = [0] * n\n    for course, prerequisite in prerequisites:\n        dependents[prerequisite].append(course)\n        indegree[course] += 1\n\n    ready = deque(i for i in range(n) if indegree[i] == 0)\n    completed = 0\n    while ready:\n        current = ready.popleft()\n        completed += 1\n        for course in dependents[current]:\n            indegree[course] -= 1\n            if indegree[course] == 0:\n                ready.append(course)\n    return completed == n",
+    "examples": [
+      [
+        [
+          4,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          5,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          4,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          []
+        ],
+        true
+      ],
+      [
+        [
+          1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          3,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        true
+      ]
+    ]
+  },
+  {
     "id": "study-sessions",
     "track": "DSA",
     "topic": "Dynamic programming",
@@ -775,6 +915,137 @@
           1
         ],
         false
+      ]
+    ]
+  },
+  {
+    "id": "prefix-sum-range-queries",
+    "track": "DSA",
+    "topic": "Arrays",
+    "title": "Sum multiple ranges with prefix sums",
+    "level": "Medium",
+    "prompt": "A campus library records its daily change in available books as an integer array, values. Returns add books and loans subtract them. For each query [left, right], find the net change from day left through day right, including both endpoints. Days are indexed from zero. Return the sums in query order, keeping repeated queries. There are at most 100,000 values and 100,000 queries. Each query satisfies 0 ≤ left ≤ right < len(values). If there are no queries, return [].",
+    "hint": "Imagine a running total written just before each day. Which two totals surround the days you want to include?",
+    "explanation": "Let prefix[i] be the sum of the first i values. Start with prefix[0] = 0 so ranges beginning on day 0 need no special case. For [left, right], prefix[right + 1] includes the last day. Subtract prefix[left] to remove exactly the days before left. For example, [5, -3, 2, -6] gives prefix sums [0, 5, 2, 4, -2]. The query [1, 3] returns -2 − 5 = -7. For a single day [2, 2], the difference is 4 − 2 = 2.",
+    "complexity": "O(n + q) time: build n + 1 prefix sums in one pass, then use one subtraction per query for q queries. O(n) auxiliary space for the prefix array, excluding the O(q) space for the returned answers.",
+    "code": "def solve(values, queries):\n    prefix = [0]\n    for value in values:\n        prefix.append(prefix[-1] + value)\n\n    return [prefix[right + 1] - prefix[left] for left, right in queries]",
+    "examples": [
+      [
+        [
+          [
+            5,
+            -3,
+            2,
+            -6
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        [
+          -7,
+          2,
+          -2
+        ]
+      ],
+      [
+        [
+          [
+            6,
+            0,
+            -6
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        [
+          0,
+          6,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            -4,
+            -2,
+            -8
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          -8,
+          -6
+        ]
+      ],
+      [
+        [
+          [
+            7
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          7
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            -1
+          ],
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [],
+          []
+        ],
+        []
+      ]
+    ]
+  },
+  {
     "id": "first-unique-character",
     "track": "DSA",
     "topic": "Strings",
@@ -859,6 +1130,114 @@
           1000000000
         ],
         1
+      ]
+    ]
+  },
+  {
+    "id": "next-warmer-day",
+    "track": "DSA",
+    "topic": "Stacks",
+    "title": "Find the next warmer day",
+    "level": "Medium",
+    "prompt": "A campus weather station records one integer temperature per day. Given 0 to 100,000 readings in chronological order, return a list of the same length. For each day, report how many days pass before the first strictly warmer reading. An equal reading does not count. Return 0 for a day if no warmer day follows it.",
+    "hint": "Keep a stack of day indices still waiting for a warmer reading. Which days can you resolve as soon as today’s reading arrives?",
+    "explanation": "Start with zero waits. Keep unresolved indices on a stack with temperatures in non-increasing order from bottom to top. When today is warmer than the top day, pop that index and record the difference in indices. This is its first warmer day because any earlier warmer reading would already have popped it. Stop at an equal or warmer reading: every day below it is at least as warm. Push today’s index. For [18, 18, 21], both 18s stay on the stack until 21 resolves them with waits of 2 and 1. Indices left at the end keep 0.",
+    "complexity": "O(n) time · O(n) auxiliary space. Each index is pushed once and popped at most once, so all pops together cost O(n), or O(1) amortized work per day.",
+    "code": "def solve(temperatures):\n    waits = [0] * len(temperatures)\n    pending = []\n    for day, temperature in enumerate(temperatures):\n        while pending and temperatures[pending[-1]] < temperature:\n            earlier = pending.pop()\n            waits[earlier] = day - earlier\n        pending.append(day)\n    return waits",
+    "examples": [
+      [
+        [
+          [
+            20,
+            17,
+            19,
+            19,
+            23,
+            18
+          ]
+        ],
+        [
+          4,
+          1,
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            18,
+            18,
+            21
+          ]
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            12,
+            9,
+            4,
+            -1
+          ]
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            -3,
+            -2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            8
+          ]
+        ],
+        [
+          0
+        ]
       ]
     ]
   }

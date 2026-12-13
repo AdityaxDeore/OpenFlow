@@ -21,16 +21,23 @@ export default function AccountPage() {
         options: { emailRedirectTo: window.location.origin + "/account" },
       });
       setMessage(error ? error.message : "Check your inbox and open the sign-in link in this browser.");
+    } catch {
+      setMessage("We couldn’t send the sign-in link. Please try again.");
     } finally { setBusy(false); }
   }
   async function provider(action: "github" | "logout") {
-    if (!auth) return;
+    if (!auth || busy) return;
     setBusy(true);
+    setMessage("");
     try {
       const { error } = action === "logout"
         ? await auth.auth.signOut({ scope: "local" })
         : await auth.auth.signInWithOAuth({ provider: "github", options: { redirectTo: window.location.origin + "/account" } });
       setMessage(error?.message ?? "");
+    } catch {
+      setMessage(action === "logout"
+        ? "We couldn’t sign you out. Please try again."
+        : "We couldn’t start GitHub sign-in. Please try again.");
     } finally { setBusy(false); }
   }
   return <main className="wrap narrow"><h1>{user ? "Your account" : "Sign in to OpenFlow"}</h1>
@@ -45,5 +52,5 @@ export default function AccountPage() {
       </form>
       {process.env.NEXT_PUBLIC_GITHUB_SIGN_IN === "true" && <button className="secondary" disabled={busy} onClick={() => provider("github")}>Continue with GitHub</button>}
       <p><Link href="/dashboard">Practice as a guest</Link></p>
-    </>}{message && <p role="status">{message}</p>}</main>;
+    </>}<p role="status" aria-atomic="true">{message}</p></main>;
 }

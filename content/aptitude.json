@@ -253,6 +253,8 @@
     ],
     "answer": 0,
     "explanation": "Convert the speed first: 72 km/h times 1000/3600 gives 20 m/s. Clearing the platform means the whole train must travel its own length plus the platform length, so 180 + 320 = 500 m. At 20 m/s that takes 500 / 20 = 25 s. Dividing only the platform length gives 16 s and only the train length gives 9 s, and neither covers both."
+  },
+  {
     "id": "successive-percentage-change",
     "track": "Aptitude",
     "topic": "Percentages",
