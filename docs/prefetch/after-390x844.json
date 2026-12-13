@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-12T06:50:53.364Z",
+  "base": "http://127.0.0.1:3100",
+  "node": "v26.12.1",
+  "caching": "fresh browser context and Network.setCacheDisabled per run",
+  "note": "Lab measurement from one machine and a local production build.",
+  "summary": {
+    "route": "/dashboard",
+    "viewport": "390x844",
+    "scroll": false,
+    "requests": 21,
+    "prefetchRequests": 4,
+    "prefetchBytes": 9254,
+    "jsBytes": 199302,
+    "transferredBytes": 215898
+  },
+  "samples": [
+    {
+      "requests": 21,
+      "prefetchRequests": 4,
+      "prefetchBytes": 9254,
+      "jsRequests": 15,
+      "jsBytes": 199302,
+      "transferredBytes": 215898,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study"
+      ]
+    },
+    {
+      "requests": 21,
+      "prefetchRequests": 4,
+      "prefetchBytes": 9254,
+      "jsRequests": 15,
+      "jsBytes": 199302,
+      "transferredBytes": 215898,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study"
+      ]
+    },
+    {
+      "requests": 21,
+      "prefetchRequests": 4,
+      "prefetchBytes": 9254,
+      "jsRequests": 15,
+      "jsBytes": 199302,
+      "transferredBytes": 215898,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study"
+      ]
+    }
+  ]
+}

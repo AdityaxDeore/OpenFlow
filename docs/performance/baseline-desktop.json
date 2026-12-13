@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-12-12T05:59:34.050Z",
+  "base": "http://127.0.0.1:3100",
+  "node": "v26.12.1",
+  "throttle": {
+    "cpuSlowdown": 1,
+    "network": "unthrottled"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "deviceScaleFactor": 1
+  },
+  "cache": "disabled through CDP Network.setCacheDisabled, fresh browser context per run",
+  "note": "Lab measurements from one machine; not real-user data.",
+  "results": [
+    {
+      "route": "/dashboard",
+      "url": "http://127.0.0.1:3100/dashboard",
+      "runs": 3,
+      "status": 200,
+      "median": {
+        "requests": 30,
+        "transferredBytes": 237630,
+        "jsRequests": 16,
+        "jsBytes": 201812,
+        "lcp": 216,
+        "cls": 0.0012,
+        "fcp": 216,
+        "ttfb": 37.7
+      },
+      "ranges": {
+        "jsBytes": [
+          201812,
+          201812
+        ],
+        "lcp": [
+          204,
+          508
+        ],
+        "cls": [
+          0.0012,
+          0.0012
+        ]
+      },
+      "largestScripts": [
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 54795
+        },
+        {
+          "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+          "bytes": 52279
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 47136
+        },
+        {
+          "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+          "bytes": 14756
+        },
+        {
+          "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+          "bytes": 11723
+        }
+      ],
+      "lcpElement": "h1",
+      "samples": [
+        {
+          "status": 200,
+          "requests": 30,
+          "transferredBytes": 237630,
+          "jsRequests": 16,
+          "jsBytes": 201812,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 508,
+          "lcpElement": "h1",
+          "cls": 0.0012182051539421082,
+          "fcp": 508,
+          "ttfb": 223.29999995231628
+        },
+        {
+          "status": 200,
+          "requests": 30,
+          "transferredBytes": 237630,
+          "jsRequests": 16,
+          "jsBytes": 201812,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 216,
+          "lcpElement": "h1",
+          "cls": 0.0012182051539421082,
+          "fcp": 216,
+          "ttfb": 37.699999928474426
+        },
+        {
+          "status": 200,
+          "requests": 30,
+          "transferredBytes": 237630,
+          "jsRequests": 16,
+          "jsBytes": 201812,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 204,
+          "lcpElement": "h1",
+          "cls": 0.0012182051539421082,
+          "fcp": 204,
+          "ttfb": 31.699999928474426
+        }
+      ]
+    },
+    {
+      "route": "/mock",
+      "url": "http://127.0.0.1:3100/mock",
+      "runs": 3,
+      "status": 200,
+      "median": {
+        "requests": 20,
+        "transferredBytes": 208440,
+        "jsRequests": 14,
+        "jsBytes": 196146,
+        "lcp": 104,
+        "cls": 0,
+        "fcp": 104,
+        "ttfb": 10.9
+      },
+      "ranges": {
+        "jsBytes": [
+          196146,
+          196146
+        ],
+        "lcp": [
+          100,
+          108
+        ],
+        "cls": [
+          0,
+          0
+        ]
+      },
+      "largestScripts": [
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 54795
+        },
+        {
+          "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+          "bytes": 52279
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 47136
+        },
+        {
+          "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+          "bytes": 14756
+        },
+        {
+          "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+          "bytes": 11723
+        }
+      ],
+      "lcpElement": "h1",
+      "samples": [
+        {
+          "status": 200,
+          "requests": 20,
+          "transferredBytes": 208440,
+          "jsRequests": 14,
+          "jsBytes": 196146,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 108,
+          "lcpElement": "h1",
+          "cls": 0,
+          "fcp": 108,
+          "ttfb": 11.399999976158142
+        },
+        {
+          "status": 200,
+          "requests": 20,
+          "transferredBytes": 208953,
+          "jsRequests": 14,
+          "jsBytes": 196146,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 100,
+          "lcpElement": "h1",
+          "cls": 0,
+          "fcp": 100,
+          "ttfb": 10.200000047683716
+        },
+        {
+          "status": 200,
+          "requests": 20,
+          "transferredBytes": 208440,
+          "jsRequests": 14,
+          "jsBytes": 196146,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 104,
+          "lcpElement": "h1",
+          "cls": 0,
+          "fcp": 104,
+          "ttfb": 10.900000095367432
+        }
+      ]
+    },
+    {
+      "route": "/practice/pair-budget",
+      "url": "http://127.0.0.1:3100/practice/pair-budget",
+      "runs": 3,
+      "status": 200,
+      "median": {
+        "requests": 23,
+        "transferredBytes": 216611,
+        "jsRequests": 15,
+        "jsBytes": 198667,
+        "lcp": 188,
+        "cls": 0,
+        "fcp": 188,
+        "ttfb": 9.7
+      },
+      "ranges": {
+        "jsBytes": [
+          198667,
+          198667
+        ],
+        "lcp": [
+          184,
+          192
+        ],
+        "cls": [
+          0,
+          0
+        ]
+      },
+      "largestScripts": [
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 54795
+        },
+        {
+          "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+          "bytes": 52279
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 47136
+        },
+        {
+          "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+          "bytes": 14756
+        },
+        {
+          "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+          "bytes": 11723
+        }
+      ],
+      "lcpElement": "h1",
+      "samples": [
+        {
+          "status": 200,
+          "requests": 23,
+          "transferredBytes": 216098,
+          "jsRequests": 15,
+          "jsBytes": 198667,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 192,
+          "lcpElement": "h1",
+          "cls": 0,
+          "fcp": 192,
+          "ttfb": 9.600000023841858
+        },
+        {
+          "status": 200,
+          "requests": 23,
+          "transferredBytes": 216611,
+          "jsRequests": 15,
+          "jsBytes": 198667,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 188,
+          "lcpElement": "h1",
+          "cls": 0,
+          "fcp": 188,
+          "ttfb": 10.100000023841858
+        },
+        {
+          "status": 200,
+          "requests": 23,
+          "transferredBytes": 216611,
+          "jsRequests": 15,
+          "jsBytes": 198667,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+              "bytes": 54795
+            },
+            {
+              "url": "/_next/static/chunks/943-13631f1b591d3838.js",
+              "bytes": 52279
+            },
+            {
+              "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+              "bytes": 47136
+            },
+            {
+              "url": "/_next/static/chunks/44530001-c66b9b85a9c859ed.js",
+              "bytes": 14756
+            },
+            {
+              "url": "/_next/static/chunks/960-6ccfc05aca5f3534.js",
+              "bytes": 11723
+            }
+          ],
+          "lcp": 184,
+          "lcpElement": "h1",
+          "cls": 0,
+          "fcp": 184,
+          "ttfb": 9.700000047683716
+        }
+      ]
+    }
+  ]
+}
