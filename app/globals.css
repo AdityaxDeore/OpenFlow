@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #0c1112;
-  --surface: #141c1e;
-  --line: #354144;
+  --bg: #0a0e11;
+  --surface: #12191e;
+  --line: #303a41;
   --ink: #f2f6f2;
   --muted: #adbcbd;
-  --accent: #b2f684;
+  --accent: #bcf788;
   --accent-soft: rgba(178, 246, 132, 0.12);
   --danger: #c96a6a;
   --danger-soft: rgba(201, 106, 106, 0.14);
@@ -78,16 +78,7 @@ header {
   font-weight: 850;
   font-size: 1.35rem;
   letter-spacing: -0.06em;
-  padding-inline: 0.35rem;
-}
-.brand::before {
-  content: "";
-  display: inline-block;
-  background: var(--accent);
-  width: 0.65rem;
-  height: 0.65rem;
-  margin-right: 0.48rem;
-  border-radius: 2px;
+  gap: .55rem;
 }
 /* Site header: keep every nav target at least 44px tall and let labels wrap as whole units. */
 .top-links {
@@ -102,8 +93,21 @@ header {
   border-radius: 0.35rem;
 }
 .top-links a {
-  padding-inline: 0.65rem;
+  padding-inline: .7rem;
+  font-size: .95rem;
+  font-weight: 550;
   white-space: nowrap;
+  color: var(--muted);
+}
+.top-links a:last-child {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  color: var(--ink);
+  gap: .4rem;
+}
+.top-links a:hover {
+  background: var(--surface);
+  color: var(--accent);
 }
 main {
   padding-block: clamp(2rem, 6vw, 5rem);
@@ -137,18 +141,10 @@ small {
 p {
   max-width: 68ch;
 }
-.intro {
-  padding-block: 1.4rem 3.8rem;
-}
-.intro h1 {
-  font-size: clamp(3.2rem, 8vw, 6.2rem);
-}
-.intro h1 span,
 .card strong,
 .clock span {
   color: var(--accent);
 }
-.intro p,
 .prompt {
   font-size: 1.18rem;
 }
@@ -385,15 +381,22 @@ th {
   }
   .top {
     font-size: 0.9rem;
+    position: relative;
     row-gap: 0.35rem;
     padding-block: 0.45rem;
   }
   .top-links {
     flex-basis: 100%;
-    gap: 0.6rem 0.5rem;
+    justify-content: space-between;
+  }
+  .top-links a:last-child {
+    position: absolute;
+    top: .45rem;
+    right: 0;
   }
   .top-links a {
-    padding-inline: 0.8rem;
+    padding-inline: .25rem;
+    font-size: .875rem;
   }
   .list a {
     gap: 0.4rem;
@@ -419,11 +422,35 @@ th {
 .track-cs-fundamentals { --track-accent: #86efac; }
 .track-icon-box { width: 3rem; height: 3rem; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: .65rem; color: var(--track-accent); background: var(--bg); flex-shrink: 0; }
 .track-icon { width: 1.65rem; height: 1.65rem; }
-.learning-card { gap: .75rem; min-width: 0; }
+.learning-tracks > h2 { margin-bottom: 1.25rem; }
+.learning-card {
+  gap: .65rem;
+  min-width: 0;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--track-accent) 6%, var(--surface)), var(--surface) 68%);
+}
+.track-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+.learning-card .track-icon-box {
+  background: color-mix(in srgb, var(--track-accent) 10%, var(--bg));
+  border-color: color-mix(in srgb, var(--track-accent) 20%, var(--bg));
+}
 .learning-card h3, .topic-card h3 { font-size: 1.3rem; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
-.learning-card p { margin: 0; }
-.learning-card strong { color: var(--track-accent); padding-top: .4rem; }
-.learning-card:hover { border-color: var(--track-accent); }
+.learning-card h3 { font-size: 1.18rem; letter-spacing: -.03em; }
+.learning-card p { margin: 0 0 .6rem; font-size: .95rem; }
+.learning-card small {
+  color: var(--track-accent);
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.learning-card:is(:hover, :focus-visible) { border-color: var(--track-accent); }
+.learning-card:is(:hover, :focus-visible) .track-card-top { color: var(--track-accent); }
 .track-hero { margin-bottom: 2.5rem; }
 .track-hero h1 { margin-top: .75rem; }
 .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
