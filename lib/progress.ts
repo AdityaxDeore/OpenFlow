@@ -3,14 +3,10 @@
 import { useEffect, useState } from "react";
 import { auth, useAccount } from "./account";
 import { catalog, isDrill } from "./catalog";
+import { isGuestProgressKey, readGuestAnswers, writeGuestAnswer } from "./guest-progress";
 
-const key = "openflow.practice.v1";
+const exerciseIds = catalog.map(question => question.id);
 type Answers = Record<string, number | true>;
-
-function readAnswers(): Answers {
-  const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
-  return validAnswers(saved);
-}
 
 function validAnswers(saved: unknown): Answers {
   const answers: Answers = {};
@@ -55,7 +51,8 @@ export function useProgress() {
     }
     function sync() {
       try {
-        setAnswers(readAnswers());
+        setAnswers(validAnswers(readGuestAnswers(localStorage, exerciseIds)));
+        setWarning("");
       } catch {
         setWarning("Saved progress is unavailable in this browser.");
       }
@@ -63,7 +60,7 @@ export function useProgress() {
     }
     sync();
     const onStorage = (e: StorageEvent) => {
-      if (!e.key || e.key === key) sync();
+      if (isGuestProgressKey(e.key)) sync();
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -89,19 +86,17 @@ export function useProgress() {
       setReady(true);
       return;
     }
-    let latest = answers;
     try {
-      latest = readAnswers();
+      writeGuestAnswer(localStorage, id, value);
+      setAnswers(validAnswers(readGuestAnswers(localStorage, exerciseIds)));
+      setWarning("");
     } catch {
-      /* Use this page's progress. */
-    }
-    const next = { ...latest };
-    if (value === undefined) delete next[id];
-    else next[id] = value;
-    setAnswers(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-    } catch {
+      setAnswers(previous => {
+        const next = { ...previous };
+        if (value === undefined) delete next[id];
+        else next[id] = value;
+        return next;
+      });
       setWarning(
         "Progress is available for this page only. Browser storage is unavailable.",
       );

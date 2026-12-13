@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { auth, useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
+import { readFilters, writeFilters, type Filters } from "@/lib/practice-filters";
 
 const searchIndex = catalog.map((question) => ({
   question,
@@ -16,12 +17,56 @@ const searchIndex = catalog.map((question) => ({
   ].join(" ").toLowerCase(),
 }));
 
-export default function Library({ initialTrack }: { initialTrack?: string }) {
+export default function Library({
+  initialTrack,
+  initialQuery,
+  initialMissed,
+}: {
+  initialTrack?: string;
+  initialQuery?: string;
+  initialMissed?: boolean;
+}) {
   const [track, setTrack] = useState(
     tracks.find((t) => t === initialTrack) ?? "All",
   );
-  const [search, setSearch] = useState("");
-  const [review, setReview] = useState(false);
+  const [search, setSearch] = useState(initialQuery ?? "");
+  const [review, setReview] = useState(initialMissed === true);
+
+  /**
+   * Mirror the filters into the address bar so a learner can copy the URL.
+   * replaceState keeps Back meaningful instead of adding one entry per keystroke;
+   * a track or missed-filter change is a deliberate navigation, so it gets an entry.
+   */
+  const commitFilters = useCallback((next: Filters, push: boolean) => {
+    if (typeof window === "undefined") return;
+    const { pathname, search, hash } = window.location;
+    const query = writeFilters(search, next);
+    const url = pathname + (query ? `?${query}` : "") + hash;
+    if (pathname + search + hash === url) return;
+    if (push) window.history.pushState(null, "", url);
+    else window.history.replaceState(null, "", url);
+  }, []);
+
+  // Back, forward and a shared link all land here. Only the missed-question flag
+  // travels, so the receiving browser still uses its own saved progress.
+  useEffect(() => {
+    const sync = () => {
+      const next = readFilters(new URLSearchParams(window.location.search));
+      setTrack(next.track);
+      setSearch(next.search);
+      setReview(next.review);
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  // A navigation that changes the server-rendered props without remounting this
+  // component still has to move the controls.
+  useEffect(() => {
+    setTrack(tracks.find((t) => t === initialTrack) ?? "All");
+    setSearch(initialQuery ?? "");
+    setReview(initialMissed === true);
+  }, [initialTrack, initialQuery, initialMissed]);
   const { user } = useAccount();
   const { answers, ready, warning, retryLoad } = useProgress();
   const status = (q: (typeof catalog)[number]) =>
@@ -62,7 +107,14 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
       <div className="filters">
         <label>
           Track
-          <select value={track} onChange={(e) => setTrack(e.target.value)}>
+          <select
+            value={track}
+            onChange={(e) => {
+              const nextTrack = e.target.value;
+              setTrack(nextTrack);
+              commitFilters({ track: nextTrack, search, review }, true);
+            }}
+          >
             {["All", ...tracks].map((t) => (
               <option key={t}>{t}</option>
             ))}
@@ -74,14 +126,23 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
             type="search"
             placeholder="Search title, topic, track or level"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              const nextSearch = e.target.value;
+              setSearch(nextSearch);
+              // One history entry per keystroke would make Back useless.
+              commitFilters({ track, search: nextSearch, review }, false);
+            }}
           />
         </label>
         <label className="inline">
           <input
             type="checkbox"
             checked={review}
-            onChange={(e) => setReview(e.target.checked)}
+            onChange={(e) => {
+              const nextReview = e.target.checked;
+              setReview(nextReview);
+              commitFilters({ track, search, review: nextReview }, true);
+            }}
           />{" "}
           Missed questions
         </label>
@@ -92,7 +153,10 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
       <ul className="list">
         {visible.map(({ question: q }) => (
           <li key={q.id}>
-            <Link href={`/practice/${q.id}`}>
+            {/* The list can hold every exercise in the bank, and an automatic
+                prefetch for each one that scrolls into view costs more than the
+                navigation it saves. Click and keyboard Enter still navigate. */}
+            <Link href={`/practice/${q.id}`} prefetch={false}>
               <div>
                 <small>
                   {q.track} / {q.topic}
@@ -108,7 +172,17 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
       {!visible.length && (
         <p>
           Try a different track or search term, or turn off the missed-question
-          filter.
+          filter.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setTrack("All");
+              setSearch("");
+              setReview(false);
+            }}
+          >
+            Clear filters
+          </button>
         </p>
       )}
     </main>

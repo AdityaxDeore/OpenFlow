@@ -133,5 +133,35 @@
     ],
     "answer": 1,
     "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B."
+  },
+  {
+    "id": "bst-inorder-traversal",
+    "track": "CS fundamentals",
+    "topic": "Data structures",
+    "title": "Inorder traversal of a binary search tree",
+    "prompt": "Insert 50, 30, 70, 20, 40 and 60 into an empty binary search tree in that order. The tree ends up with 50 at the root, 30 as its left child and 70 as its right child. Node 30 has 20 as its left child and 40 as its right child, and node 70 has 60 as its left child. Which order does an inorder traversal visit the nodes?",
+    "options": [
+      "20, 30, 40, 50, 60, 70",
+      "50, 30, 20, 40, 70, 60",
+      "20, 40, 30, 60, 70, 50",
+      "70, 60, 50, 40, 30, 20"
+    ],
+    "answer": 0,
+    "explanation": "An inorder traversal visits the left subtree, then the node, then the right subtree. From the root 50 it goes left into 30, then left again to 20, which gives 20, 30, 40. It then visits the root 50 and drops into the right subtree, taking 60 before 70. The preorder order would start at 50 and the postorder order would end at 50."
+  },
+  {
+    "id": "http-etag-revalidation",
+    "track": "CS fundamentals",
+    "topic": "Networks",
+    "title": "Revalidate a cached response with an ETag",
+    "prompt": "A browser keeps a cached copy of /dashboard together with the ETag \"v7\". On the next visit it sends a conditional GET carrying If-None-Match: \"v7\", and the resource on the server has not changed since. What does the server return, and what does the browser do with it?",
+    "options": [
+      "304 Not Modified with no message body, and the browser reuses the cached copy",
+      "200 OK with the full body, and the browser replaces the cached copy",
+      "304 Not Modified with the full body, and the browser replaces the cached copy",
+      "412 Precondition Failed, and the browser discards the cached copy"
+    ],
+    "answer": 0,
+    "explanation": "If-None-Match carries the ETag from the cached entry, so the server can tell the browser already holds this version. When nothing changed it answers 304 Not Modified with no message body, which saves re-sending the page, and the browser renders the cached representation. A 200 with the full body only happens once the resource changes. Sending 304 with a body contradicts the status, and 412 applies to a failed precondition such as If-Match, not to revalidation."
   }
 ]

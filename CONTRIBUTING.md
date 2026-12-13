@@ -58,9 +58,14 @@ Use content you have permission to publish under the repository license. Keep di
 
 ```sh
 python -m unittest discover -s tests
+node --test tests/guest-progress.test.mjs
 npm run typecheck
 npm run build
+npx playwright install chromium
+npm run test:filters
 ```
+
+The filter suite starts its own local server and uses Chromium in guest mode. It needs no account or Supabase credentials.
 
 Open the exercise, try the incorrect and correct answers where applicable, and reload the page to check progress. For interface changes, also check keyboard navigation and a narrow screen. Push your branch to your fork and open a pull request against `ali0786mehdi/OpenFlow:main`. Link the issue, explain the change and list the checks you ran.
 

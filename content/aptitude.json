@@ -238,5 +238,50 @@
     ],
     "answer": 0,
     "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily."
+  },
+  {
+    "id": "train-passes-platform",
+    "track": "Aptitude",
+    "topic": "Speed & distance",
+    "title": "Time for a train to clear a platform",
+    "prompt": "A train 180 m long travels at a constant 72 km/h and has to pass a platform 320 m long completely. How long does it take from the moment the engine reaches the platform until the last coach leaves it?",
+    "options": [
+      "25 s",
+      "16 s",
+      "9 s",
+      "50 s"
+    ],
+    "answer": 0,
+    "explanation": "Convert the speed first: 72 km/h times 1000/3600 gives 20 m/s. Clearing the platform means the whole train must travel its own length plus the platform length, so 180 + 320 = 500 m. At 20 m/s that takes 500 / 20 = 25 s. Dividing only the platform length gives 16 s and only the train length gives 9 s, and neither covers both."
+  },
+  {
+    "id": "successive-percentage-change",
+    "track": "Aptitude",
+    "topic": "Percentages",
+    "title": "Net change after a rise and a fall of the same percentage",
+    "prompt": "A quantity increases by 20% and then decreases by 20%. What is the net change?",
+    "options": [
+      "A 4% decrease",
+      "No net change",
+      "A 4 percentage point decrease",
+      "A 2% decrease"
+    ],
+    "answer": 0,
+    "explanation": "Start at 100. A 20% rise gives 120, and 20% of 120 is 24, so the fall lands on 96. The result is 4 below the start, which is a 4% decrease on the original 100. It is not a 4 percentage point change, because that phrase compares two rates on the same base, and it is not zero, because the rise and the fall act on different bases."
+  },
+  {
+    "id": "deadline-time-zone",
+    "track": "Aptitude",
+    "topic": "Time zones",
+    "title": "Submit before a deadline on the next calendar day",
+    "prompt": "An application closes at 23:30 on 15 December 2026 in New York, which is UTC-05:00. A candidate in Singapore, which is UTC+08:00, wants to submit well before the close. What is the deadline in Singapore time?",
+    "options": [
+      "16 December, 12:30",
+      "15 December, 12:30",
+      "16 December, 20:30",
+      "15 December, 20:30"
+    ],
+    "answer": 0,
+    "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way."
   }
 ]
