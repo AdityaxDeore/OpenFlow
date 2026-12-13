@@ -1,6 +1,6 @@
 # OpenFlow
 
-**Learn by track. Practise by topic. Contribute to open source.**
+OpenFlow helps students prepare for campus placement tests and technical interviews. Practice data structures and algorithms (DSA), aptitude, and CS fundamentals with **46 exercises** and an **eight-minute mock**. You can get started without an account or API key.
 
 OpenFlow is a beginner-friendly, open-source learning platform for campus placements and technical interviews. Explore structured DSA, aptitude and computer science practice with **52 exercises**, timed assessments, study tools and optional personalized learning progress. Start without an account or API key.
 
