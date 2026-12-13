@@ -1298,5 +1298,24 @@
         ]
       ]
     ]
-  }
+  },
+  {
+  "id": "second-largest-distinct",
+  "track": "DSA",
+  "topic": "Arrays",
+  "title": "Find the second largest distinct value",
+  "level": "Easy",
+  "prompt": "Given a list of integers, return the second largest distinct value. Return null when fewer than two distinct values exist. Duplicates count once, and values may be negative. Solve it in one pass without sorting.",
+  "hint": "Track the largest and second-largest distinct values seen so far.",
+  "explanation": "Scan once, keeping the top two distinct values. A value above the largest pushes the old largest down to second; a value strictly between them becomes the new second. Duplicates of the largest are ignored, so they never fill the second spot. If no second distinct value was seen, the answer is null.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(items):\n    first = float('-inf')\n    second = float('-inf')\n    for item in items:\n        if item > first:\n            second = first\n            first = item\n        elif first > item > second:\n            second = item\n    return second if second != float('-inf') else None",
+  "examples": [
+    [[[5, 2, 9, 9, 1]], 5],
+    [[[-3, -1, -7]], -3],
+    [[[4, 4, 4]], null],
+    [[[]], null]
+  ]
+}
+  
 ]
