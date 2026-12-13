@@ -24,40 +24,51 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
       <h1>{q.title}</h1>
       <p className="prompt">{q.prompt}</p>
       {isDrill(q) ? (
-        <>
-          <h2>Test cases</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Arguments (JSON)</th>
-                <th>Expected return</th>
-              </tr>
-            </thead>
-            <tbody>
-              {q.examples.map(([args, out], i) => (
-                <tr key={i}>
-                  <td>
-                    <code>{JSON.stringify(args)}</code>
-                  </td>
-                  <td>
-                    <code>{JSON.stringify(out)}</code>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <details>
+        <div className="drill-content">
+          <section className="drill-examples" aria-labelledby="drill-examples-heading">
+            <h2 id="drill-examples-heading">Test cases</h2>
+            <div className="drill-table-wrap" tabIndex={0} role="region" aria-label="Test cases">
+              <table className="drill-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Arguments (JSON)</th>
+                    <th scope="col">Expected return</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {q.examples.map(([args, out], i) => (
+                    <tr key={i}>
+                      <td>
+                        <code>{JSON.stringify(args)}</code>
+                      </td>
+                      <td>
+                        <code>{JSON.stringify(out)}</code>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <details className="drill-disclosure drill-hint">
             <summary>Hint</summary>
-            <p>{q.hint}</p>
+            <div className="drill-panel">
+              <p>{q.hint}</p>
+            </div>
           </details>
-          <details>
+
+          <details className="drill-disclosure drill-solution">
             <summary>Python solution and complexity</summary>
-            <p>{q.explanation}</p>
-            <pre>
-              <code>{q.code}</code>
-            </pre>
-            <p>{q.complexity}</p>
+            <div className="drill-panel">
+              <p>{q.explanation}</p>
+              <pre className="drill-code" tabIndex={0}>
+                <code>{q.code}</code>
+              </pre>
+              <p className="drill-complexity">{q.complexity}</p>
+            </div>
           </details>
+
           <p>
             Implement <code>solve</code> in your editor and check the examples
             before marking this exercise solved.
@@ -68,7 +79,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           >
             {saved ? "Undo self-solved" : "Mark self-solved"}
           </button>
-        </>
+        </div>
       ) : (
         <>
           <fieldset
