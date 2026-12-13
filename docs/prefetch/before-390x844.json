@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-12T06:45:31.520Z",
+  "base": "http://127.0.0.1:3100",
+  "node": "v26.12.1",
+  "caching": "fresh browser context and Network.setCacheDisabled per run",
+  "note": "Lab measurement from one machine and a local production build.",
+  "summary": {
+    "route": "/dashboard",
+    "viewport": "390x844",
+    "requests": 29,
+    "prefetchRequests": 11,
+    "prefetchBytes": 26080,
+    "jsBytes": 201812,
+    "transferredBytes": 235240
+  },
+  "samples": [
+    {
+      "requests": 29,
+      "prefetchRequests": 11,
+      "prefetchBytes": 26080,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 235240,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops"
+      ]
+    },
+    {
+      "requests": 29,
+      "prefetchRequests": 11,
+      "prefetchBytes": 26080,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 235240,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops"
+      ]
+    },
+    {
+      "requests": 29,
+      "prefetchRequests": 11,
+      "prefetchBytes": 26080,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 235240,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops"
+      ]
+    }
+  ]
+}

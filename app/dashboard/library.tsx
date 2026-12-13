@@ -153,7 +153,10 @@ export default function Library({
       <ul className="list">
         {visible.map(({ question: q }) => (
           <li key={q.id}>
-            <Link href={`/practice/${q.id}`}>
+            {/* The list can hold every exercise in the bank, and an automatic
+                prefetch for each one that scrolls into view costs more than the
+                navigation it saves. Click and keyboard Enter still navigate. */}
+            <Link href={`/practice/${q.id}`} prefetch={false}>
               <div>
                 <small>
                   {q.track} / {q.topic}
@@ -169,7 +172,17 @@ export default function Library({
       {!visible.length && (
         <p>
           Try a different track or search term, or turn off the missed-question
-          filter.
+          filter.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setTrack("All");
+              setSearch("");
+              setReview(false);
+            }}
+          >
+            Clear filters
+          </button>
         </p>
       )}
     </main>

@@ -240,6 +240,21 @@
     "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily."
   },
   {
+    "id": "train-passes-platform",
+    "track": "Aptitude",
+    "topic": "Speed & distance",
+    "title": "Time for a train to clear a platform",
+    "prompt": "A train 180 m long travels at a constant 72 km/h and has to pass a platform 320 m long completely. How long does it take from the moment the engine reaches the platform until the last coach leaves it?",
+    "options": [
+      "25 s",
+      "16 s",
+      "9 s",
+      "50 s"
+    ],
+    "answer": 0,
+    "explanation": "Convert the speed first: 72 km/h times 1000/3600 gives 20 m/s. Clearing the platform means the whole train must travel its own length plus the platform length, so 180 + 320 = 500 m. At 20 m/s that takes 500 / 20 = 25 s. Dividing only the platform length gives 16 s and only the train length gives 9 s, and neither covers both."
+  },
+  {
     "id": "successive-percentage-change",
     "track": "Aptitude",
     "topic": "Percentages",
@@ -253,6 +268,21 @@
     ],
     "answer": 0,
     "explanation": "Start at 100. A 20% rise gives 120, and 20% of 120 is 24, so the fall lands on 96. The result is 4 below the start, which is a 4% decrease on the original 100. It is not a 4 percentage point change, because that phrase compares two rates on the same base, and it is not zero, because the rise and the fall act on different bases."
+  },
+  {
+    "id": "compound-interest",
+    "track": "Aptitude",
+    "topic": "Compound interest",
+    "title": "Calculate compound interest",
+    "prompt": "A principal of ₹2,000 earns compound interest at 10% per annum, compounded annually for 2 years. What is the compound interest earned?",
+    "options": [
+      "₹400",
+      "₹420",
+      "₹2,400",
+      "₹2,420"
+    ],
+    "answer": 1,
+    "explanation": "The amount after 2 years is A = P(1 + r)^t = 2000(1 + 0.10)^2 = 2000 × 1.21 = ₹2,420. Compound interest is A − P = 2420 − 2000 = ₹420. (Simple interest would be ₹400, and the final amount with simple interest would be ₹2,400.)"
   },
   {
     "id": "deadline-time-zone",

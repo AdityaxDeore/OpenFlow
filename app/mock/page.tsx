@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { quizzes, type Quiz } from "@/lib/catalog";
 
 import { useAccount } from "@/lib/account";
@@ -53,29 +53,57 @@ function restore(key: string): Session | null {
   return s;
 }
 
+function remaining(end: number) {
+  return Math.max(0, Math.ceil((end - Date.now()) / 1000));
+}
+
+// Owns the ticking state so only this component re-renders while the clock
+// runs, and only when the displayed second changes. The absolute deadline
+// stays the source of truth.
+function Countdown({ end, onExpire }: { end: number; onExpire: () => void }) {
+  const [seconds, setSeconds] = useState(() => remaining(end));
+  useEffect(() => {
+    const clock = window.setInterval(() => {
+      if (Date.now() >= end) {
+        window.clearInterval(clock);
+        onExpire();
+        return;
+      }
+      setSeconds(remaining(end));
+    }, 250);
+    return () => window.clearInterval(clock);
+  }, [end, onExpire]);
+  return (
+    <div className="clock">
+      <strong>Time remaining</strong>{" "}
+      <span>
+        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+      </span>
+    </div>
+  );
+}
+
 export default function Mock() {
   const { user, loading } = useAccount();
   const key = user ? `openflow.mock.v1.${user.id}` : "openflow.mock.v1";
   const [session, setSession] = useState<Session | null>(null);
-  const [now, setNow] = useState(0);
+  const [expired, setExpired] = useState(false);
   const [ready, setReady] = useState(false);
   const [warning, setWarning] = useState("");
   useEffect(() => {
     if (loading) return;
+    let restored: Session | null = null;
     try {
-      setSession(restore(key));
+      restored = restore(key);
     } catch {
       setWarning("Session storage is unavailable or unreadable.");
     }
-    setNow(Date.now());
+    setSession(restored);
+    setExpired(restored !== null && Date.now() >= restored.end);
     setReady(true);
   }, [key, loading]);
-  const active = session !== null && !session.finished && now < session.end;
-  useEffect(() => {
-    if (!active) return;
-    const clock = window.setInterval(() => setNow(Date.now()), 250);
-    return () => window.clearInterval(clock);
-  }, [active]);
+  const active = session !== null && !session.finished && !expired;
+  const expire = useCallback(() => setExpired(true), []);
   function save(s: Session) {
     setSession(s);
     try {
@@ -86,7 +114,7 @@ export default function Mock() {
   }
   function start() {
     const time = Date.now();
-    setNow(time);
+    setExpired(false);
     save({
       ids: [
         ...draw(quizzes.filter((q) => q.track === "Aptitude")),
@@ -99,18 +127,19 @@ export default function Mock() {
   }
   function choose(id: string, value: number) {
     if (!session || session.finished) return;
-    const time = Date.now();
-    setNow(time);
-    if (time >= session.end) return;
+    if (Date.now() >= session.end) {
+      setExpired(true);
+      return;
+    }
     save({ ...session, answers: { ...session.answers, [id]: value } });
   }
   const questions =
     session?.ids.map((id) => quizzes.find((q) => q.id === id)!) ?? [];
-  const seconds = session
-    ? Math.max(0, Math.ceil((session.end - now) / 1000))
-    : 0;
   const score = questions.filter(
     (q) => session?.answers[q.id] === q.answer,
+  ).length;
+  const answeredCount = questions.filter(
+    (q) => session?.answers[q.id] !== undefined,
   ).length;
   return (
     <main className="wrap narrow">
@@ -130,13 +159,7 @@ export default function Mock() {
       ) : (
         <>
           {active ? (
-            <div className="clock">
-              <strong>Time remaining</strong>{" "}
-              <span>
-                {Math.floor(seconds / 60)}:
-                {String(seconds % 60).padStart(2, "0")}
-              </span>
-            </div>
+            <Countdown key={session.end} end={session.end} onExpire={expire} />
           ) : (
             <section className="feedback" aria-live="polite">
               <h2>
@@ -149,10 +172,39 @@ export default function Mock() {
               <button onClick={start}>Start another mock</button>
             </section>
           )}
+          <nav className="mock-nav" aria-label="Mock questions">
+            <ol>
+              {questions.map((q, index) => {
+                const answered = session.answers[q.id] !== undefined;
+                return (
+                  <li key={q.id}>
+                    <a
+                      href={`#mock-question-${index + 1}`}
+                      className={answered ? "mock-nav-link is-answered" : "mock-nav-link"}
+                    >
+                      {answered && <span aria-hidden="true">{"✓ "}</span>}
+                      {index + 1}
+                      <span className="mock-sr-only">
+                        {answered ? ", answered" : ", not answered"}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mock-nav-summary" aria-live="polite">
+              {answeredCount} of {questions.length} answered
+            </p>
+          </nav>
           {questions.map((q, index) => (
-            <section className="mock-item" key={q.id}>
-              <small>
-                {index + 1} of 6 · {q.topic}
+            <section
+              className="mock-item"
+              id={`mock-question-${index + 1}`}
+              key={q.id}
+            >
+              <small className="mock-question-meta">
+                <span className="mock-question-count">{index + 1} of 6</span>
+                <span>{q.topic}</span>
               </small>
               <h2>{q.title}</h2>
               <p>{q.prompt}</p>
@@ -160,7 +212,12 @@ export default function Mock() {
                 <fieldset>
                   <legend>Choose one answer</legend>
                   {q.options.map((option, i) => (
-                    <label key={option} className="option">
+                    <label
+                      key={option}
+                      className={
+                        session.answers[q.id] === i ? "option is-selected" : "option"
+                      }
+                    >
                       <input
                         type="radio"
                         name={q.id}
@@ -184,7 +241,10 @@ export default function Mock() {
             </section>
           ))}
           {active && (
-            <button onClick={() => save({ ...session, finished: true })}>
+            <button
+              className="mock-finish"
+              onClick={() => save({ ...session, finished: true })}
+            >
               Finish and review
             </button>
           )}

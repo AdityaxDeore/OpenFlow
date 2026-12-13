@@ -71,19 +71,31 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
         </>
       ) : (
         <>
-          <fieldset disabled={!ready || saved !== undefined}>
+          <fieldset
+            className="options"
+            disabled={!ready || saved !== undefined}
+          >
             <legend>Choose one answer</legend>
-            {q.options.map((option, i) => (
-              <label className="option" key={option}>
-                <input
-                  type="radio"
-                  name="answer"
-                  checked={(saved ?? choice) === i}
-                  onChange={() => setChoice(i)}
-                />
-                {option}
-              </label>
-            ))}
+            {q.options.map((option, i) => {
+              let state = "";
+              if (saved !== undefined) {
+                if (i === q.answer) state = " correct";
+                else if (i === saved) state = " incorrect";
+              } else if (choice === i) {
+                state = " selected";
+              }
+              return (
+                <label className={`option${state}`} key={option}>
+                  <input
+                    type="radio"
+                    name="answer"
+                    checked={(saved ?? choice) === i}
+                    onChange={() => setChoice(i)}
+                  />
+                  {option}
+                </label>
+              );
+            })}
           </fieldset>
           {saved === undefined ? (
             <button
@@ -93,7 +105,12 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
               Check answer
             </button>
           ) : (
-            <section aria-live="polite" className="feedback">
+            <section
+              aria-live="polite"
+              className={`feedback${
+                saved === q.answer ? " feedback-ok" : " feedback-review"
+              }`}
+            >
               <h2>{saved === q.answer ? "Correct" : "Review this question"}</h2>
               <strong>Answer · {q.options[q.answer]}</strong>
               <p>{q.explanation}</p>
