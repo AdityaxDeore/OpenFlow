@@ -555,3 +555,157 @@ th {
     width: 100%;
   }
 }
+
+/* Coding exercise examples, hints, and reference solutions (issue #139, scoped to coding drills). */
+.drill-content {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.drill-content > p,
+.drill-content > button {
+  margin: 0;
+  justify-self: start;
+}
+
+.drill-examples {
+  min-width: 0;
+}
+
+.drill-examples h2 {
+  margin-bottom: 0.75rem;
+}
+
+.drill-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.drill-table-wrap:focus-visible,
+.drill-code:focus-visible {
+  outline: 3px solid #ffd87f;
+  outline-offset: 2px;
+}
+
+.drill-table {
+  width: 100%;
+  min-width: 20rem;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+
+.drill-table th,
+.drill-table td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.drill-table thead th {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.drill-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.drill-table td code {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.drill-disclosure {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.drill-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  border-radius: 0.6rem;
+  list-style: none;
+}
+
+.drill-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.drill-disclosure summary::after {
+  content: "▸";
+  color: var(--muted);
+  font-size: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.drill-disclosure[open] summary::after {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.drill-panel {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.drill-panel p {
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.drill-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.drill-code {
+  max-width: 100%;
+  margin: 0 0 0.85rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.drill-complexity {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+@media (max-width: 650px) {
+  .drill-table th,
+  .drill-table td {
+    padding: 0.65rem 0.75rem;
+  }
+  .drill-disclosure summary,
+  .drill-panel {
+    padding-inline: 0.85rem;
+  }
+  .drill-code {
+    padding: 0.85rem;
+  }
+}
