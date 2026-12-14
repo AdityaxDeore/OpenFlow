@@ -283,5 +283,80 @@
     ],
     "answer": 0,
     "explanation": "The argument moves from 'strong test-takers could not explain their code' to 'so test the explaining instead', which only holds if the explaining is itself a relevant signal. Option 2 is a different claim: the passage never says the written test was unreliable, only that it missed something. Option 3 concerns candidate preference, which plays no part in Meridian's stated reasoning. Option 4 raises a real staffing question but the officers' objection is about headcount, not assessor training, so the passage does not depend on it."
+  },
+  {
+    "id": "train-passes-platform",
+    "track": "Aptitude",
+    "topic": "Speed & distance",
+    "title": "Time for a train to clear a platform",
+    "prompt": "A train 180 m long travels at a constant 72 km/h and has to pass a platform 320 m long completely. How long does it take from the moment the engine reaches the platform until the last coach leaves it?",
+    "options": [
+      "25 s",
+      "16 s",
+      "9 s",
+      "50 s"
+    ],
+    "answer": 0,
+    "explanation": "Convert the speed first: 72 km/h times 1000/3600 gives 20 m/s. Clearing the platform means the whole train must travel its own length plus the platform length, so 180 + 320 = 500 m. At 20 m/s that takes 500 / 20 = 25 s. Dividing only the platform length gives 16 s and only the train length gives 9 s, and neither covers both."
+  },
+  {
+    "id": "successive-percentage-change",
+    "track": "Aptitude",
+    "topic": "Percentages",
+    "title": "Net change after a rise and a fall of the same percentage",
+    "prompt": "A quantity increases by 20% and then decreases by 20%. What is the net change?",
+    "options": [
+      "A 4% decrease",
+      "No net change",
+      "A 4 percentage point decrease",
+      "A 2% decrease"
+    ],
+    "answer": 0,
+    "explanation": "Start at 100. A 20% rise gives 120, and 20% of 120 is 24, so the fall lands on 96. The result is 4 below the start, which is a 4% decrease on the original 100. It is not a 4 percentage point change, because that phrase compares two rates on the same base, and it is not zero, because the rise and the fall act on different bases."
+  },
+  {
+    "id": "compound-interest",
+    "track": "Aptitude",
+    "topic": "Compound interest",
+    "title": "Calculate compound interest",
+    "prompt": "A principal of ₹2,000 earns compound interest at 10% per annum, compounded annually for 2 years. What is the compound interest earned?",
+    "options": [
+      "₹400",
+      "₹420",
+      "₹2,400",
+      "₹2,420"
+    ],
+    "answer": 1,
+    "explanation": "The amount after 2 years is A = P(1 + r)^t = 2000(1 + 0.10)^2 = 2000 × 1.21 = ₹2,420. Compound interest is A − P = 2420 − 2000 = ₹420. (Simple interest would be ₹400, and the final amount with simple interest would be ₹2,400.)"
+  },
+  {
+    "id": "deadline-time-zone",
+    "track": "Aptitude",
+    "topic": "Time zones",
+    "title": "Submit before a deadline on the next calendar day",
+    "prompt": "An application closes at 23:30 on 15 December 2026 in New York, which is UTC-05:00. A candidate in Singapore, which is UTC+08:00, wants to submit well before the close. What is the deadline in Singapore time?",
+    "options": [
+      "16 December, 12:30",
+      "15 December, 12:30",
+      "16 December, 20:30",
+      "15 December, 20:30"
+    ],
+    "answer": 0,
+    "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way."
+  },
+  {
+    "id": "mixed-salt-concentration",
+    "track": "Aptitude",
+    "topic": "Mixtures & concentration",
+    "title": "Mix two salt solutions",
+    "prompt": "300 mL of a 12% salt solution (by volume, idealized volume/volume mix) is mixed with 200 mL of a 27% salt solution (by volume, idealized volume/volume mix). Assuming the volumes are additive, what is the concentration of salt in the mixture?",
+    "options": [
+      "15%",
+      "18%",
+      "19.5%",
+      "21%"
+    ],
+    "answer": 1,
+    "explanation": "Solute is conserved when the solutions are mixed: no salt is created or lost. The first solution is 12% salt by volume and the second is 27% salt by volume. With additive volumes the mixture concentration is: 12% of 300 mL = 36 mL of salt, and 27% of 200 mL = 54 mL of salt. The total salt is 36 + 54 = 90 mL, and the total volume is 300 + 200 = 500 mL. Thus 90 mL / 500 mL = 18%. Averaging 12% and 27% directly would give 19.5%, but that ignores the unequal volumes."
   }
 ]

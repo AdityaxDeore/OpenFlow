@@ -1,11 +1,14 @@
 :root {
   color-scheme: dark;
-  --bg: #0c1112;
-  --surface: #141c1e;
-  --line: #354144;
+  --bg: #0a0e11;
+  --surface: #12191e;
+  --line: #303a41;
   --ink: #f2f6f2;
   --muted: #adbcbd;
-  --accent: #b2f684;
+  --accent: #bcf788;
+  --accent-soft: rgba(178, 246, 132, 0.12);
+  --danger: #c96a6a;
+  --danger-soft: rgba(201, 106, 106, 0.14);
 }
 * {
   box-sizing: border-box;
@@ -41,7 +44,7 @@ header {
   border-bottom: 1px solid var(--line);
 }
 .top,
-.top div,
+.top-links,
 .strip,
 .filters,
 .list a,
@@ -75,15 +78,36 @@ header {
   font-weight: 850;
   font-size: 1.35rem;
   letter-spacing: -0.06em;
+  gap: .55rem;
 }
-.brand::before {
-  content: "";
-  display: inline-block;
-  background: var(--accent);
-  width: 0.65rem;
-  height: 0.65rem;
-  margin-right: 0.48rem;
-  border-radius: 2px;
+/* Site header: keep every nav target at least 44px tall and let labels wrap as whole units. */
+.top-links {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.top .brand,
+.top-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: 0.35rem;
+}
+.top-links a {
+  padding-inline: .7rem;
+  font-size: .95rem;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.top-links a:last-child {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  color: var(--ink);
+  gap: .4rem;
+}
+.top-links a:hover {
+  background: var(--surface);
+  color: var(--accent);
 }
 main {
   padding-block: clamp(2rem, 6vw, 5rem);
@@ -117,18 +141,10 @@ small {
 p {
   max-width: 68ch;
 }
-.intro {
-  padding-block: 1.4rem 3.8rem;
-}
-.intro h1 {
-  font-size: clamp(3.2rem, 8vw, 6.2rem);
-}
-.intro h1 span,
 .card strong,
 .clock span {
   color: var(--accent);
 }
-.intro p,
 .prompt {
   font-size: 1.18rem;
 }
@@ -268,6 +284,30 @@ footer {
   border-radius: 0.3rem;
   cursor: pointer;
 }
+/* Quiz answer options and feedback states (issue #138, scoped to /practice). */
+.options .option {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+}
+.options .option.selected,
+.options .option.correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.options .option.incorrect {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.feedback.feedback-ok {
+  border-color: var(--accent);
+}
+.feedback.feedback-review {
+  border-color: var(--line);
+}
 fieldset {
   border: 0;
   padding: 0;
@@ -318,10 +358,16 @@ th {
 .skip {
   position: absolute;
   left: -100vw;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
 }
 .skip:focus {
   left: 0.5rem;
   background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
   z-index: 2;
 }
 @media (max-width: 650px) {
@@ -333,11 +379,24 @@ th {
     align-items: stretch;
     flex-direction: column;
   }
-  .top div {
-    gap: 0.7rem;
-  }
   .top {
     font-size: 0.9rem;
+    position: relative;
+    row-gap: 0.35rem;
+    padding-block: 0.45rem;
+  }
+  .top-links {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  .top-links a:last-child {
+    position: absolute;
+    top: .45rem;
+    right: 0;
+  }
+  .top-links a {
+    padding-inline: .25rem;
+    font-size: .875rem;
   }
   .list a {
     gap: 0.4rem;
@@ -354,4 +413,326 @@ th {
 .personal > div { padding:1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:.8rem; }
 .personal h2 { font-size:1.25rem; }
 .signin { display:grid; gap:.75rem; max-width:25rem; margin:1.5rem 0; }
-.top div { flex-wrap:wrap; }
+
+/* Structured learning tracks: use the existing site tokens and focus styles. */
+.learning-tracks { margin-block: 1.5rem; }
+.learning-card, .track-page { --track-accent: var(--accent); }
+.track-dsa { --track-accent: #93c5fd; }
+.track-aptitude { --track-accent: #d8b4fe; }
+.track-cs-fundamentals { --track-accent: #86efac; }
+.track-icon-box { width: 3rem; height: 3rem; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: .65rem; color: var(--track-accent); background: var(--bg); flex-shrink: 0; }
+.track-icon { width: 1.65rem; height: 1.65rem; }
+.learning-tracks > h2 { margin-bottom: 1.25rem; }
+.learning-card {
+  gap: .65rem;
+  min-width: 0;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--track-accent) 6%, var(--surface)), var(--surface) 68%);
+}
+.track-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+.learning-card .track-icon-box {
+  background: color-mix(in srgb, var(--track-accent) 10%, var(--bg));
+  border-color: color-mix(in srgb, var(--track-accent) 20%, var(--bg));
+}
+.learning-card h3, .topic-card h3 { font-size: 1.3rem; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+.learning-card h3 { font-size: 1.18rem; letter-spacing: -.03em; }
+.learning-card p { margin: 0 0 .6rem; font-size: .95rem; }
+.learning-card small {
+  color: var(--track-accent);
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.learning-card:is(:hover, :focus-visible) { border-color: var(--track-accent); }
+.learning-card:is(:hover, :focus-visible) .track-card-top { color: var(--track-accent); }
+.track-hero { margin-bottom: 2.5rem; }
+.track-hero h1 { margin-top: .75rem; }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+.topic-card { min-width: 0; gap: .5rem; }
+.topic-exercises { list-style: none; padding: 0; margin: 0; }
+.topic-exercises li { border-top: 1px solid var(--line); padding-block: .7rem; overflow-wrap: anywhere; }
+.topic-exercises li:last-child { padding-bottom: 0; }
+.topic-exercises a { display: inline-block; }
+@media (max-width: 850px) { .learning-tracks .cards { grid-template-columns: 1fr; } }
+
+/* Mock question navigation: scoped to /mock via .mock-nav and .mock-item.
+   Presentation only: the sticky timer, answers and submission above are unchanged. */
+.mock-nav {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+.mock-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mock-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mock-nav-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mock-nav-link:focus-visible {
+  outline: 3px solid #ffd87f;
+  outline-offset: 2px;
+}
+.mock-nav-link.is-answered {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #12210c;
+}
+.mock-nav-link.is-answered:hover {
+  color: #12210c;
+}
+.mock-nav-summary {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.mock-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.mock-item {
+  scroll-margin-top: 6.5rem;
+}
+.mock-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mock-question-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.mock-item .option {
+  min-height: 2.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.5rem;
+}
+.mock-item .option:hover {
+  border-color: var(--accent);
+}
+.mock-item .option.is-selected {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 650;
+}
+.mock-item .option:has(input:focus-visible) {
+  outline: 3px solid #ffd87f;
+  outline-offset: 2px;
+}
+.mock-item .option input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+.mock-finish {
+  margin-top: 1.5rem;
+  min-height: 2.75rem;
+}
+@media (max-width: 650px) {
+  .mock-nav {
+    padding: 0.85rem;
+  }
+  .mock-finish {
+    width: 100%;
+  }
+}
+
+/* Coding exercise examples, hints, and reference solutions (issue #139, scoped to coding drills). */
+.drill-content {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.drill-content > p,
+.drill-content > button {
+  margin: 0;
+  justify-self: start;
+}
+
+.drill-examples {
+  min-width: 0;
+}
+
+.drill-examples h2 {
+  margin-bottom: 0.75rem;
+}
+
+.drill-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.drill-table-wrap:focus-visible,
+.drill-code:focus-visible {
+  outline: 3px solid #ffd87f;
+  outline-offset: 2px;
+}
+
+.drill-table {
+  width: 100%;
+  min-width: 20rem;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+
+.drill-table th,
+.drill-table td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.drill-table thead th {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.drill-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.drill-table td code {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.drill-disclosure {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.drill-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  border-radius: 0.6rem;
+  list-style: none;
+}
+
+.drill-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.drill-disclosure summary::after {
+  content: "▸";
+  color: var(--muted);
+  font-size: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.drill-disclosure[open] summary::after {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.drill-panel {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.drill-panel p {
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.drill-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.drill-code {
+  max-width: 100%;
+  margin: 0 0 0.85rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.drill-complexity {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+@media (max-width: 650px) {
+  .drill-table th,
+  .drill-table td {
+    padding: 0.65rem 0.75rem;
+  }
+  .drill-disclosure summary,
+  .drill-panel {
+    padding-inline: 0.85rem;
+  }
+  .drill-code {
+    padding: 0.85rem;
+  }
+}

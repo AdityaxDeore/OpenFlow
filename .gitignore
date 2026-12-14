@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # Python content tests
 __pycache__/
+
+/playwright-report/
+/test-results/
