@@ -1,97 +1,48 @@
 # OpenFlow
 
-OpenFlow is a beginner-friendly, open-source learning platform for campus placements and technical interviews. Explore structured DSA, aptitude and computer science practice with **55 exercises**, timed assessments, study tools and optional personalized learning progress. Start without an account or API key.
+[![Checks](https://github.com/ali0786mehdi/OpenFlow/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ali0786mehdi/OpenFlow/actions/workflows/checks.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-86efac)](LICENSE)
 
-[Explore learning tracks](https://open-flow-sable.vercel.app/tracks) · [Study tools](https://open-flow-sable.vercel.app/study) · [Live practice library](https://open-flow-sable.vercel.app/dashboard) · [Run locally](#run-locally) · [Find a good first issue](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
+**Learn by track. Practise by topic. Contribute to open source.**
 
-## Support OpenFlow
+OpenFlow is a free, open-source practice platform for campus placements and technical interviews. Solve a coding problem in your own editor, review a worked answer or take an eight-minute mock. You can start without an account or API key.
 
-- **Star the repository** if you find OpenFlow useful or enjoy contributing. Your support helps more students and first-time open-source contributors discover the project.
-- **Share OpenFlow with fellow learners and developers** who are looking for a welcoming place to practise their skills and begin their open-source journey.
-- **Explore our [good first issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)** and [contribution guide](CONTRIBUTING.md) to get involved. Every thoughtful contribution helps improve the learning experience for the community.
+[**Start practising**](https://open-flow-sable.vercel.app/dashboard) · [Take a mock](https://open-flow-sable.vercel.app/mock) · [Study tools](https://open-flow-sable.vercel.app/study) · [Run locally](#run-locally) · [Contribute](#contribute)
 
-Starring is entirely optional and is not a requirement for issue assignment or contribution review.
+## Choose a learning track
 
-## Structured learning tracks
+The [learning hub](https://open-flow-sable.vercel.app/tracks) groups **64 exercises** by topic. Open [DSA](https://open-flow-sable.vercel.app/tracks/dsa), [Aptitude](https://open-flow-sable.vercel.app/tracks/aptitude) or [CS fundamentals](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) to browse the exercises.
 
-The homepage now features three dedicated subject cards. Each subject page groups actual exercises by topic and computes counts dynamically from the catalog. The learning journey is **Home → Track → Topic group → Exercise → Review**.
+| Question bank | Exercises | How to practise | Try one |
+| --- | ---: | --- | --- |
+| [DSA](content/dsa.json) | 24 | Test your approach against examples, then compare it with the Python solution and complexity analysis. | [Schedule interviews in one room](https://open-flow-sable.vercel.app/practice/interview-room-bookings) |
+| [Aptitude](content/aptitude.json) | 24 | Work through quantitative, logical and verbal reasoning questions with step-by-step explanations. | [Calculate the overall offer rate](https://open-flow-sable.vercel.app/practice/funnel-pooled-rate) |
+| [CS fundamentals](content/cs.json) | 16 | Check your understanding of databases, operating systems, networking, OOP and Git. | [Keep unmatched applicants in a SQL join](https://open-flow-sable.vercel.app/practice/sql-join) |
 
-| Track | Exercises | What you do |
-| --- | ---: | --- |
-| [DSA](content/dsa.json) | 22 | Implement a solution in your editor, check the examples, then compare your approach and complexity with the Python reference. Topics include linked lists, binary search, graphs, heaps, dynamic programming, and greedy algorithms. |
-| [Aptitude](content/aptitude.json) | 21 | Solve quantitative, logical, and verbal questions. Check the worked answers for topics such as recruiting-funnel data interpretation, work rates, probability, and ordering. |
-| [CS fundamentals](content/cs.json) | 12 | Answer interview questions on SQL, databases, operating systems, networks, OOP, and Git. Each answer includes an explanation. |
+## Plan a practice session
 
-Counts above reflect the current question banks; the website calculates exercise and topic counts automatically. Explore the dedicated subject pages using the website navigation below.
+- **Have eight minutes?** [Start a mock](https://open-flow-sable.vercel.app/mock) with three aptitude and three CS questions. Review your score and each explanation when you finish or time runs out.
+- **Working on one topic?** Search the [practice library](https://open-flow-sable.vercel.app/dashboard) for `medium greedy`. Try [room scheduling](https://open-flow-sable.vercel.app/practice/interview-room-bookings) followed by [minimum-cost batch merging](https://open-flow-sable.vercel.app/practice/minimum-batch-merge-cost).
+- **Returning after a break?** Open [Study tools](https://open-flow-sable.vercel.app/study) and choose a daily mission of 3, 5 or 10 exercises. Missed quizzes come first, followed by new exercises across tracks. You can also bookmark exercises, try the daily challenge or export progress as JSON.
 
-## Platform features
+**Skill DNA** shows topic coverage and accuracy based on your latest saved quiz answers. You mark coding exercises as solved yourself. OpenFlow does not execute or grade your code.
 
-| Feature | Description |
+<details>
+<summary>Where is my progress saved?</summary>
+
+| Activity | Storage |
 | --- | --- |
-| Learning hub | Three subject cards, dedicated track pages and topic-wise exercise lists. |
-| DSA practice | Hints, examples, Python reference solutions and complexity analysis; self-reported completion. |
-| Aptitude and CS quizzes | Multiple-choice questions with worked explanations. |
-| Practice dashboard | Search, track filters, missed-question review and optional account progress. |
-| Timed mock | Six questions in eight minutes with answer review. |
-| Study tools | Daily challenge, recommended next exercises, completion summary, bookmarks and JSON progress export. |
-| Learner accounts | Optional email sign-in and configured GitHub OAuth; private synced practice answers. |
+| Guest practice | Tabs on the same site and browser profile share answers. Clearing site data removes them. |
+| Signed-in practice | When accounts are enabled, answers sync across devices. Guest answers stay separate. |
+| Mock assessment | Refreshing the same tab preserves the answers and original deadline for that learner. |
+| Bookmarks | Saved in the browser profile, including when signed in. |
 
-### Website navigation
+Guest answers are saved per exercise. If two tabs edit the same exercise, the last save wins. Older progress is read as a fallback until you update or clear that exercise.
 
-| Page | Route |
-| --- | --- |
-| Home | [`/`](https://open-flow-sable.vercel.app/) |
-| Learning hub | [`/tracks`](https://open-flow-sable.vercel.app/tracks) |
-| DSA | [`/tracks/dsa`](https://open-flow-sable.vercel.app/tracks/dsa) |
-| Aptitude | [`/tracks/aptitude`](https://open-flow-sable.vercel.app/tracks/aptitude) |
-| CS Fundamentals | [`/tracks/cs-fundamentals`](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) |
-| Practice | [`/dashboard`](https://open-flow-sable.vercel.app/dashboard) |
-| Mock | [`/mock`](https://open-flow-sable.vercel.app/mock) |
-| Study tools | [`/study`](https://open-flow-sable.vercel.app/study) |
-| Account | [`/account`](https://open-flow-sable.vercel.app/account) (when configured) |
-
-## Practice library and progress
-
-For greedy interview practice, start with [room scheduling](https://open-flow-sable.vercel.app/practice/interview-room-bookings), then try [minimum-cost batch merging](https://open-flow-sable.vercel.app/practice/minimum-batch-merge-cost).
-
-In `/dashboard`, combine search terms across title, topic, track, and DSA difficulty (for example, `medium greedy`) and use **Missed questions** to revisit incorrect quiz answers. DSA exercises are marked self-solved. Guest progress stays in the current browser. On deployments with accounts enabled, signed-in learners get a private dashboard, synced practice answers, and a next exercise for each track. Guest answers stay separate on shared computers. Timed mock attempts remain local to the current tab and learner.
-
-Guest tabs on the same origin share progress. Each exercise is saved separately so edits to different exercises survive concurrent writes. If two tabs edit the same exercise, the last saved value wins. Older saved progress is read as a fallback until that exercise is updated or cleared. Guest progress stays separate across browsers, profiles, and origins, and clearing site data removes it.
-
-For a timed attempt, open `/mock`. Each mock draws three aptitude questions and three CS questions. Refreshing the same tab preserves your answers and deadline. When you finish or time expires, review your score and the explanation for each answer.
-
-Study-tool bookmarks are stored locally in the browser profile and are not synced to accounts. Completion includes self-reported coding exercises; it does not predict placement success.
-
-## Technology and repository architecture
-
-| Layer | Technology |
-| --- | --- |
-| Frontend | Next.js 15, React 19, TypeScript |
-| Design | Responsive CSS, dark-theme tokens and inline SVG icons |
-| Curriculum | JSON question banks and catalog-driven topic grouping |
-| Optional accounts and progress | Supabase Auth, PostgreSQL and row-level security |
-| Testing | Python unittest, Node.js, TypeScript, Playwright, GitHub Actions |
-| Hosting | Vercel |
-
-```text
-app/
-  tracks/              Learning hub and subject routes
-  dashboard/           Practice library
-  practice/            Individual exercises
-  mock/                Timed assessments
-  study/               Study tools
-  account/             Optional sign-in
-components/tracks/     Shared learning cards and icons
-content/               DSA, aptitude and CS JSON banks
-lib/                   Catalog, topic grouping, auth and progress
-supabase/              Database migrations and ownership checks
-tests/                 Content, progress and browser tests
-.github/               Repository workflows
-```
+</details>
 
 ## Run locally
 
-Install Node.js 22 with npm, then run:
+Use **Node.js 22** and npm. Guest mode works without Supabase.
 
 ```sh
 git clone https://github.com/ali0786mehdi/OpenFlow.git
@@ -100,31 +51,41 @@ npm ci
 npm run dev
 ```
 
-Open the [local learning hub](http://localhost:3000/tracks) or [local practice library](http://localhost:3000/dashboard). For a first coding drill, try [Find a pair within the exact budget](http://localhost:3000/practice/pair-budget).
+Open [localhost:3000](http://localhost:3000) and try [Find a pair within the exact budget](http://localhost:3000/practice/pair-budget).
 
-## Enable learner accounts
+<details>
+<summary>Optional setup for email sign-in, GitHub OAuth and synced progress</summary>
 
 1. Create or select a Supabase project for OpenFlow. Apply [the practice answers migration](supabase/migrations/202612090001_practice_answers.sql) with the SQL editor or the Supabase CLI. It enables row-level security and restricts each learner to their own rows.
 2. Enable the Email provider and configure an email sender for public sign-ups. Set the Auth Site URL to your OpenFlow origin. Allow the exact callback URL `https://YOUR-OPENFLOW-DOMAIN/account`. For local development, also allow `http://localhost:3000/account`. Email sign-in links must be opened in the browser that requested them.
-3. Copy [.env.example](.env.example) to `.env.local` and set the project URL and **publishable** key. Add the same values to the OpenFlow Vercel project and rebuild. Keep secret and service-role keys out of frontend settings.
+3. Copy [.env.example](.env.example) to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add the same values to the OpenFlow Vercel project and rebuild. Keep secret and service-role keys out of frontend settings.
 4. For GitHub sign-in, configure a GitHub OAuth application using the callback URL displayed by Supabase, enable the GitHub provider there, then set `NEXT_PUBLIC_GITHUB_SIGN_IN=true` and rebuild.
 5. Visit `/account`, sign in, answer an exercise, and check the dashboard from a second device using the same account. On a test database run [the ownership checks](supabase/tests/owner_access.sql) to exercise guest and two-user permissions.
 
-## Winter of Code Social 2026
+</details>
 
-OpenFlow is an accepted WOCS project. [Register with Code Social](https://woc.codesocial.tech), then choose a [WOCS issue](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue+is%3Aopen+label%3Awocs). Use the [Code Social Discord](https://discord.gg/MSTNyRSPYW) and look for OpenFlow under `#find-a-project` for public project discussions.
+## Contribute
 
-Pick an open issue, check its assignee, comment with your approach and request assignment. Wait for maintainer assignment before implementation. The contribution guide covers forking, adding an exercise, and opening a pull request. [Good first issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
+[Good first issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22) · [All open issues](https://github.com/ali0786mehdi/OpenFlow/issues) · [Contribution guide](CONTRIBUTING.md)
 
-| If you enjoy… | Start here |
+1. **Request an issue.** Check the assignee and recent comments. Describe your approach and wait for assignment before starting.
+2. **Make a focused change.** Fork the repository and branch from the latest `main`. For a new exercise, preserve existing IDs and update both the total and track counts above.
+3. **Verify and submit.** Link your issue in the PR, list the checks you ran and explain any AI assistance. For UI changes, check keyboard navigation and a narrow screen.
+
+### Where to work
+
+OpenFlow uses Next.js 15, React 19 and TypeScript. Supabase provides optional authentication and PostgreSQL storage.
+
+| Task | Start here |
 | --- | --- |
-| Writing questions and explanations | Add an original exercise to a [question bank](content/). Include a boundary case for DSA or four distinct options and a worked answer for a quiz. |
-| Frontend development | Improve the [practice library](app/dashboard/library.tsx) or the [timed mock](app/mock/page.tsx). The app uses Next.js, React, and TypeScript. |
-| Testing | Extend the [Python content checks](tests/test_content.py), which validate question entries and run DSA reference solutions against their published examples. |
+| Write an exercise | [Question banks](content/) and [catalog](lib/catalog.ts) |
+| Improve the learning experience | [Track components](components/tracks/), [practice library](app/dashboard/library.tsx) and [timed mock](app/mock/page.tsx) |
+| Work on study tools | [Study page](app/study/study-tools.tsx) and [recommendation logic](lib/learning-insights.ts) |
+| Understand the codebase | [Architecture](docs/ARCHITECTURE.md), [migration plan](docs/MIGRATION.md) and [performance notes](docs/PERFORMANCE.md) |
 
 ### Check a contribution
 
-With Node.js 22, npm and Python 3 installed, run these checks from the repository root. See CONTRIBUTING.md for the full verification workflow. Browser tests run in guest mode without Supabase credentials.
+After `npm ci`, run these commands from the repository root with Python 3 and Node.js 22. The Playwright suite starts its own server in guest mode.
 
 ```sh
 python -m unittest discover -s tests
@@ -135,38 +96,15 @@ npx playwright install chromium
 npm run test:filters
 ```
 
-## Roadmap
+The [catalog tests](tests/test_content.py) check exercise IDs, reference examples and README counts. If another content PR merges first, sync with `main` and run the checks again.
 
-### Available now
+### Winter of Code Social 2026
 
-- Structured learning tracks and topic groups ([#81](https://github.com/ali0786mehdi/OpenFlow/pull/81)).
-- Practice dashboard, timed mocks, optional accounts and study tools.
+[Register for WOCS](https://woc.codesocial.tech) to qualify for points. Browse [WOCS issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aopen+is%3Aissue+label%3Awocs) and follow the same assignment process. For questions, join the [Code Social Discord](https://discord.gg/MSTNyRSPYW) and open the [OpenFlow discussion](https://discord.com/channels/1049667734025289729/1581745472291217529) under `#find-a-project`.
 
-### Current contributor priorities
+## The people behind OpenFlow
 
-- [#82 — Polish the three main learning cards](https://github.com/ali0786mehdi/OpenFlow/issues/82).
-- [#83 — Improve topic cards and exercise lists](https://github.com/ali0786mehdi/OpenFlow/issues/83).
-- [#84 — Refine track headers and navigation](https://github.com/ali0786mehdi/OpenFlow/issues/84).
-- [#6 — SQL query-writing exercises](https://github.com/ali0786mehdi/OpenFlow/issues/6).
-- Expand original exercises, including backtracking and longer verbal reasoning sets.
-
-### Planned direction
-
-- Dedicated topic lessons with concepts, worked examples and practice.
-- Progressive beginner-to-advanced learning paths.
-- Modular content folders while preserving existing exercise IDs.
-- Topic-level progress, achievements and daily learning streaks.
-- Coding assessments with language-specific test cases.
-
-Planned milestones are not shipped features.
-
-## The People Behind OpenFlow
-
-<p align="center">
-  <b>Built by contributors. Driven by curiosity. Open to everyone.</b>
-</p>
-
-Every contribution makes OpenFlow a better learning platform for the next developer.
+Thanks to everyone who writes exercises, tests solutions, improves accessibility and reviews contributions.
 
 <p align="center">
   <a href="https://github.com/ali0786mehdi/OpenFlow/graphs/contributors">
@@ -176,25 +114,18 @@ Every contribution makes OpenFlow a better learning platform for the next develo
 
 <p align="center">
   <a href="https://github.com/Adonaaai">@Adonaaai</a> ·
+  <a href="https://github.com/flaviomartil">@flaviomartil</a> ·
   <a href="https://github.com/KLATBOSS">@KLATBOSS</a> ·
+  <a href="https://github.com/likhitha827">@likhitha827</a> ·
   <a href="https://github.com/Nandaninaulaa">@Nandaninaulaa</a> ·
+  <a href="https://github.com/ShubhiySharma">@ShubhiySharma</a> ·
   <a href="https://github.com/Siddharth-AI">@Siddharth-AI</a> ·
   <a href="https://github.com/suirindo">@suirindo</a> ·
   <a href="https://github.com/YUCAVALCANTE">@YUCAVALCANTE</a>
 </p>
 
-The names above recognize community members with merged pull requests at the time of this update. Explore the contributor graph for ongoing contributions.
+[Meet all contributors](https://github.com/ali0786mehdi/OpenFlow/graphs/contributors) · [Report a problem](https://github.com/ali0786mehdi/OpenFlow/issues/new)
 
-<p align="center">
-  <b>Your next contribution starts here.</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ali0786mehdi/OpenFlow/issues">Explore Open Issues</a>
-  ·
-  <a href="./CONTRIBUTING.md">Contribution Guide</a>
-  ·
-  <a href="https://github.com/ali0786mehdi/OpenFlow/graphs/contributors">Meet Our Contributors</a>
-</p>
+If OpenFlow helped you prepare, share it with a classmate or star the repository. Stars are optional and never affect assignment or review.
 
 [MIT license](LICENSE) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md)

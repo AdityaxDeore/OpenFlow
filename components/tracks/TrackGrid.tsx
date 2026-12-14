@@ -22,11 +22,15 @@ export function TrackCard({ track }: { track: LearningTrack }) {
   const count = topics.reduce((total, topic) => total + topic.questions.length, 0);
   return (
     <Link className={`card learning-card track-${track.slug}`} href={`/tracks/${track.slug}`}>
-      <span className="track-icon-box"><TrackIcon slug={track.slug} /></span>
+      <div className="track-card-top">
+        <span className="track-icon-box"><TrackIcon slug={track.slug} /></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </div>
       <h3>{track.title}</h3>
       <p>{track.description}</p>
       <small>{topics.length} topics · {count} exercises</small>
-      <strong>Explore {track.slug === "dsa" ? "DSA" : track.title} →</strong>
     </Link>
   );
 }
@@ -34,7 +38,6 @@ export function TrackCard({ track }: { track: LearningTrack }) {
 export default function TrackGrid() {
   return <section aria-labelledby="learning-tracks-heading" className="learning-tracks">
     <h2 id="learning-tracks-heading">Choose your learning track</h2>
-    <p>Explore a subject, choose a topic and practise at your own pace.</p>
     <div className="cards">{learningTracks.map(track => <TrackCard key={track.slug} track={track} />)}</div>
   </section>;
 }
