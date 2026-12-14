@@ -79,6 +79,14 @@ The filter suite starts its own local server and uses Chromium in guest mode. It
 
 Open the exercise, try the incorrect and correct answers where applicable, and reload the page to check progress. For interface changes, also check keyboard navigation and a narrow screen. Push your branch to your fork and open a pull request against `ali0786mehdi/OpenFlow:main`. Link the issue, explain the change and list the checks you ran.
 
+### Automated review
+
+Open the PR’s **Checks** tab and follow the Actions run to its summary. The read-only `contributor-review` job compares added or edited exercises against the proposed merged catalog. Identical prompts after trimming with matching options, answer and code fail the check. Similar titles or prompts, placeholder explanations, repeated examples and similar choices are suggestions. A reviewer still needs to verify correctness, originality and difficulty.
+
+Use a local issue number such as `Refs #123` in the PR title or description. The reviewer checks up to five issue references for status and assignment and checks for the same references in up to 100 open PRs. Missing links, assignment differences and overlaps are advisory. An unavailable lookup is reported separately. Edit the description or rerun checks to refresh the report.
+
+The `verify` summary lists passed, failed and skipped steps, including browser tests. Neither job approves or merges changes, posts comments or awards points.
+
 ## Winter of Code Social 2026
 
 Register at [Winter of Code Social](https://woc.codesocial.tech) to qualify for points. To claim an issue, check its assignee, comment with your proposed approach, and wait for a maintainer to assign it. If you need help or can no longer work on it, leave an update on the issue so someone else can pick it up. Keep design questions on GitHub or in OpenFlow’s project discussion under `#find-a-project` on the [Code Social Discord](https://discord.gg/MSTNyRSPYW).

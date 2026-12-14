@@ -4,7 +4,7 @@ What can a learner or contributor do after this change?
 
 ## Related issue
 
-Link the issue, if applicable.
+Link the issue, if applicable. Use `Refs #123` for related work or `Closes #123` when this fully resolves it. Replace the example number.
 
 ## Verification
 
