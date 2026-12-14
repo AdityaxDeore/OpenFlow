@@ -1,0 +1,15 @@
+{
+  "id": "dns-resolution-purpose",
+  "track": "CS fundamentals",
+  "topic": "Networks",
+  "title": "Distinguish DNS name resolution from HTTP requests",
+  "prompt": "A user types https://example.com/courses into a browser whose local DNS cache is empty. Before the browser can establish a transport connection and send an HTTP request for /courses, what does DNS do?",
+  "options": [
+    "Translates the hostname example.com into an IP address so the browser knows where to connect",
+    "Encrypts the HTTP request and verifies the server's TLS certificate",
+    "Opens a reliable byte stream to port 443 and delivers the HTTP GET /courses message",
+    "Renders the HTML page returned by the origin web server"
+  ],
+  "answer": 0,
+  "explanation": "Assuming a standard IP-based network with no pre-configured proxy overriding local resolution, DNS resolves the human-readable hostname example.com to an IP address. Only after obtaining an IP address can the browser open a transport connection (such as TCP or QUIC) and send the HTTP request. DNS itself is a name-resolution protocol (commonly using UDP, though it can also use TCP, DoT, or DoH—it is not limited to UDP) and does not handle TLS encryption, transport-layer byte streams, or HTML rendering."
+}
