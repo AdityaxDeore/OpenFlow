@@ -849,6 +849,16 @@
     ]
   },
   {
+    "id": "team-combinations-backtracking",
+    "track": "DSA",
+    "topic": "Backtracking",
+    "title": "Enumerate every size-k team once",
+    "level": "Medium",
+    "prompt": "Given a list of distinct candidate IDs and a team size k, return every size-k combination exactly once, in lexicographic order by ID. Order inside a combination must also be ascending. Return an empty list when k is negative or larger than the pool. A pool of n IDs therefore yields C(n, k) combinations.",
+    "hint": "Sort the pool once, then only ever extend a combination with IDs that come after the last one chosen.",
+    "explanation": "Sorting the pool first turns 'lexicographic order' into 'ascending index order', so the output needs no later sorting. The recursion has three steps per level: choose an ID at index i, recurse with start = i + 1 so later picks must come after it, then undo the choice by popping. Requiring start = i + 1 is what prevents permutations, so [a, b] is produced but [b, a] never is. The base case len(path) == k records a copy of the path, because the path list itself keeps mutating after the append. Search cost is O(C(n, k) * k) because each of the C(n, k) leaves copies k IDs; result storage is the same O(C(n, k) * k) held in the returned list; auxiliary space is only O(k) for the path and the recursion stack, which is why the trace fits in memory even when the result does not.",
+    "complexity": "O(C(n, k) × k) time · O(C(n, k) × k) for results, plus O(k) auxiliary stack",
+    "code": "def solve(candidates, k):\n    pool = sorted(candidates)\n    results = []\n    path = []\n\n    def choose(start):\n        if len(path) == k:\n            results.append(list(path))\n            return\n        for i in range(start, len(pool)):\n            path.append(pool[i])\n            choose(i + 1)\n            path.pop()\n\n    if k < 0:\n        return []\n    choose(0)\n    return results",
     "id": "duplicate-within-k",
     "track": "DSA",
     "topic": "Arrays",
@@ -863,6 +873,78 @@
       [
         [
           [
+            "a",
+            "b",
+            "c"
+          ],
+          2
+        ],
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "c",
+            "a",
+            "b"
+          ],
+          2
+        ],
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "a",
+            "b"
+          ],
+          0
+        ],
+        [
+          []
+        ]
+      ],
+      [
+        [
+          [
+            "a"
+          ],
+          3
+        ],
+        []
+      ],
+      [
+        [
+          [],
+          1
+        ],
+        []
             1,
             2,
             3,
