@@ -178,5 +178,65 @@
     ],
     "answer": 0,
     "explanation": "401 Unauthorized means the request lacks valid authentication credentials: the server cannot establish who the caller is, so /orders asks the caller to sign in or retry with valid credentials. 403 Forbidden means the server refuses the request because the caller is not authorized for this resource — the authenticated-student case is one example: the student's identity is known but the administrator role is missing, so signing in again will not help; an account with permission is needed. However, 403 does not universally require an authenticated caller; some APIs return 403 even without authentication when the server deliberately refuses access. The word 'Unauthorized' in 401 is misleading; it concerns authentication, not permission. Not every API applies these codes identically — some return 404 for forbidden resources to avoid revealing that they exist, or use a different policy for particular endpoints — so the conventional meanings above describe this API's stated policy, not a universal guarantee."
+  },
+  {
+    "id": "db-index-tradeoff",
+    "track": "CS fundamentals",
+    "topic": "DBMS",
+    "title": "Speed a selective lookup with an index",
+    "prompt": "A users table holds 10 million rows, and a login lookup by email, WHERE email = 'sam@example.com', currently scans the whole table. You add a B-tree index on email. Why can this make the lookup much faster, and what trade-off does it introduce?",
+    "options": [
+      "The index stores email values in sorted order with row pointers, so lookups can avoid scanning every row; the trade-off is that reads become slower on indexed tables because the database must check the index before every query, even when the filter is not selective.",
+      "The index keeps email values sorted with row pointers, so the engine can locate matching rows with far fewer comparisons than a full scan; the trade-off is extra storage and extra work on INSERT, DELETE, or UPDATE of the indexed column.",
+      "An index on email maintains sorted order for rapid lookups, but because the index stores rows in that same sorted physical order, adding a second index on another column would require duplicating the table data and is generally avoided.",
+      "A B-tree index on email keeps values sorted with row pointers, supporting efficient point queries; the trade-off is extra storage, but writes are unaffected because the database rebuilds indexes only during scheduled maintenance windows."
+    ],
+    "answer": 1,
+    "explanation": "Without an index, finding a matching email among 10 million rows may require scanning rows until a match is found. A B-tree index stores sorted email values with pointers to their rows, so for a selective filter the engine can traverse the tree, locate matching index entries, and fetch their rows in far fewer steps. For a non-unique index, multiple rows can share the same key, so the engine must check all matching entries rather than stopping at the first. The query planner may also choose a sequential scan instead of using the index when it estimates a scan is cheaper, such as for low-selectivity filters that match a large share of rows. The trade-off is extra storage and index maintenance on INSERT, DELETE, or UPDATE of the indexed column. An index does not always win: for a query returning a large share of the table, or on a small table, a table scan may be preferred."
+  },
+  {
+    "id": "dirty-read",
+    "track": "CS fundamentals",
+    "topic": "DBMS",
+    "title": "Dirty read in transaction schedule",
+    "prompt": "T1 writes balance=200 to row R without committing. T2 runs an ordinary non-locking InnoDB SELECT on row R before T1 commits, with the session at MySQL READ UNCOMMITTED. What does T2 see?",
+    "options": [
+      "The uncommitted value 200 (dirty read of uncommitted data)",
+      "The last committed balance prior to T1's change",
+      "NULL (the row is locked)",
+      "An error indicating unsupported operation"
+    ],
+    "answer": 0,
+    "explanation": "Step by step: T1 writes balance=200 to row R but does not commit. T2 then runs an ordinary non-locking InnoDB SELECT on row R before T1 commits. MySQL READ UNCOMMITTED permits dirty reads, so T2's SELECT may see the uncommitted value 200 (dirty read). That connects to answer 0. If T1 then rolls back, the 200 never existed in any committed state, so T2 observed data that was never durably written."
+  },
+  {
+    "id": "non-repeatable-read",
+    "track": "CS fundamentals",
+    "topic": "DBMS",
+    "title": "Non-repeatable read in transaction schedule",
+    "prompt": "T1 reads row R (balance=100). T2 commits a change to row R setting balance=200. T1 reads row R again as a separate statement within the same PostgreSQL READ COMMITTED transaction. What does T1 observe?",
+    "options": [
+      "Still 100 (T1's snapshot is fixed)",
+      "200 (T1 sees the committed change)",
+      "An error (concurrent modification not allowed)",
+      "The row is temporarily locked"
+    ],
+    "answer": 1,
+    "explanation": "Step by step: T1 reads row R and sees balance=100. Under PostgreSQL READ COMMITTED, each statement takes a fresh snapshot, so T1's first read returns 100. T2 then commits a change setting balance=200. When T1 reads row R again as a separate statement within the same transaction, READ COMMITTED evaluates against the latest committed snapshot and returns 200. That connects to answer 1."
+  },
+  {
+    "id": "lost-update",
+    "track": "CS fundamentals",
+    "topic": "DBMS",
+    "title": "Lost update in transaction schedule",
+    "prompt": "T1 and T2 both read row R (balance=100) under PostgreSQL READ COMMITTED. T1 adds 10 and commits. T2 calculates 120 from its earlier read of 100 and later writes that stale absolute value after T1 commits, then T2 commits. What is the final balance?",
+    "options": [
+      "110 (only T1's change is kept)",
+      "120 (only T2's change survives, T1's is lost)",
+      "100 (both changes are lost, the lost update problem)",
+      "130 (both changes are applied correctly)"
+    ],
+    "answer": 1,
+    "explanation": "Step by step: T1 reads balance=100. T2 reads balance=100 (current when read before T1 commits). T1 adds 10 and commits, making the committed balance 110. T2's earlier read of 100 becomes stale once T1 commits 110. T2 still holds its stale read of 100, calculates 100+20=120, and writes the absolute value 120 after T1 commits, then T2 commits. That write overwrites T1's committed 110 with a value derived from stale data, so T1's +10 is lost. An atomic increment such as UPDATE ... SET balance = balance + 20 would instead apply to the current committed value and leave 130. That connects to answer 1, leaving a final balance of 120."
   }
 ]

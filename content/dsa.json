@@ -859,16 +859,6 @@
     "explanation": "Sorting the pool first turns 'lexicographic order' into 'ascending index order', so the output needs no later sorting. The recursion has three steps per level: choose an ID at index i, recurse with start = i + 1 so later picks must come after it, then undo the choice by popping. Requiring start = i + 1 is what prevents permutations, so [a, b] is produced but [b, a] never is. The base case len(path) == k records a copy of the path, because the path list itself keeps mutating after the append. Search cost is O(C(n, k) * k) because each of the C(n, k) leaves copies k IDs; result storage is the same O(C(n, k) * k) held in the returned list; auxiliary space is only O(k) for the path and the recursion stack, which is why the trace fits in memory even when the result does not.",
     "complexity": "O(C(n, k) × k) time · O(C(n, k) × k) for results, plus O(k) auxiliary stack",
     "code": "def solve(candidates, k):\n    pool = sorted(candidates)\n    results = []\n    path = []\n\n    def choose(start):\n        if len(path) == k:\n            results.append(list(path))\n            return\n        for i in range(start, len(pool)):\n            path.append(pool[i])\n            choose(i + 1)\n            path.pop()\n\n    if k < 0:\n        return []\n    choose(0)\n    return results",
-    "id": "duplicate-within-k",
-    "track": "DSA",
-    "topic": "Arrays",
-    "title": "Two equal values within k indices",
-    "level": "Easy",
-    "prompt": "Given a list of integers and a nonnegative k, return True when two equal values sit at different indices at most k positions apart, and False otherwise. k = 0 can never match, because two equal values must occupy different indices.",
-    "hint": "Keep the most recent index of each value and check the distance before overwriting it.",
-    "explanation": "The scan stores the last index seen for every value. At each step the distance i - last[v] tells whether the previous occurrence is still inside the window of size k; if it is, the answer is True. Overwriting last[v] with the current index matters, because a stale index outside the window must not be reused for a later match. For n values and w distinct keys the cost is O(n) time and O(w) space.",
-    "complexity": "O(n) time · O(w) space for w distinct values",
-    "code": "def solve(values, k):\n    last = {}\n    for i, v in enumerate(values):\n        if v in last and i - last[v] <= k:\n            return True\n        last[v] = i\n    return False",
     "examples": [
       [
         [
@@ -945,6 +935,24 @@
           1
         ],
         []
+      ]
+    ]
+  },
+  {
+    "id": "duplicate-within-k",
+    "track": "DSA",
+    "topic": "Arrays",
+    "title": "Two equal values within k indices",
+    "level": "Easy",
+    "prompt": "Given a list of integers and a nonnegative k, return True when two equal values sit at different indices at most k positions apart, and False otherwise. k = 0 can never match, because two equal values must occupy different indices.",
+    "hint": "Keep the most recent index of each value and check the distance before overwriting it.",
+    "explanation": "The scan stores the last index seen for every value. At each step the distance i - last[v] tells whether the previous occurrence is still inside the window of size k; if it is, the answer is True. Overwriting last[v] with the current index matters, because a stale index outside the window must not be reused for a later match. For n values and w distinct keys the cost is O(n) time and O(w) space.",
+    "complexity": "O(n) time · O(w) space for w distinct values",
+    "code": "def solve(values, k):\n    last = {}\n    for i, v in enumerate(values):\n        if v in last and i - last[v] <= k:\n            return True\n        last[v] = i\n    return False",
+    "examples": [
+      [
+        [
+          [
             1,
             2,
             3,
