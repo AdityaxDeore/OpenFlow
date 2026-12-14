@@ -1,0 +1,38 @@
+{
+  "id": "review-brackets",
+  "track": "DSA",
+  "topic": "Stacks",
+  "title": "Validate nested brackets",
+  "level": "Easy",
+  "prompt": "Return whether a string of parentheses, square brackets and braces is correctly nested. The empty string is valid.",
+  "hint": "A closing bracket must match the most recent unclosed opener.",
+  "explanation": "Push opening brackets. For each closer, pop and compare. A nonempty stack at the end means an opener was never closed.",
+  "complexity": "O(n) time · O(n) space",
+  "code": "def solve(text):\n    matches = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for char in text:\n        if char in matches:\n            if not stack or stack.pop() != matches[char]:\n                return False\n        else:\n            stack.append(char)\n    return not stack",
+  "examples": [
+    [
+      [
+        "([]){}"
+      ],
+      true
+    ],
+    [
+      [
+        "([)]"
+      ],
+      false
+    ],
+    [
+      [
+        ""
+      ],
+      true
+    ],
+    [
+      [
+        "("
+      ],
+      false
+    ]
+  ]
+}

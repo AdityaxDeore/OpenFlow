@@ -1,0 +1,52 @@
+{
+  "id": "shortlist",
+  "track": "DSA",
+  "topic": "Heaps",
+  "title": "Keep the top k scores",
+  "level": "Medium",
+  "prompt": "Return the k largest scores in descending order, including duplicates. Assume 0 ≤ k ≤ the number of scores.",
+  "hint": "A small min-heap exposes the weakest member of the shortlist.",
+  "explanation": "Keep at most k scores. Replace the smallest only when the next score is larger, then sort the retained scores for display.",
+  "complexity": "O(n log(k + 1)) time for k ≥ 1 · O(k) space",
+  "code": "import heapq\n\ndef solve(scores, k):\n    if k == 0:\n        return []\n    heap = []\n    for score in scores:\n        if len(heap) < k:\n            heapq.heappush(heap, score)\n        elif score > heap[0]:\n            heapq.heapreplace(heap, score)\n    return sorted(heap, reverse=True)",
+  "examples": [
+    [
+      [
+        [
+          4,
+          8,
+          8,
+          2
+        ],
+        2
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    [
+      [
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      []
+    ],
+    [
+      [
+        [
+          -3,
+          -1
+        ],
+        2
+      ],
+      [
+        -1,
+        -3
+      ]
+    ]
+  ]
+}

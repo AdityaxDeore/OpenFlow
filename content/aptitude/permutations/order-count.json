@@ -1,0 +1,15 @@
+{
+  "id": "order-count",
+  "track": "Aptitude",
+  "topic": "Permutations",
+  "title": "Count interview sequences",
+  "prompt": "Five candidates are available for three distinct interview slots. Each person may appear once. How many schedules are possible?",
+  "options": [
+    "10",
+    "15",
+    "60",
+    "125"
+  ],
+  "answer": 2,
+  "explanation": "The first slot has five choices, the second four, and the third three. Multiply 5 × 4 × 3 = 60."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "combine-group-means",
+  "track": "Aptitude",
+  "topic": "Weighted averages",
+  "title": "Combine two batch averages",
+  "prompt": "In a placement test, 12 students averaged 70 marks and another 8 averaged 85. What was the mean score across all 20 students?",
+  "options": [
+    "76",
+    "77.5",
+    "78",
+    "80"
+  ],
+  "answer": 0,
+  "explanation": "The batches contributed 12 × 70 = 840 and 8 × 85 = 680 marks. Divide their total, 1,520, by 20 to get 76. Averaging 70 and 85 directly would give the smaller batch too much weight."
+}

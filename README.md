@@ -10,13 +10,13 @@ OpenFlow is a free, open-source practice platform for campus placements and tech
 
 ## Choose a learning track
 
-The [learning hub](https://open-flow-sable.vercel.app/tracks) groups **64 exercises** by topic. Open [DSA](https://open-flow-sable.vercel.app/tracks/dsa), [Aptitude](https://open-flow-sable.vercel.app/tracks/aptitude) or [CS fundamentals](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) to browse the exercises.
+The [learning hub](https://open-flow-sable.vercel.app/tracks) shows live exercise counts for each track and groups questions by topic. Open [DSA](https://open-flow-sable.vercel.app/tracks/dsa), [Aptitude](https://open-flow-sable.vercel.app/tracks/aptitude) or [CS fundamentals](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) to browse the exercises.
 
-| Question bank | Exercises | How to practise | Try one |
-| --- | ---: | --- | --- |
-| [DSA](content/dsa.json) | 24 | Test your approach against examples, then compare it with the Python solution and complexity analysis. | [Schedule interviews in one room](https://open-flow-sable.vercel.app/practice/interview-room-bookings) |
-| [Aptitude](content/aptitude.json) | 24 | Work through quantitative, logical and verbal reasoning questions with step-by-step explanations. | [Calculate the overall offer rate](https://open-flow-sable.vercel.app/practice/funnel-pooled-rate) |
-| [CS fundamentals](content/cs.json) | 16 | Check your understanding of databases, operating systems, networking, OOP and Git. | [Keep unmatched applicants in a SQL join](https://open-flow-sable.vercel.app/practice/sql-join) |
+| Question bank | How to practise | Try one |
+| --- | --- | --- |
+| [DSA](content/dsa/) | Test your approach against examples, then compare it with the Python solution and complexity analysis. | [Schedule interviews in one room](https://open-flow-sable.vercel.app/practice/interview-room-bookings) |
+| [Aptitude](content/aptitude/) | Work through quantitative, logical and verbal reasoning questions with step-by-step explanations. | [Calculate the overall offer rate](https://open-flow-sable.vercel.app/practice/funnel-pooled-rate) |
+| [CS fundamentals](content/cs-fundamentals/) | Check your understanding of databases, operating systems, networking, OOP and Git. | [Keep unmatched applicants in a SQL join](https://open-flow-sable.vercel.app/practice/sql-join) |
 
 ## Plan a practice session
 
@@ -69,7 +69,7 @@ Open [localhost:3000](http://localhost:3000) and try [Find a pair within the exa
 [Good first issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22) · [All open issues](https://github.com/ali0786mehdi/OpenFlow/issues) · [Contribution guide](CONTRIBUTING.md)
 
 1. **Request an issue.** Check the assignee and recent comments. Describe your approach and wait for assignment before starting.
-2. **Make a focused change.** Fork the repository and branch from the latest `main`. For a new exercise, preserve existing IDs and update both the total and track counts above.
+2. **Make a focused change.** Fork the repository and branch from the latest `main`. For a new exercise, add one JSON file under its track and topic. The learning hub calculates counts automatically.
 3. **Verify and submit.** Link your issue in the PR, list the checks you ran and explain any AI assistance. For UI changes, check keyboard navigation and a narrow screen.
 
 ### Where to work
@@ -96,7 +96,7 @@ npx playwright install chromium
 npm run test:filters
 ```
 
-The [catalog tests](tests/test_content.py) check exercise IDs, reference examples and README counts. If another content PR merges first, sync with `main` and run the checks again.
+The [catalog tests](tests/test_content.py) check exercise IDs, reference examples, source parity and deterministic catalog order. If another content PR merges first, sync with `main` and run the checks again.
 
 ### Winter of Code Social 2026
 

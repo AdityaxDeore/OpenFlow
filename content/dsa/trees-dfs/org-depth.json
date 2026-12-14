@@ -1,0 +1,52 @@
+{
+  "id": "org-depth",
+  "track": "DSA",
+  "topic": "Trees & DFS",
+  "title": "Measure a reporting tree",
+  "level": "Easy",
+  "prompt": "A tree node is [name, children], where children is a list of nodes. Return the number of levels, counting the root. An empty tree is represented by null.",
+  "hint": "One plus the deepest child gives a node’s depth.",
+  "explanation": "Track the level on an explicit stack. This avoids relying on Python’s recursion limit for a long chain.",
+  "complexity": "O(n) time · O(n) space",
+  "code": "def solve(root):\n    if root is None:\n        return 0\n    stack = [(root, 1)]\n    deepest = 0\n    while stack:\n        node, level = stack.pop()\n        deepest = max(deepest, level)\n        stack.extend((child, level + 1) for child in node[1])\n    return deepest",
+  "examples": [
+    [
+      [
+        [
+          "a",
+          [
+            [
+              "b",
+              []
+            ],
+            [
+              "c",
+              [
+                [
+                  "d",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      3
+    ],
+    [
+      [
+        null
+      ],
+      0
+    ],
+    [
+      [
+        [
+          "x",
+          []
+        ]
+      ],
+      1
+    ]
+  ]
+}

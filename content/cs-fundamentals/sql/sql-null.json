@@ -1,0 +1,15 @@
+{
+  "id": "sql-null",
+  "track": "CS fundamentals",
+  "topic": "SQL",
+  "title": "Count rows with missing scores",
+  "prompt": "The score column contains 80, NULL, 95 and NULL. What does SELECT COUNT(score) return?",
+  "options": [
+    "0",
+    "2",
+    "3",
+    "4"
+  ],
+  "answer": 1,
+  "explanation": "COUNT(column) counts non-NULL values. COUNT(*) would count all four rows."
+}

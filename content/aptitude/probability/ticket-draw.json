@@ -1,0 +1,15 @@
+{
+  "id": "ticket-draw",
+  "track": "Aptitude",
+  "topic": "Probability",
+  "title": "Draw without replacement",
+  "prompt": "A box holds three blue and two red tickets. Two are drawn uniformly without replacement. What is the probability that both are blue?",
+  "options": [
+    "9/25",
+    "1/5",
+    "3/10",
+    "3/5"
+  ],
+  "answer": 2,
+  "explanation": "The first blue has probability 3/5. Then two of the four remaining tickets are blue. Multiply 3/5 by 2/4."
+}

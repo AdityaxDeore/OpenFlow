@@ -1,0 +1,15 @@
+{
+  "id": "funnel-campus-gap",
+  "track": "Aptitude",
+  "topic": "Data interpretation",
+  "title": "Compare campus shortlist rates",
+  "prompt": "North shortlisted 48 of 120 applicants for interviews. South shortlisted 48 of 80. By how many percentage points did South’s shortlist rate exceed North’s?",
+  "options": [
+    "0 points",
+    "12 points",
+    "20 points",
+    "50 points"
+  ],
+  "answer": 2,
+  "explanation": "North shortlisted 48 ÷ 120 = 40%. South shortlisted 48 ÷ 80 = 60%. Subtract the rates: 60 − 40 = 20 percentage points."
+}

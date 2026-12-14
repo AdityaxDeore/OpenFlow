@@ -1,0 +1,15 @@
+{
+  "id": "joint-work",
+  "track": "Aptitude",
+  "topic": "Time & work",
+  "title": "Combine two work rates",
+  "prompt": "One person finishes a job in 12 hours. Another takes 18 hours. At constant independent rates, how long do they take together?",
+  "options": [
+    "6 hours",
+    "7 hours 12 minutes",
+    "7 hours 20 minutes",
+    "15 hours"
+  ],
+  "answer": 1,
+  "explanation": "Their rates sum to 1/12 + 1/18 = 5/36 job per hour. One job takes 36/5 hours, or 7 hours 12 minutes."
+}

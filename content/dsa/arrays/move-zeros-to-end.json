@@ -1,0 +1,68 @@
+{
+  "id": "move-zeros-to-end",
+  "track": "DSA",
+  "topic": "Arrays",
+  "title": "Move every zero to the end",
+  "level": "Easy",
+  "prompt": "Given a list of integers, which may be empty, return a new list (do not mutate the input) with every zero moved to the end. Preserve the relative order of the nonzero values, including negative numbers. The returned list has the same length as the input.",
+  "hint": "Copy every nonzero value in order first, then pad the result with zeros until it is as long as the input.",
+  "explanation": "Scan the input once, copying each nonzero value into a new list in the order seen, so the relative order of nonzero values is preserved. Then append zeros until the new list is as long as the input. Every element is inspected once and appended at most once, so the total work is O(n) time for an input of length n, with O(n) extra space for the returned list and no mutation of the input.",
+  "complexity": "O(n) time · O(n) output space",
+  "code": "def solve(values):\n    result = []\n    for value in values:\n        if value != 0:\n            result.append(value)\n    while len(result) < len(values):\n        result.append(0)\n    return result",
+  "examples": [
+    [
+      [
+        [
+          0,
+          5,
+          0,
+          -2,
+          0,
+          8
+        ]
+      ],
+      [
+        5,
+        -2,
+        8,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        [
+          4,
+          -1,
+          7
+        ]
+      ],
+      [
+        4,
+        -1,
+        7
+      ]
+    ],
+    [
+      [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        []
+      ],
+      []
+    ]
+  ]
+}

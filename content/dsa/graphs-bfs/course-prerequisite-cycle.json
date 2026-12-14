@@ -1,0 +1,140 @@
+{
+  "id": "course-prerequisite-cycle",
+  "track": "DSA",
+  "topic": "Graphs & BFS",
+  "title": "Can you complete every course?",
+  "level": "Medium",
+  "prompt": "Your department offers n courses numbered 0 through n − 1. Each pair [course, prerequisite] means you must finish prerequisite before course, so [2, 0] gives the directed edge 0 → 2. Return True if you can complete every course in some order, otherwise False. All IDs are valid. Repeated pairs express the same requirement, and a course that requires itself cannot be completed. There are 0 to 100,000 courses and 0 to 200,000 pairs. With no courses, return True.",
+  "hint": "Which courses can you take immediately? Keep a queue of those courses and a count of unmet prerequisites for each remaining course.",
+  "explanation": "Use Kahn’s topological sort. Start with every course of indegree zero, including isolated courses. When you finish a course, decrement the indegree of each course it unlocks. Enqueue a course exactly when its count reaches zero. Duplicate pairs add matching increments and decrements, so completing a prerequisite once clears all copies. If the queue empties early, every remaining course still depends on another remaining course. Following those dependencies must eventually revisit a course, proving a cycle. For example, with four courses and pairs [[1, 0], [2, 3], [3, 2]], you can finish 0 and 1, but 2 and 3 wait for each other.",
+  "complexity": "O(V + E) time and O(V + E) space for V courses and E input pairs, including duplicates. Each course enters the queue at most once. Each edge is stored once and scanned at most once. The adjacency lists hold V lists and E entries, and the queue and indegrees use O(V) space.",
+  "code": "from collections import deque\n\ndef solve(n, prerequisites):\n    dependents = [[] for _ in range(n)]\n    indegree = [0] * n\n    for course, prerequisite in prerequisites:\n        dependents[prerequisite].append(course)\n        indegree[course] += 1\n\n    ready = deque(i for i in range(n) if indegree[i] == 0)\n    completed = 0\n    while ready:\n        current = ready.popleft()\n        completed += 1\n        for course in dependents[current]:\n            indegree[course] -= 1\n            if indegree[course] == 0:\n                ready.append(course)\n    return completed == n",
+  "examples": [
+    [
+      [
+        4,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ],
+      true
+    ],
+    [
+      [
+        3,
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      false
+    ],
+    [
+      [
+        5,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ],
+      true
+    ],
+    [
+      [
+        4,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ],
+      false
+    ],
+    [
+      [
+        0,
+        []
+      ],
+      true
+    ],
+    [
+      [
+        3,
+        []
+      ],
+      true
+    ],
+    [
+      [
+        1,
+        [
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      false
+    ],
+    [
+      [
+        3,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      true
+    ]
+  ]
+}

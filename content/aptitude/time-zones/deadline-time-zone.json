@@ -1,0 +1,15 @@
+{
+  "id": "deadline-time-zone",
+  "track": "Aptitude",
+  "topic": "Time zones",
+  "title": "Submit before a deadline on the next calendar day",
+  "prompt": "An application closes at 23:30 on 15 December 2026 in New York, which is UTC-05:00. A candidate in Singapore, which is UTC+08:00, wants to submit well before the close. What is the deadline in Singapore time?",
+  "options": [
+    "16 December, 12:30",
+    "15 December, 12:30",
+    "16 December, 20:30",
+    "15 December, 20:30"
+  ],
+  "answer": 0,
+  "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way."
+}

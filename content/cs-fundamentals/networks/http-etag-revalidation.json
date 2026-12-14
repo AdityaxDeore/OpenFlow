@@ -1,0 +1,15 @@
+{
+  "id": "http-etag-revalidation",
+  "track": "CS fundamentals",
+  "topic": "Networks",
+  "title": "Revalidate a cached response with an ETag",
+  "prompt": "A browser keeps a cached copy of /dashboard together with the ETag \"v7\". On the next visit it sends a conditional GET carrying If-None-Match: \"v7\", and the resource on the server has not changed since. What does the server return, and what does the browser do with it?",
+  "options": [
+    "304 Not Modified with no message body, and the browser reuses the cached copy",
+    "200 OK with the full body, and the browser replaces the cached copy",
+    "304 Not Modified with the full body, and the browser replaces the cached copy",
+    "412 Precondition Failed, and the browser discards the cached copy"
+  ],
+  "answer": 0,
+  "explanation": "If-None-Match carries the ETag from the cached entry, so the server can tell the browser already holds this version. When nothing changed it answers 304 Not Modified with no message body, which saves re-sending the page, and the browser renders the cached representation. A 200 with the full body only happens once the resource changes. Sending 304 with a body contradicts the status, and 412 applies to a failed precondition such as If-Match, not to revalidation."
+}

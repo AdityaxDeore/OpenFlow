@@ -1,0 +1,62 @@
+{
+  "id": "interview-room-bookings",
+  "track": "DSA",
+  "topic": "Greedy algorithms",
+  "title": "Fit the most interviews into one room",
+  "level": "Medium",
+  "prompt": "Each interview has a fixed [start, end] in minutes, with start < end. Given the bookings in any order, return the maximum number one room can host. A new interview may start exactly when the previous one ends.",
+  "hint": "Which booking leaves the most time for the rest of the day?",
+  "explanation": "Pick the interview that finishes earliest. Replacing the first interview in any optimal schedule with this one leaves every later interview available. Apply the same argument to the remaining compatible bookings. Sorting by start time can trap you in one long interview.",
+  "complexity": "O(n log n) time · O(n) space for the sorted copy",
+  "code": "def solve(bookings):\n    count = 0\n    last_end = None\n    for start, end in sorted(bookings, key=lambda slot: slot[1]):\n        if last_end is None or start >= last_end:\n            count += 1\n            last_end = end\n    return count",
+  "examples": [
+    [
+      [
+        [
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      3
+    ],
+    [
+      [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      ],
+      2
+    ],
+    [
+      [
+        []
+      ],
+      0
+    ]
+  ]
+}

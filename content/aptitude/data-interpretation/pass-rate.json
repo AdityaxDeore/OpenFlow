@@ -1,0 +1,15 @@
+{
+  "id": "pass-rate",
+  "track": "Aptitude",
+  "topic": "Data interpretation",
+  "title": "Compare conversion rates",
+  "prompt": "Group A had 48 passes from 80 candidates. Group B had 54 from 90. Which group had the higher pass rate?",
+  "options": [
+    "A",
+    "B",
+    "Equal rates",
+    "Insufficient data"
+  ],
+  "answer": 2,
+  "explanation": "48/80 and 54/90 both simplify to 3/5. Different pass counts can still give the same rate."
+}

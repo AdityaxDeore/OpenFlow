@@ -1,0 +1,15 @@
+{
+  "id": "deadlock",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Break a deadlock condition",
+  "prompt": "Every worker must acquire shared locks in the same strict global order. Which deadlock condition does this prevent?",
+  "options": [
+    "Mutual exclusion",
+    "Hold and wait",
+    "No preemption",
+    "Circular wait"
+  ],
+  "answer": 3,
+  "explanation": "A cycle would require the lock order to increase around the cycle and return to its starting point. A strict order rules this out."
+}

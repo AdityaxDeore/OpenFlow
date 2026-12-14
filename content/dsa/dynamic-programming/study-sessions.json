@@ -1,0 +1,41 @@
+{
+  "id": "study-sessions",
+  "track": "DSA",
+  "topic": "Dynamic programming",
+  "title": "Schedule nonadjacent sessions",
+  "level": "Medium",
+  "prompt": "Values represent the benefit of optional study sessions. Adjacent sessions overlap. Return the maximum total benefit. Values are nonnegative.",
+  "hint": "For each session, compare skipping it with taking it plus the best value two steps back.",
+  "explanation": "Only the previous two optimal totals are needed. Starting both at zero also covers the empty schedule.",
+  "complexity": "O(n) time · O(1) space",
+  "code": "def solve(values):\n    older, previous = 0, 0\n    for value in values:\n        older, previous = previous, max(previous, older + value)\n    return previous",
+  "examples": [
+    [
+      [
+        [
+          2,
+          7,
+          9,
+          3,
+          1
+        ]
+      ],
+      12
+    ],
+    [
+      [
+        []
+      ],
+      0
+    ],
+    [
+      [
+        [
+          4,
+          4
+        ]
+      ],
+      4
+    ]
+  ]
+}

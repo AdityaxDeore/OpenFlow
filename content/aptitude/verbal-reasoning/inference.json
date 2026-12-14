@@ -1,0 +1,15 @@
+{
+  "id": "inference",
+  "track": "Aptitude",
+  "topic": "Verbal reasoning",
+  "title": "Identify a supported conclusion",
+  "prompt": "A notice says every shortlisted candidate receives an email. Ria received an email. What follows from these facts alone?",
+  "options": [
+    "Ria was shortlisted",
+    "Ria was rejected",
+    "Ria’s shortlist status is undetermined",
+    "Every email recipient was shortlisted"
+  ],
+  "answer": 2,
+  "explanation": "The notice specifies what happens to shortlisted candidates. It does not specify that only shortlisted candidates receive emails."
+}

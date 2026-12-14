@@ -1,0 +1,58 @@
+{
+  "id": "missing-range-number",
+  "track": "DSA",
+  "topic": "Bit manipulation",
+  "title": "Find the absent number in a range",
+  "level": "Easy",
+  "prompt": "Given n distinct integers drawn from the inclusive range 0 through n, exactly one value is missing. Return that missing integer. Constraints: 0 ≤ n ≤ 1,000,000, and an empty list means n = 0.",
+  "hint": "XOR all indices from 0 through n with all stored values. Each present number appears twice (once as an index and once as a value) and cancels out, leaving only the missing number.",
+  "explanation": "XOR has two useful properties: a value XOR itself is zero, and zero leaves a value unchanged. XOR together every index from 0 through n and every stored value. Each number present in the list cancels its matching index, so the surviving result is the missing number. The empty list has n = 0 and returns 0. This uses a single accumulator, so auxiliary space stays constant and the running time is linear. In fixed-width integer languages, XOR also avoids the overflow risk of adding the values; Python integers do not overflow.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(values):\n    missing = len(values)\n    for i, value in enumerate(values):\n        missing ^= i ^ value\n    return missing",
+  "examples": [
+    [
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      3
+    ],
+    [
+      [
+        []
+      ],
+      0
+    ],
+    [
+      [
+        [
+          0
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      2
+    ]
+  ]
+}

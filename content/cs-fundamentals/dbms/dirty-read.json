@@ -1,0 +1,15 @@
+{
+  "id": "dirty-read",
+  "track": "CS fundamentals",
+  "topic": "DBMS",
+  "title": "Dirty read in transaction schedule",
+  "prompt": "T1 writes balance=200 to row R without committing. T2 runs an ordinary non-locking InnoDB SELECT on row R before T1 commits, with the session at MySQL READ UNCOMMITTED. What does T2 see?",
+  "options": [
+    "The uncommitted value 200 (dirty read of uncommitted data)",
+    "The last committed balance prior to T1's change",
+    "NULL (the row is locked)",
+    "An error indicating unsupported operation"
+  ],
+  "answer": 0,
+  "explanation": "Step by step: T1 writes balance=200 to row R but does not commit. T2 then runs an ordinary non-locking InnoDB SELECT on row R before T1 commits. MySQL READ UNCOMMITTED permits dirty reads, so T2's SELECT may see the uncommitted value 200 (dirty read). That connects to answer 0. If T1 then rolls back, the 200 never existed in any committed state, so T2 observed data that was never durably written."
+}

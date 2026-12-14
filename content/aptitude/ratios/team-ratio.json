@@ -1,0 +1,15 @@
+{
+  "id": "team-ratio",
+  "track": "Aptitude",
+  "topic": "Ratios",
+  "title": "Update a team ratio",
+  "prompt": "A team has developers and testers in a 5:3 ratio. Four testers join and the ratio becomes 1:1. How many people were originally on the team?",
+  "options": [
+    "12",
+    "16",
+    "20",
+    "24"
+  ],
+  "answer": 1,
+  "explanation": "Let the counts be 5x and 3x. From 5x = 3x + 4, x = 2. The original total was 8x = 16."
+}

@@ -1,6 +1,6 @@
-import dsa from "../content/dsa.json";
-import aptitude from "../content/aptitude.json";
-import fundamentals from "../content/cs.json";
+import dsa from "../generated/dsa.json";
+import aptitude from "../generated/aptitude.json";
+import fundamentals from "../generated/cs.json";
 
 export type Drill = (typeof dsa)[number];
 export type Quiz = (typeof aptitude)[number];

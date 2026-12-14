@@ -1,0 +1,15 @@
+{
+  "id": "funnel-interview-conversion",
+  "track": "Aptitude",
+  "topic": "Data interpretation",
+  "title": "Calculate interview-to-offer conversion",
+  "prompt": "At North campus, 120 students applied, 48 interviewed, and 12 received offers. What percentage of interviewed students received an offer?",
+  "options": [
+    "10%",
+    "25%",
+    "40%",
+    "75%"
+  ],
+  "answer": 1,
+  "explanation": "Divide offers by interviews: 12 ÷ 48 × 100 = 25%. Using all 120 applicants would give the application-to-offer rate."
+}

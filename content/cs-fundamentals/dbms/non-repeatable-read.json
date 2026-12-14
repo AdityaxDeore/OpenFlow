@@ -1,0 +1,15 @@
+{
+  "id": "non-repeatable-read",
+  "track": "CS fundamentals",
+  "topic": "DBMS",
+  "title": "Non-repeatable read in transaction schedule",
+  "prompt": "T1 reads row R (balance=100). T2 commits a change to row R setting balance=200. T1 reads row R again as a separate statement within the same PostgreSQL READ COMMITTED transaction. What does T1 observe?",
+  "options": [
+    "Still 100 (T1's snapshot is fixed)",
+    "200 (T1 sees the committed change)",
+    "An error (concurrent modification not allowed)",
+    "The row is temporarily locked"
+  ],
+  "answer": 1,
+  "explanation": "Step by step: T1 reads row R and sees balance=100. Under PostgreSQL READ COMMITTED, each statement takes a fresh snapshot, so T1's first read returns 100. T2 then commits a change setting balance=200. When T1 reads row R again as a separate statement within the same transaction, READ COMMITTED evaluates against the latest committed snapshot and returns 200. That connects to answer 1."
+}

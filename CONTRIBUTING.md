@@ -44,29 +44,24 @@ You are now on `feature/next-topic`, based on the current upstream
 
 ## Add an exercise
 
-Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID of at most 160 characters. Avoid the reserved name `constructor` because the app stores answers in JavaScript objects. Other contributors and saved progress refer to that ID.
+Create one JSON object in `content/<track>/<topic>/<id>.json`. For example, see [pair-budget](content/dsa/hash-maps/pair-budget.json). Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID of at most 160 characters. Avoid the reserved name `constructor` because the app stores answers in JavaScript objects. Other contributors and saved progress refer to that ID.
 
 | Bank | Required content |
 | --- | --- |
-| `content/dsa.json` | Track, topic, difficulty (`level`), title, constraints in the prompt, hint, explanation, complexity and Python `solve` implementation. Add example pairs of `[argument_list, expected_return]`, including a boundary case. |
-| `content/aptitude.json` | Aptitude track, topic, title, prompt, four distinct options, zero-based correct answer index, and a worked explanation. Show units and intermediate calculations when relevant. |
-| `content/cs.json` | CS fundamentals track, topic, title, prompt, four distinct options, zero-based correct answer index and a technical explanation. State any language or database assumptions. |
+| `content/dsa/` | Track, topic, difficulty (`level`), title, constraints in the prompt, hint, explanation, complexity and Python `solve` implementation. Add example pairs of `[argument_list, expected_return]`, including a boundary case. |
+| `content/aptitude/` | Aptitude track, topic, title, prompt, four distinct options, zero-based correct answer index, and a worked explanation. Show units and intermediate calculations when relevant. |
+| `content/cs-fundamentals/` | CS fundamentals track, topic, title, prompt, four distinct options, zero-based correct answer index and a technical explanation. State any language or database assumptions. |
 
 Use content you have permission to publish under the repository license. Keep distractors plausible and check the answer independently. The quiz grader and mock use the same bank.
 
-### Resolve a catalog conflict
+### Add or port a question
 
-Keep each distinct exercise in its own object, separated by a comma. Compare IDs against the latest base before resolving a conflict. Accepting both sides can leave duplicate keys inside one object, silently hiding an exercise. Keep existing IDs stable so saved progress still resolves.
+1. Choose the folder above. Convert the topic to lowercase with a hyphen between groups of letters or digits. For example, `Speed & distance` becomes `speed-distance`. The filename must match the ID exactly.
+2. If your branch still edits an old shared bank, save your question before syncing with main. Copy its object into its own file, without the outer array or trailing comma. Keep the existing ID. Drop only your obsolete shared-bank and count edits after confirming the new file contains your changes.
+3. Run `npm run catalog` and inspect the track totals. This also refreshes the catalog when a development server is running. Restarting `npm run dev` does the same thing.
+4. Commit the exercise file. Leave `generated/`, `scripts/original-order.json` and README totals alone. The learning hub calculates live counts from the catalog.
 
-After editing a bank, run these commands from the repository root. Replace upstream/main with your local reference to the latest OpenFlow main branch if needed.
-
-```sh
-python scripts/catalog_counts.py
-CATALOG_BASE_SHA=$(git rev-parse upstream/main) python -m unittest discover -s tests
-git diff --check
-```
-
-The first command refreshes the README total and track counts. Review and commit the README alongside the bank. The comparison flags missing IDs in each bank, even when the total stays unchanged.
+CI compares IDs against the pull request base. To check locally, fetch the latest main and use `CATALOG_BASE_SHA=$(git rev-parse upstream/main) python -m unittest discover -s tests` in a POSIX shell, substituting your remote name if needed.
 
 ## Verify and submit
 

@@ -1,0 +1,15 @@
+{
+  "id": "restored-price",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Recover the original price",
+  "prompt": "After a 20% discount an item costs ₹960. What was its listed price?",
+  "options": [
+    "₹1,152",
+    "₹1,200",
+    "₹1,248",
+    "₹1,280"
+  ],
+  "answer": 1,
+  "explanation": "₹960 represents 80% of the listed price. Divide 960 by 0.8 to get ₹1,200."
+}

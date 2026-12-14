@@ -1,0 +1,15 @@
+{
+  "id": "average-score",
+  "track": "Aptitude",
+  "topic": "Averages",
+  "title": "Find the missing score",
+  "prompt": "Four scores have a mean of 72. Three of them are 65, 70 and 79. What is the fourth?",
+  "options": [
+    "72",
+    "74",
+    "76",
+    "78"
+  ],
+  "answer": 1,
+  "explanation": "The four scores sum to 288. The three known scores sum to 214, leaving 74."
+}

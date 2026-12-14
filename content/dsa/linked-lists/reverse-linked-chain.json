@@ -1,0 +1,44 @@
+{
+  "id": "reverse-linked-chain",
+  "track": "DSA",
+  "topic": "Linked lists",
+  "title": "Reverse a linked list in place",
+  "level": "Easy",
+  "prompt": "The input array lists node values from head to tail. Rewire the next pointers to reverse the chain, then return its values from the new head. An empty array represents an empty list.",
+  "hint": "Save the next node before changing the current link.",
+  "explanation": "For A → B → C, save B and point A to null. Save C and point B to A. Finally point C to B. C is the new head.",
+  "complexity": "O(n) time. Reversal uses O(1) auxiliary space. The JSON adapter uses O(n) space for the nodes and output.",
+  "code": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\n\ndef solve(values):\n    head = None\n    for value in reversed(values):\n        head = Node(value, head)\n\n    previous = None\n    while head is not None:\n        successor = head.next\n        head.next = previous\n        previous, head = head, successor\n\n    result = []\n    while previous is not None:\n        result.append(previous.value)\n        previous = previous.next\n    return result",
+  "examples": [
+    [
+      [
+        []
+      ],
+      []
+    ],
+    [
+      [
+        [
+          8
+        ]
+      ],
+      [
+        8
+      ]
+    ],
+    [
+      [
+        [
+          4,
+          4,
+          7
+        ]
+      ],
+      [
+        7,
+        4,
+        4
+      ]
+    ]
+  ]
+}
