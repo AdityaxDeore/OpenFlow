@@ -1,0 +1,40 @@
+name: Refresh contributor credits
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: readme-contributors
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'ali0786mehdi/OpenFlow' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Collect public contributors and merged PR authors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/contributors.py
+      - name: Publish only changed README credits
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Credits already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md
+          git commit -m "docs: refresh OpenFlow contributor credits" -- README.md
+          git push origin HEAD:main
