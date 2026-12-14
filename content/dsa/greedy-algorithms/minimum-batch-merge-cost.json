@@ -1,0 +1,49 @@
+{
+  "id": "minimum-batch-merge-cost",
+  "track": "DSA",
+  "topic": "Greedy algorithms",
+  "title": "Minimize the cost of merging training batches",
+  "level": "Medium",
+  "prompt": "Given positive integer batch sizes, merge any two batches at a time. Each merge costs the sum of their sizes and creates a batch of that size. Return the smallest total cost to leave one batch, or 0 for fewer than two batches.",
+  "hint": "A sample contributes to the cost each time its batch is merged. Which sizes can afford to be merged most often?",
+  "explanation": "View the merges as a binary tree. Each batch contributes its size once per ancestor. Two sibling leaves at maximum depth can hold the two smallest sizes without increasing cost: swapping a smaller size deeper never costs more. Merge that pair and repeat on the smaller problem. A min-heap keeps the newly formed batch eligible for the next pair.",
+  "complexity": "O(n log n) time · O(n) space",
+  "code": "from heapq import heapify, heappop, heappush\n\ndef solve(sizes):\n    batches = list(sizes)\n    heapify(batches)\n    cost = 0\n    while len(batches) > 1:\n        merged = heappop(batches) + heappop(batches)\n        cost += merged\n        heappush(batches, merged)\n    return cost",
+  "examples": [
+    [
+      [
+        [
+          8,
+          1,
+          2,
+          3
+        ]
+      ],
+      23
+    ],
+    [
+      [
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      20
+    ],
+    [
+      [
+        [
+          9
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        []
+      ],
+      0
+    ]
+  ]
+}

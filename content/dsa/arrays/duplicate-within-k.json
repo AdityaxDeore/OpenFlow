@@ -1,0 +1,70 @@
+{
+  "id": "duplicate-within-k",
+  "track": "DSA",
+  "topic": "Arrays",
+  "title": "Two equal values within k indices",
+  "level": "Easy",
+  "prompt": "Given a list of integers and a nonnegative k, return True when two equal values sit at different indices at most k positions apart, and False otherwise. k = 0 can never match, because two equal values must occupy different indices.",
+  "hint": "Keep the most recent index of each value and check the distance before overwriting it.",
+  "explanation": "The scan stores the last index seen for every value. At each step the distance i - last[v] tells whether the previous occurrence is still inside the window of size k; if it is, the answer is True. Overwriting last[v] with the current index matters, because a stale index outside the window must not be reused for a later match. For n values and w distinct keys the cost is O(n) time and O(w) space.",
+  "complexity": "O(n) time · O(w) space for w distinct values",
+  "code": "def solve(values, k):\n    last = {}\n    for i, v in enumerate(values):\n        if v in last and i - last[v] <= k:\n            return True\n        last[v] = i\n    return False",
+  "examples": [
+    [
+      [
+        [
+          1,
+          2,
+          3,
+          1
+        ],
+        3
+      ],
+      true
+    ],
+    [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          1
+        ],
+        3
+      ],
+      false
+    ],
+    [
+      [
+        [
+          1,
+          1
+        ],
+        0
+      ],
+      false
+    ],
+    [
+      [
+        [
+          5
+        ],
+        2
+      ],
+      false
+    ],
+    [
+      [
+        [
+          1,
+          2,
+          1,
+          2
+        ],
+        1
+      ],
+      false
+    ]
+  ]
+}

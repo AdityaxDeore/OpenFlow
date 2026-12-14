@@ -1,0 +1,44 @@
+{
+  "id": "first-unique-character",
+  "track": "DSA",
+  "topic": "Strings",
+  "title": "Index of the first character that appears once",
+  "level": "Easy",
+  "prompt": "Given a lowercase English string, return the zero-based index of the first character that appears exactly once in the whole string. Return -1 when no character qualifies.",
+  "hint": "Count every character first, then scan left to right for the first count of one.",
+  "explanation": "One pass builds a frequency map in O(1) extra work per character, because the alphabet is fixed at 26 letters. A second pass walks the string from index 0 and stops at the first character whose count is 1, which guarantees the earliest such index. If the scan finishes, no character is unique and the answer is -1.",
+  "complexity": "O(n) time · O(1) space for a fixed 26-letter alphabet",
+  "code": "def solve(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    for i, ch in enumerate(text):\n        if counts[ch] == 1:\n            return i\n    return -1",
+  "examples": [
+    [
+      [
+        "swiss"
+      ],
+      1
+    ],
+    [
+      [
+        "aabb"
+      ],
+      -1
+    ],
+    [
+      [
+        ""
+      ],
+      -1
+    ],
+    [
+      [
+        "z"
+      ],
+      0
+    ],
+    [
+      [
+        "aabbc"
+      ],
+      4
+    ]
+  ]
+}

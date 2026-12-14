@@ -1,0 +1,43 @@
+{
+  "id": "first-slot",
+  "track": "DSA",
+  "topic": "Binary search",
+  "title": "Find the earliest eligible slot",
+  "level": "Easy",
+  "prompt": "In sorted start times, return the first index whose value is at least the arrival time. Return the list length if no slot qualifies.",
+  "hint": "Maintain a half-open interval of possible indices.",
+  "explanation": "If the middle value is too small, every value to its left is too small. Otherwise keep the middle index as a candidate by moving the upper boundary.",
+  "complexity": "O(log n) time · O(1) space",
+  "code": "def solve(slots, arrival):\n    lo, hi = 0, len(slots)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if slots[mid] < arrival:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+  "examples": [
+    [
+      [
+        [
+          2,
+          4,
+          4,
+          9
+        ],
+        4
+      ],
+      1
+    ],
+    [
+      [
+        [],
+        1
+      ],
+      0
+    ],
+    [
+      [
+        [
+          2,
+          3
+        ],
+        9
+      ],
+      2
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lost-update",
+  "track": "CS fundamentals",
+  "topic": "DBMS",
+  "title": "Lost update in transaction schedule",
+  "prompt": "T1 and T2 both read row R (balance=100) under PostgreSQL READ COMMITTED. T1 adds 10 and commits. T2 calculates 120 from its earlier read of 100 and later writes that stale absolute value after T1 commits, then T2 commits. What is the final balance?",
+  "options": [
+    "110 (only T1's change is kept)",
+    "120 (only T2's change survives, T1's is lost)",
+    "100 (both changes are lost, the lost update problem)",
+    "130 (both changes are applied correctly)"
+  ],
+  "answer": 1,
+  "explanation": "Step by step: T1 reads balance=100. T2 reads balance=100 (current when read before T1 commits). T1 adds 10 and commits, making the committed balance 110. T2's earlier read of 100 becomes stale once T1 commits 110. T2 still holds its stale read of 100, calculates 100+20=120, and writes the absolute value 120 after T1 commits, then T2 commits. That write overwrites T1's committed 110 with a value derived from stale data, so T1's +10 is lost. An atomic increment such as UPDATE ... SET balance = balance + 20 would instead apply to the current committed value and leave 130. That connects to answer 1, leaving a final balance of 120."
+}

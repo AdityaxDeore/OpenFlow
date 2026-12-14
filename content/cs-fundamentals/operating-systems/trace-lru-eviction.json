@@ -1,0 +1,15 @@
+{
+  "id": "trace-lru-eviction",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Trace an LRU page eviction",
+  "prompt": "A process has three initially empty page frames and uses least recently used (LRU) replacement. It accesses pages A, B, C, A, D in that order. Which page is evicted when D arrives?",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "answer": 1,
+  "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B."
+}

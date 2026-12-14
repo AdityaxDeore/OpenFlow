@@ -1,0 +1,15 @@
+{
+  "id": "return-trip",
+  "track": "Aptitude",
+  "topic": "Speed & distance",
+  "title": "Average a return journey",
+  "prompt": "A bus travels 60 km at 30 km/h and returns the same distance at 60 km/h. What is its average speed?",
+  "options": [
+    "36 km/h",
+    "40 km/h",
+    "45 km/h",
+    "50 km/h"
+  ],
+  "answer": 1,
+  "explanation": "Use total distance divided by total time. The trip covers 120 km in 2 + 1 hours, so the average is 40 km/h."
+}

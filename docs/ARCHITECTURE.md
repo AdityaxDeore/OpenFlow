@@ -1,6 +1,6 @@
 # OpenFlow architecture
 
-Status: accepted direction for incremental modernization; proposed paths are not yet migrated. Scope of phases 0–1: stabilization and documentation only.
+The curriculum uses individual JSON files. Application routes and feature modules retain their existing paths.
 
 ## Decision
 
@@ -11,7 +11,7 @@ Retain a single Next.js App Router application with React, TypeScript, CSS and o
 - app/: routes, page composition, route-local UI and global styles.
 - components/tracks/: shared learning track cards and icons.
 - lib/: curriculum, track selectors, account, progress and filter helpers.
-- content/: three JSON banks; still the authoritative curriculum.
+- content/: one authoritative JSON object per exercise, grouped by track and topic.
 - tests/: Python content tests, Node guest-progress tests and Playwright browser tests.
 - supabase/: migrations and ownership checks.
 
@@ -53,7 +53,9 @@ Use lowercase kebab-case for folders, helpers, content IDs and topic slugs; Pasc
 
 ## Curriculum migration contract
 
-Until a dedicated migration is merged, add exercises to the current JSON banks and maintain the existing README count contract. Future per-exercise files must preserve exact IDs, payloads, track labels, topic strings and catalog ordering (including next-exercise behavior and daily challenge selection). Use an explicit ordering manifest or equivalent stable rule, not filesystem order. Build a deterministic validated catalog from source files, reject duplicate IDs and invalid schemas, and ensure build/dev/test entrypoints use it consistently. Avoid dual writable sources. Automate README statistics through a clearly delimited generated section; retain strict validation and test stale counts. Do not migrate content or alter its schema during phases 0–1.
+The Node generator reads the track folders, checks IDs, track names and paths, and writes ignored JSON arrays to `generated/` for application and test imports. The npm dev, build, typecheck and browser test scripts regenerate them first. For direct tool invocations run `npm run catalog` first. Run the Python suite to check raw duplicate keys, exercise schemas, examples, source parity and deterministic order.
+
+The frozen `scripts/original-order.json` preserves the sequence of the original exercises. New exercises follow those IDs sorted by ASCII ID within each track, independent of filesystem enumeration. Adding an exercise can change the daily selection or next link. URLs and stored answers use stable IDs. The README links to the live counts on the learning hub so simultaneous contributions do not require editing the same lines.
 
 ## Compatibility and quality gates
 

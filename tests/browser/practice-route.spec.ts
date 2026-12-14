@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import aptitude from "../../content/aptitude.json";
-import cs from "../../content/cs.json";
-import dsa from "../../content/dsa.json";
+import aptitude from "../../generated/aptitude.json";
+import cs from "../../generated/cs.json";
+import dsa from "../../generated/dsa.json";
 
 // Derived from the content banks on purpose: these checks describe the routing
 // contract, so they must keep working when exercises are added or reordered.

@@ -1,0 +1,61 @@
+{
+  "id": "detect-linked-cycle",
+  "track": "DSA",
+  "topic": "Linked lists",
+  "title": "Detect a cycle with two pointers",
+  "level": "Medium",
+  "prompt": "Create one node per array value in order. The tail links to the node at zero-based index entry, or to null if entry is -1. An empty list has entry -1. Use entry only to build the input. Detect a cycle by following links and return a Boolean.",
+  "hint": "Advance one pointer by one link and the other by two. Compare node identity.",
+  "explanation": "In A → B → C → B, both pointers start at A. After one move they are at B and C. After two moves both reach C. In an acyclic chain the fast pointer reaches the end.",
+  "complexity": "O(n) time and O(1) auxiliary space for detection. Constructing nodes from the JSON input uses O(n) space.",
+  "code": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\n\ndef has_cycle(head):\n    slow = fast = head\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False\n\n\ndef solve(values, entry):\n    nodes = [Node(value) for value in values]\n    for i in range(1, len(nodes)):\n        nodes[i - 1].next = nodes[i]\n    if nodes and entry != -1:\n        nodes[-1].next = nodes[entry]\n    return has_cycle(nodes[0] if nodes else None)",
+  "examples": [
+    [
+      [
+        [],
+        -1
+      ],
+      false
+    ],
+    [
+      [
+        [
+          6
+        ],
+        -1
+      ],
+      false
+    ],
+    [
+      [
+        [
+          6
+        ],
+        0
+      ],
+      true
+    ],
+    [
+      [
+        [
+          4,
+          4,
+          4
+        ],
+        -1
+      ],
+      false
+    ],
+    [
+      [
+        [
+          3,
+          7,
+          2
+        ],
+        1
+      ],
+      true
+    ]
+  ]
+}

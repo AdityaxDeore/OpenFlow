@@ -1,0 +1,44 @@
+{
+  "id": "recursive-digit-sum",
+  "track": "DSA",
+  "topic": "Recursion",
+  "title": "Sum the digits with recursion",
+  "level": "Easy",
+  "prompt": "Given a nonnegative integer n up to 1,000,000,000, return the sum of its digits. Use recursion so each call peels off exactly one digit.",
+  "hint": "What is left of the number once you drop its last digit?",
+  "explanation": "Each call adds n % 10 and recurses on n // 10, so the inputs shrink from 507 to 50 to 5 to 0 while collecting 7, then 0, then 5 for a total of 12. The base case is any single digit, where that digit is already the answer, and zero returns zero. For d digits the cost is O(d) time and O(d) stack frames.",
+  "complexity": "O(d) time · O(d) stack space, where d is the number of digits",
+  "code": "def solve(n):\n    if n < 10:\n        return n\n    return n % 10 + solve(n // 10)",
+  "examples": [
+    [
+      [
+        0
+      ],
+      0
+    ],
+    [
+      [
+        7
+      ],
+      7
+    ],
+    [
+      [
+        507
+      ],
+      12
+    ],
+    [
+      [
+        1001
+      ],
+      2
+    ],
+    [
+      [
+        1000000000
+      ],
+      1
+    ]
+  ]
+}

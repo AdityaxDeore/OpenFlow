@@ -1,0 +1,15 @@
+{
+  "id": "meridian-passage-main-claim",
+  "track": "Aptitude",
+  "topic": "Verbal reasoning",
+  "title": "State the main claim of a hiring announcement",
+  "prompt": "Meridian Systems will replace the first-round coding test in its campus hiring with a thirty-minute pair-programming session, starting next season. The company says the change follows an internal review in which candidates who scored well on the written test often could not explain their own submitted code out loud. Recruiters have welcomed the move. Two campus placement officers, however, pointed out that a pair session needs one engineer per candidate, and Meridian cannot staff that at the scale of its current drives. Meridian plans to run the format at four campuses before deciding whether to extend it.\n\nWhich statement best expresses the main claim of the passage?",
+  "options": [
+    "Meridian is replacing its first-round test with pair programming, but will decide whether to extend it only after a limited trial.",
+    "Meridian has proved that pair programming selects better engineers than a written coding test.",
+    "Campus placement officers oppose Meridian's change because it will slow down hiring.",
+    "Recruiters believe the written coding test was the strongest part of Meridian's process."
+  ],
+  "answer": 0,
+  "explanation": "The passage reports a decision plus a condition: the change starts next season and a four-campus trial comes before any extension. Option 2 is the strongest distractor, but the internal review only found that strong test-takers could not explain their code, which is not the same as proving pair sessions select better engineers. Option 3 overstates the officers, who raised a staffing constraint rather than opposition, and option 4 contradicts the passage, where recruiters welcomed the move."
+}

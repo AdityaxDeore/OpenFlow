@@ -1,0 +1,15 @@
+{
+  "id": "funnel-pooled-rate",
+  "track": "Aptitude",
+  "topic": "Data interpretation",
+  "title": "Calculate the overall offer rate",
+  "prompt": "North recorded 12 offers from 120 applicants. South recorded 16 offers from 80 applicants. Each student applied at one campus only. What percentage of all applicants received an offer?",
+  "options": [
+    "14%",
+    "15%",
+    "20%",
+    "28%"
+  ],
+  "answer": 0,
+  "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily."
+}

@@ -1,0 +1,108 @@
+{
+  "id": "next-warmer-day",
+  "track": "DSA",
+  "topic": "Stacks",
+  "title": "Find the next warmer day",
+  "level": "Medium",
+  "prompt": "A campus weather station records one integer temperature per day. Given 0 to 100,000 readings in chronological order, return a list of the same length. For each day, report how many days pass before the first strictly warmer reading. An equal reading does not count. Return 0 for a day if no warmer day follows it.",
+  "hint": "Keep a stack of day indices still waiting for a warmer reading. Which days can you resolve as soon as today’s reading arrives?",
+  "explanation": "Start with zero waits. Keep unresolved indices on a stack with temperatures in non-increasing order from bottom to top. When today is warmer than the top day, pop that index and record the difference in indices. This is its first warmer day because any earlier warmer reading would already have popped it. Stop at an equal or warmer reading: every day below it is at least as warm. Push today’s index. For [18, 18, 21], both 18s stay on the stack until 21 resolves them with waits of 2 and 1. Indices left at the end keep 0.",
+  "complexity": "O(n) time · O(n) auxiliary space. Each index is pushed once and popped at most once, so all pops together cost O(n), or O(1) amortized work per day.",
+  "code": "def solve(temperatures):\n    waits = [0] * len(temperatures)\n    pending = []\n    for day, temperature in enumerate(temperatures):\n        while pending and temperatures[pending[-1]] < temperature:\n            earlier = pending.pop()\n            waits[earlier] = day - earlier\n        pending.append(day)\n    return waits",
+  "examples": [
+    [
+      [
+        [
+          20,
+          17,
+          19,
+          19,
+          23,
+          18
+        ]
+      ],
+      [
+        4,
+        1,
+        2,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        [
+          18,
+          18,
+          21
+        ]
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        [
+          12,
+          9,
+          4,
+          -1
+        ]
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        []
+      ],
+      []
+    ],
+    [
+      [
+        [
+          -3,
+          -2,
+          0
+        ]
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        [
+          8
+        ]
+      ],
+      [
+        0
+      ]
+    ]
+  ]
+}

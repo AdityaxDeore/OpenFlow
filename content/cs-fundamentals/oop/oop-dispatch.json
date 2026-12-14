@@ -1,0 +1,15 @@
+{
+  "id": "oop-dispatch",
+  "track": "CS fundamentals",
+  "topic": "OOP",
+  "title": "Trace a virtual method call",
+  "prompt": "A Java Animal reference points to a Dog object. Dog overrides the instance method speak(). Which implementation runs for animal.speak()?",
+  "options": [
+    "Animal.speak",
+    "Dog.speak",
+    "Both automatically",
+    "It depends on the variable name"
+  ],
+  "answer": 1,
+  "explanation": "Dynamic dispatch selects the override using the runtime class of the object."
+}

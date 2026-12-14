@@ -1,6 +1,10 @@
 # Modernization coordination
 
-Snapshot: 2026-12-12 IST. This is a path-overlap audit, not approval of contributor implementations or CI.
+Historical snapshot: 2026-12-12 IST. This is a path-overlap audit, not approval of contributor implementations or CI.
+
+## Exercise files
+
+The three legacy array files have moved to `content/dsa/`, `content/aptitude/` and `content/cs-fundamentals/`. See [the contributor guide](../CONTRIBUTING.md#add-or-port-a-question) for existing branches. The first migration comparison requires exact equality with all three base arrays. Subsequent PRs check retained IDs per track. The table below records the earlier layout.
 
 ## Active contributor PRs at audit time
 
@@ -23,7 +27,7 @@ Snapshot: 2026-12-12 IST. This is a path-overlap audit, not approval of contribu
 
 1. Re-fetch main, open PRs and issue assignments immediately before any refactor; this snapshot becomes stale.
 2. Document exact paths and interfaces affected; coordinate with assigned contributors before moving files. Do not reassign or close their work as part of migration.
-3. Land small PRs with unchanged behavior and passing required checks. Reconcile README counts after content changes; do not weaken validation.
+3. Land small PRs with unchanged behavior and passing required checks. Verify live track counts after content changes; do not weaken validation.
 4. For content migration, compare canonical records by ID and order before/after, validate all reference cases and check generated output determinism. Update tests, docs and import consumers atomically.
 5. For application moves, verify all routes, import paths, keyboard navigation, mobile layout, guest progress, mock restoration and account boundaries. Keep storage keys and database contracts stable.
 6. Recheck head SHA and current base before merging; verify main CI after merge. Stop if checks fail, are missing, or if contributor conflicts are unresolved.

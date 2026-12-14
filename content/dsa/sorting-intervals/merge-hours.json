@@ -1,0 +1,68 @@
+{
+  "id": "merge-hours",
+  "track": "DSA",
+  "topic": "Sorting & intervals",
+  "title": "Merge overlapping bookings",
+  "level": "Medium",
+  "prompt": "Merge closed intervals that overlap or share an endpoint. Return intervals sorted by start time. Endpoints are integers with start ≤ end.",
+  "hint": "After sorting by start time, only the last merged interval can overlap the next one.",
+  "explanation": "Extend the last end to the larger end. Start a new interval when the next start exceeds the last end.",
+  "complexity": "O(n log n) time · O(n) space",
+  "code": "def solve(intervals):\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+  "examples": [
+    [
+      [
+        [
+          [
+            8,
+            9
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      ],
+      [
+        [
+          1,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    ],
+    [
+      [
+        []
+      ],
+      []
+    ],
+    [
+      [
+        [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      [
+        [
+          1,
+          10
+        ]
+      ]
+    ]
+  ]
+}

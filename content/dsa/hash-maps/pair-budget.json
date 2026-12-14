@@ -1,0 +1,50 @@
+{
+  "id": "pair-budget",
+  "track": "DSA",
+  "topic": "Hash maps",
+  "title": "Find a pair within the exact budget",
+  "level": "Easy",
+  "prompt": "Given integer prices and a budget, return indices of two distinct prices whose sum equals the budget. Return an empty list if none exist. At most one pair is valid.",
+  "hint": "Which prior price would complete the current one?",
+  "explanation": "Look up the complement before storing the current index. This prevents one entry from pairing with itself and handles equal prices at different indices.",
+  "complexity": "O(n) expected time · O(n) space",
+  "code": "def solve(prices, budget):\n    seen = {}\n    for i, price in enumerate(prices):\n        if budget - price in seen:\n            return [seen[budget - price], i]\n        seen[price] = i\n    return []",
+  "examples": [
+    [
+      [
+        [
+          4,
+          7,
+          2
+        ],
+        9
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        [
+          3,
+          3
+        ],
+        6
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        [
+          4
+        ],
+        8
+      ],
+      []
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "number-remainders",
+  "track": "Aptitude",
+  "topic": "Number systems",
+  "title": "Find the remainder",
+  "prompt": "A positive integer leaves remainder 3 on division by 7. What remainder does twice that integer plus 4 leave on division by 7?",
+  "options": [
+    "1",
+    "2",
+    "3",
+    "6"
+  ],
+  "answer": 2,
+  "explanation": "Write the integer as 7k + 3. Twice the integer plus 4 is 14k + 10, which leaves remainder 3."
+}

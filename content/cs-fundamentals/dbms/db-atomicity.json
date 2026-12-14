@@ -1,0 +1,15 @@
+{
+  "id": "db-atomicity",
+  "track": "CS fundamentals",
+  "topic": "DBMS",
+  "title": "Recover a partial transfer",
+  "prompt": "A transaction debits one account and credits another. A failure after the debit must leave neither change committed. Which ACID property expresses this?",
+  "options": [
+    "Isolation",
+    "Durability",
+    "Atomicity",
+    "Consistency"
+  ],
+  "answer": 2,
+  "explanation": "Atomicity makes the transaction an indivisible unit. Its changes commit together or are rolled back together."
+}

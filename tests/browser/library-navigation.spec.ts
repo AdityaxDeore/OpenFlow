@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import dsa from "../../content/dsa.json";
+import dsa from "../../generated/dsa.json";
 
 const firstDrill = dsa[0];
 

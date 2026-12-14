@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import aptitude from "../../content/aptitude.json";
-import cs from "../../content/cs.json";
+import aptitude from "../../generated/aptitude.json";
+import cs from "../../generated/cs.json";
 
 async function startMock(page: Page) {
   await page.goto("/mock");

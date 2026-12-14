@@ -1,0 +1,15 @@
+{
+  "id": "loan-interest",
+  "track": "Aptitude",
+  "topic": "Simple interest",
+  "title": "Calculate an annual rate",
+  "prompt": "A principal of ₹5,000 earns ₹750 simple interest in three years. What is the annual rate?",
+  "options": [
+    "3%",
+    "5%",
+    "7.5%",
+    "15%"
+  ],
+  "answer": 1,
+  "explanation": "Annual interest is 750/3 = ₹250. Divide 250 by 5,000 to get 0.05, or 5%."
+}

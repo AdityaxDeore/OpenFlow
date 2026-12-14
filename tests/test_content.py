@@ -5,11 +5,30 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import shutil
+import tempfile
 import unittest
 
-from scripts.catalog_counts import BANKS, load_bank, refresh
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content"
+BANKS = {"dsa": "dsa", "aptitude": "aptitude", "cs": "cs-fundamentals"}
 
-CONTENT = Path(__file__).resolve().parents[1] / "content"
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key {key!r}. Check the object boundary after merging.")
+        result[key] = value
+    return result
+
+
+def load_bank(name):
+    return json.loads((ROOT / "generated" / f"{name}.json").read_bytes(), object_pairs_hook=unique_keys)
+
+
+def generate():
+    subprocess.run(["node", "scripts/build-catalog.mjs"], cwd=ROOT, check=True)
 
 
 def validate_id(value, seen):
@@ -30,10 +49,50 @@ def check_retained(previous, current):
 
 
 class CatalogTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        generate()
+
+    def test_source_parity_and_order(self):
+        original = json.loads((ROOT / "scripts/original-order.json").read_bytes(), object_pairs_hook=unique_keys)
+        for name, folder in BANKS.items():
+            records = {}
+            for path in (CONTENT / folder).glob("*/*.json"):
+                with self.subTest(path=path):
+                    record = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
+                    self.assertEqual(path.stem, record["id"])
+                    self.assertNotIn(path.stem, records)
+                    records[path.stem] = record
+            ids = original[name] + sorted(set(records) - set(original[name]))
+            self.assertEqual(load_bank(name), [records[key] for key in ids])
+
+    def test_deterministic_output(self):
+        files = [ROOT / "generated" / f"{name}.json" for name in BANKS]
+        before = [path.read_bytes() for path in files]
+        generate()
+        self.assertEqual(before, [path.read_bytes() for path in files])
+
+    def test_two_independent_additions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copytree(CONTENT, root / "content")
+            (root / "scripts").mkdir()
+            for script in ("build-catalog.mjs", "original-order.json"):
+                shutil.copy(ROOT / "scripts" / script, root / "scripts")
+            sample = next((root / "content/dsa").glob("*/*.json"))
+            record = json.loads(sample.read_bytes())
+            added = ["zz-test-beta", "zz-test-alpha"]
+            for key in added:
+                sample.with_name(key + ".json").write_text(json.dumps(dict(record, id=key)))
+            subprocess.run(["node", "scripts/build-catalog.mjs"], cwd=root, check=True)
+            ids = [q["id"] for q in json.loads((root / "generated/dsa.json").read_bytes())]
+            self.assertEqual([key for key in ids if key in added], sorted(added))
+            self.assertEqual([key for key in ids if key not in added], [q["id"] for q in load_bank("dsa")])
+
     def test_content_contract(self):
         ids = set()
         for name, track in [("dsa", "DSA"), ("aptitude", "Aptitude"), ("cs", "CS fundamentals")]:
-            questions = load_bank((CONTENT / f"{name}.json").read_bytes())
+            questions = load_bank(name)
             self.assertGreaterEqual(len(questions), 3)
             for q in questions:
                 with self.subTest(id=q["id"]):
@@ -68,7 +127,7 @@ for args, expected in json.load(sys.stdin):
     if actual != expected or type(actual) is not type(expected):
         raise AssertionError(f"{args!r}: expected {expected!r}, got {actual!r}")
 """
-        for q in load_bank((CONTENT / "dsa.json").read_bytes()):
+        for q in load_bank("dsa"):
             with self.subTest(id=q["id"]):
                 cases = list(q["examples"])
                 if q["id"] == "team-combinations-backtracking":
@@ -86,7 +145,7 @@ for args, expected in json.load(sys.stdin):
 
     def test_duplicate_fields_rejected(self):
         with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
-            load_bank('[{"id":"first","id":"second"}]')
+            json.loads('{"id":"first","id":"second"}', object_pairs_hook=unique_keys)
 
     def test_replacement_cannot_hide_lost_id(self):
         with self.assertRaisesRegex(ValueError, "first"):
@@ -94,103 +153,27 @@ for args, expected in json.load(sys.stdin):
 
     @unittest.skipUnless(os.getenv("CATALOG_BASE_SHA"), "Set CATALOG_BASE_SHA to compare with base")
     def test_preserve_existing_ids(self):
-        for name in BANKS:
-            path = f"content/{name}.json"
-            base = subprocess.check_output(
-                ["git", "show", f"{os.environ['CATALOG_BASE_SHA']}:{path}"], cwd=CONTENT.parent
-            )
-            current = load_bank((CONTENT.parent / path).read_bytes())
+        base = os.environ["CATALOG_BASE_SHA"]
+        paths = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", base, "content"], cwd=ROOT, text=True
+        ).splitlines()
+        for name, folder in BANKS.items():
+            current = load_bank(name)
+            old = f"content/{name}.json"
             with self.subTest(bank=name):
-                check_retained([q["id"] for q in load_bank(base)], [q["id"] for q in current])
+                if old in paths:
+                    # During the transition even a reordered or edited answer must fail.
+                    raw = subprocess.check_output(["git", "show", f"{base}:{old}"], cwd=ROOT)
+                    self.assertEqual(current, json.loads(raw, object_pairs_hook=unique_keys))
+                else:
+                    previous = [Path(path).stem for path in paths
+                                if path.startswith(f"content/{folder}/") and path.endswith(".json")]
+                    self.assertTrue(previous, f"Missing base catalog for {folder}")
+                    check_retained(previous, [q["id"] for q in current])
 
-    def test_refresh_counts(self):
-        original = (CONTENT.parent / "README.md").read_text(encoding="utf-8")
-        counts = {"dsa": 101, "aptitude": 102, "cs": 103}
-        updated = refresh(original, counts)
-        self.assertEqual(self.get_readme_counts(updated), (counts, 306))
-        self.assertEqual(refresh(updated, counts), updated)
-        with self.assertRaises(ValueError):
-            refresh(original.replace("content/cs.json", "missing.json"), counts)
-
-    def count_exercises(self):
-        names = ["aptitude", "cs", "dsa"] 
-        counts = {}
-        
-        for name in names:
-            json_content = json.loads(
-                (CONTENT / f"{name}.json").read_text(encoding="utf-8")
-            )
-            number_exercises = len(json_content)
-            counts[name] = number_exercises
-
-        total = sum(counts.values())
-        return counts, total
-
-    def get_readme_counts(self, readme_content=None):
-        if readme_content is None:
-            README = CONTENT.parent / "README.md"
-            readme_content = README.read_text(encoding="utf-8")
-
-        counts = {}
-
-        pattern = r"\[[^\]]+\]\(content/(\w+)\.json\)\s*\|\s*(\d+)\s*\|"
-
-        for name, count in re.findall(pattern, readme_content):
-            counts[name] = int(count)
-
-        # find first matching pattern
-        total_match = re.search(
-            r"\*\*(\d+)\s+exercises\*\*",
-            readme_content
-        )
-
-        if total_match is None:
-            raise ValueError("Total exercise count not found in README")
-
-        total = int(total_match.group(1))
-
-        return counts, total
-
-    def test_incorrect_readme_counts(self):
-        actual_counts, actual_total = self.count_exercises()
-
-        fixture = f"""
-        **{actual_total} exercises**
-
-        | Track | Exercises |
-        | --- | --- |
-        | [DSA](content/dsa.json) | {actual_counts["dsa"] + 1} |
-        | [Aptitude](content/aptitude.json) | {actual_counts["aptitude"]} |
-        | [CS fundamentals](content/cs.json) | {actual_counts["cs"]} |
-        """
-
-        readme_counts, _ = self.get_readme_counts(fixture)
-
-        with self.assertRaises(AssertionError):
-            self.assertEqual(actual_counts, readme_counts)
-
-
-    def test_incorrect_readme_total(self):
-        actual_counts, actual_total = self.count_exercises()
-
-        fixture = f"""
-        **{actual_total + 1} exercises**
-
-        | Track | Exercises |
-        | --- | --- |
-        | [DSA](content/dsa.json) | {actual_counts["dsa"]} |
-        | [Aptitude](content/aptitude.json) | {actual_counts["aptitude"]} |
-        | [CS fundamentals](content/cs.json) | {actual_counts["cs"]} |
-        """
-
-        _, readme_total = self.get_readme_counts(fixture)
-
-        with self.assertRaises(AssertionError):
-            self.assertEqual(actual_total, readme_total)
-
-    def test_readme_counts(self):
-        self.assertEqual(
-            self.count_exercises(),
-            self.get_readme_counts(),
-            "README counts do not match the catalogs. Run python scripts/catalog_counts.py"
-        )
+    def test_readme_points_to_live_counts(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("(https://open-flow-sable.vercel.app/tracks)", text)
+        self.assertNotRegex(text, r"\*\*\d+ exercises\*\*")
+        for folder in BANKS.values():
+            self.assertIn(f"](content/{folder}/)", text)

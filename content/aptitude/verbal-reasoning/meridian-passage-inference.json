@@ -1,0 +1,15 @@
+{
+  "id": "meridian-passage-inference",
+  "track": "Aptitude",
+  "topic": "Verbal reasoning",
+  "title": "Draw an inference the passage supports",
+  "prompt": "Meridian Systems will replace the first-round coding test in its campus hiring with a thirty-minute pair-programming session, starting next season. The company says the change follows an internal review in which candidates who scored well on the written test often could not explain their own submitted code out loud. Recruiters have welcomed the move. Two campus placement officers, however, pointed out that a pair session needs one engineer per candidate, and Meridian cannot staff that at the scale of its current drives. Meridian plans to run the format at four campuses before deciding whether to extend it.\n\nWhich statement is best supported by the passage?",
+  "options": [
+    "If Meridian extends the format beyond four campuses, it will need substantially more engineer time per candidate than it uses today.",
+    "Meridian will abandon pair programming after the four-campus trial.",
+    "The internal review measured how candidates performed once hired.",
+    "Recruiters expect the pair session to take less engineering time than the written test."
+  ],
+  "answer": 0,
+  "explanation": "The supporting sentence is the officers' observation that a pair session needs one engineer per candidate and Meridian cannot staff that at current scale, so expanding it implies more engineer time per candidate. Option 2 is unsupported in either direction: the passage says the decision comes after the trial, not what the decision will be. Option 3 misreads the review, which compared written-test scores with the ability to explain code, not with on-the-job performance. Option 4 is contradicted, since the officers' concern is exactly that the new format is expensive in engineering time."
+}

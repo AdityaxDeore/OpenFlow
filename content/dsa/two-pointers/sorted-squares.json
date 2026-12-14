@@ -1,0 +1,48 @@
+{
+  "id": "sorted-squares",
+  "track": "DSA",
+  "topic": "Two pointers",
+  "title": "Order squared readings",
+  "level": "Easy",
+  "prompt": "Given sorted integers, return their squares in nondecreasing order.",
+  "hint": "The largest absolute value is at one of the two ends.",
+  "explanation": "Fill the output from right to left. After consuming the larger end, the remaining interval is still sorted.",
+  "complexity": "O(n) time · O(n) output space",
+  "code": "def solve(values):\n    left, right = 0, len(values) - 1\n    out = [0] * len(values)\n    for i in range(right, -1, -1):\n        if abs(values[left]) > abs(values[right]):\n            out[i] = values[left] ** 2\n            left += 1\n        else:\n            out[i] = values[right] ** 2\n            right -= 1\n    return out",
+  "examples": [
+    [
+      [
+        [
+          -5,
+          -2,
+          1,
+          4
+        ]
+      ],
+      [
+        1,
+        4,
+        16,
+        25
+      ]
+    ],
+    [
+      [
+        []
+      ],
+      []
+    ],
+    [
+      [
+        [
+          -2,
+          -2
+        ]
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  ]
+}

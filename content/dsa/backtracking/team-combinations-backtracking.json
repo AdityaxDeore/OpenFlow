@@ -1,0 +1,90 @@
+{
+  "id": "team-combinations-backtracking",
+  "track": "DSA",
+  "topic": "Backtracking",
+  "title": "Enumerate every size-k team once",
+  "level": "Medium",
+  "prompt": "Given a list of distinct candidate IDs and a team size k, return every size-k combination exactly once, in lexicographic order by ID. Order inside a combination must also be ascending. Return an empty list when k is negative or larger than the pool. A pool of n IDs therefore yields C(n, k) combinations.",
+  "hint": "Sort the pool once, then only ever extend a combination with IDs that come after the last one chosen.",
+  "explanation": "Sort the IDs and choose them in increasing index order. If the path needs r more members, the latest legal next index is n − r. Skipping later indices avoids exploring partial teams that can never reach size k. Each complete team is copied before backtracking. A team of size zero has exactly one solution, the empty team.",
+  "complexity": "For valid k, O(n log n + (k + 1) × C(n, k)) time including sorting, O(n + k) auxiliary space for the sorted copy, path and recursion, and O((k + 1) × C(n, k)) result space. Invalid sizes take O(1) time.",
+  "code": "def solve(candidates, k):\n    if k < 0 or k > len(candidates):\n        return []\n    pool = sorted(candidates)\n    results = []\n    path = []\n\n    def choose(start):\n        remaining = k - len(path)\n        if remaining == 0:\n            results.append(list(path))\n            return\n        for i in range(start, len(pool) - remaining + 1):\n            path.append(pool[i])\n            choose(i + 1)\n            path.pop()\n\n    choose(0)\n    return results",
+  "examples": [
+    [
+      [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        2
+      ],
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "c",
+          "a",
+          "b"
+        ],
+        2
+      ],
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          "a",
+          "b"
+        ],
+        0
+      ],
+      [
+        []
+      ]
+    ],
+    [
+      [
+        [
+          "a"
+        ],
+        3
+      ],
+      []
+    ],
+    [
+      [
+        [],
+        1
+      ],
+      []
+    ]
+  ]
+}

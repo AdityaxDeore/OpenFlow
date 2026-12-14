@@ -1,0 +1,15 @@
+{
+  "id": "successive-percentage-change",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Net change after a rise and a fall of the same percentage",
+  "prompt": "A quantity increases by 20% and then decreases by 20%. What is the net change?",
+  "options": [
+    "A 4% decrease",
+    "No net change",
+    "A 4 percentage point decrease",
+    "A 2% decrease"
+  ],
+  "answer": 0,
+  "explanation": "Start at 100. A 20% rise gives 120, and 20% of 120 is 24, so the fall lands on 96. The result is 4 below the start, which is a 4% decrease on the original 100. It is not a 4 percentage point change, because that phrase compares two rates on the same base, and it is not zero, because the rise and the fall act on different bases."
+}

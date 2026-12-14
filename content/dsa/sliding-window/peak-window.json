@@ -1,0 +1,45 @@
+{
+  "id": "peak-window",
+  "track": "DSA",
+  "topic": "Sliding window",
+  "title": "Find the busiest interval",
+  "level": "Easy",
+  "prompt": "Given hourly counts and a window length k, return the maximum total across k consecutive hours. Assume 1 ≤ k ≤ the number of hours.",
+  "hint": "Move the window by adding one value and removing one.",
+  "explanation": "The overlapping hours contribute equally to consecutive windows. Updating their difference avoids summing each window again.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(counts, k):\n    total = sum(counts[i] for i in range(k))\n    best = total\n    for i in range(k, len(counts)):\n        total += counts[i] - counts[i - k]\n        best = max(best, total)\n    return best",
+  "examples": [
+    [
+      [
+        [
+          2,
+          5,
+          1,
+          8
+        ],
+        2
+      ],
+      9
+    ],
+    [
+      [
+        [
+          3
+        ],
+        1
+      ],
+      3
+    ],
+    [
+      [
+        [
+          0,
+          0
+        ],
+        2
+      ],
+      0
+    ]
+  ]
+}

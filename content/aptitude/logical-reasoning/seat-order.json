@@ -1,0 +1,15 @@
+{
+  "id": "seat-order",
+  "track": "Aptitude",
+  "topic": "Logical reasoning",
+  "title": "Resolve an ordering",
+  "prompt": "Four people stand in a queue. Dia is ahead of Ali. Ali is ahead of Bea. Chen is behind Bea. Who must be second?",
+  "options": [
+    "Dia",
+    "Chen",
+    "Bea",
+    "Ali"
+  ],
+  "answer": 3,
+  "explanation": "The constraints give one complete order, from front to back: Dia, Ali, Bea, Chen."
+}

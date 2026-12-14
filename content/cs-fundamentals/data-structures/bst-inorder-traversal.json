@@ -1,0 +1,15 @@
+{
+  "id": "bst-inorder-traversal",
+  "track": "CS fundamentals",
+  "topic": "Data structures",
+  "title": "Inorder traversal of a binary search tree",
+  "prompt": "Insert 50, 30, 70, 20, 40 and 60 into an empty binary search tree in that order. The tree ends up with 50 at the root, 30 as its left child and 70 as its right child. Node 30 has 20 as its left child and 40 as its right child, and node 70 has 60 as its left child. Which order does an inorder traversal visit the nodes?",
+  "options": [
+    "20, 30, 40, 50, 60, 70",
+    "50, 30, 20, 40, 70, 60",
+    "20, 40, 30, 60, 70, 50",
+    "70, 60, 50, 40, 30, 20"
+  ],
+  "answer": 0,
+  "explanation": "An inorder traversal visits the left subtree, then the node, then the right subtree. From the root 50 it goes left into 30, then left again to 20, which gives 20, 30, 40. It then visits the root 50 and drops into the right subtree, taking 60 before 70. The preorder order would start at 50 and the postorder order would end at 50."
+}

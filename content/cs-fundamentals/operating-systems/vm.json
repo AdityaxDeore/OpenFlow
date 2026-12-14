@@ -1,0 +1,15 @@
+{
+  "id": "vm",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Recognize a page fault",
+  "prompt": "A process reads a valid virtual address whose page is currently on disk. What typically happens first?",
+  "options": [
+    "The CPU swaps the whole process",
+    "A page fault transfers control to the OS",
+    "The process always terminates",
+    "The disk executes the load"
+  ],
+  "answer": 1,
+  "explanation": "The hardware raises a page fault. The OS can load the missing page, update the mapping and restart the instruction."
+}

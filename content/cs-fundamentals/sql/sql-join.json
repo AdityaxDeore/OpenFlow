@@ -1,0 +1,15 @@
+{
+  "id": "sql-join",
+  "track": "CS fundamentals",
+  "topic": "SQL",
+  "title": "Keep unmatched applicants",
+  "prompt": "You need every applicant and any matching interview date. Some applicants have no interview. Which join should you use with applicants on the left?",
+  "options": [
+    "INNER JOIN",
+    "CROSS JOIN",
+    "LEFT JOIN",
+    "RIGHT JOIN"
+  ],
+  "answer": 2,
+  "explanation": "A left join retains each left-side row. Unmatched interview columns are returned as NULL."
+}

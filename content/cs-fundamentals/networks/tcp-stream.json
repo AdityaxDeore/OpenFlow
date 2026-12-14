@@ -1,0 +1,15 @@
+{
+  "id": "tcp-stream",
+  "track": "CS fundamentals",
+  "topic": "Networks",
+  "title": "Read a TCP stream",
+  "prompt": "A client sends two messages using two successful TCP writes. What can a receiver assume about reads?",
+  "options": [
+    "There will be exactly two reads",
+    "Every read ends on a write boundary",
+    "Bytes arrive in order, but read boundaries may differ",
+    "Each write uses exactly one packet"
+  ],
+  "answer": 2,
+  "explanation": "TCP provides an ordered byte stream. Applications must define framing, such as a length prefix, to recover message boundaries."
+}

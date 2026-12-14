@@ -1,0 +1,15 @@
+{
+  "id": "git-merge",
+  "track": "CS fundamentals",
+  "topic": "Git",
+  "title": "Preserve shared history",
+  "prompt": "An incorrect commit is already on a shared branch. Which command creates a new commit that undoes its changes?",
+  "options": [
+    "git reset --hard",
+    "git clean",
+    "git revert",
+    "git fetch"
+  ],
+  "answer": 2,
+  "explanation": "git revert records the inverse change in a new commit so collaborators can keep their existing history."
+}

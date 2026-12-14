@@ -1,0 +1,56 @@
+{
+  "id": "team-hops",
+  "track": "DSA",
+  "topic": "Graphs & BFS",
+  "title": "Count the fewest handoffs",
+  "level": "Medium",
+  "prompt": "A directed adjacency list gives each teammate’s outgoing contacts. Return the fewest edges from start to target, or −1 when unreachable. Indices are valid.",
+  "hint": "In an unweighted graph, process nodes one distance layer at a time.",
+  "explanation": "Mark nodes as seen when enqueuing them. The first visit to the target has the smallest number of handoffs, even when the graph contains cycles.",
+  "complexity": "O(V + E) time · O(V) space",
+  "code": "from collections import deque\n\ndef solve(graph, start, target):\n    queue = deque([(start, 0)])\n    seen = {start}\n    while queue:\n        node, depth = queue.popleft()\n        if node == target:\n            return depth\n        for other in graph[node]:\n            if other not in seen:\n                seen.add(other)\n                queue.append((other, depth + 1))\n    return -1",
+  "examples": [
+    [
+      [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3
+          ],
+          []
+        ],
+        0,
+        3
+      ],
+      2
+    ],
+    [
+      [
+        [
+          [],
+          []
+        ],
+        0,
+        1
+      ],
+      -1
+    ],
+    [
+      [
+        [
+          []
+        ],
+        0,
+        0
+      ],
+      0
+    ]
+  ]
+}
