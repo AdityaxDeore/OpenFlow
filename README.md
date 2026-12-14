@@ -10,11 +10,11 @@ OpenFlow is a free, open-source practice platform for campus placements and tech
 
 ## Choose a learning track
 
-The [learning hub](https://open-flow-sable.vercel.app/tracks) groups **54 exercises** by topic. Open [DSA](https://open-flow-sable.vercel.app/tracks/dsa), [Aptitude](https://open-flow-sable.vercel.app/tracks/aptitude) or [CS fundamentals](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) to browse the exercises.
+The [learning hub](https://open-flow-sable.vercel.app/tracks) groups **55 exercises** by topic. Open [DSA](https://open-flow-sable.vercel.app/tracks/dsa), [Aptitude](https://open-flow-sable.vercel.app/tracks/aptitude) or [CS fundamentals](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) to browse the exercises.
 
 | Question bank | Exercises | How to practise | Try one |
 | --- | ---: | --- | --- |
-| [DSA](content/dsa.json) | 21 | Test your approach against examples, then compare it with the Python solution and complexity analysis. | [Schedule interviews in one room](https://open-flow-sable.vercel.app/practice/interview-room-bookings) |
+| [DSA](content/dsa.json) | 22 | Test your approach against examples, then compare it with the Python solution and complexity analysis. | [Schedule interviews in one room](https://open-flow-sable.vercel.app/practice/interview-room-bookings) |
 | [Aptitude](content/aptitude.json) | 21 | Work through quantitative, logical and verbal reasoning questions with step-by-step explanations. | [Calculate the overall offer rate](https://open-flow-sable.vercel.app/practice/funnel-pooled-rate) |
 | [CS fundamentals](content/cs.json) | 12 | Check your understanding of databases, operating systems, networking, OOP and Git. | [Keep unmatched applicants in a SQL join](https://open-flow-sable.vercel.app/practice/sql-join) |
 
