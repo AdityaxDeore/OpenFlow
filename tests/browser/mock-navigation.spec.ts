@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import aptitude from "../../content/aptitude.json";
+import cs from "../../content/cs.json";
 
 async function startMock(page: Page) {
   await page.goto("/mock");
@@ -65,4 +67,23 @@ test("mock navigation has no horizontal overflow at 360px or desktop width", asy
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
   }
+});
+
+test("restore rejects unbalanced mocks and impossible deadlines but keeps expired attempts", async ({ page }) => {
+  await page.goto("/mock");
+  await expect(page.getByRole("button", { name: "Begin mock" })).toBeVisible();
+  const balanced = [...aptitude.slice(0, 3), ...cs.slice(0, 3)].map(q => q.id);
+  const unbalanced = [...aptitude.slice(0, 4), ...cs.slice(0, 2)].map(q => q.id);
+  async function restore(ids: string[], end: number) {
+    await page.evaluate(session => {
+      sessionStorage.setItem("openflow.mock.v1", JSON.stringify(session));
+    }, { ids, end, answers: {}, finished: false });
+    await page.reload();
+  }
+  await restore(unbalanced, Date.now() + 60000);
+  await expect(page.getByRole("button", { name: "Begin mock" })).toBeVisible();
+  await restore(balanced, Date.now() + 3600000);
+  await expect(page.getByRole("button", { name: "Begin mock" })).toBeVisible();
+  await restore(balanced, Date.now() - 1000);
+  await expect(page.getByRole("button", { name: "Retry 6 missed" })).toBeVisible();
 });

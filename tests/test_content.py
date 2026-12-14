@@ -1,47 +1,28 @@
 """Validate the published practice bank using the Python standard library."""
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 import unittest
 
+from scripts.catalog_counts import BANKS, load_bank, refresh
+
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 
-catalog_a = [
-    {"id": "exercise-01"},
-    {"id": "exercise-02"},
-]
 
-catalog_b = [
-    {"id": "exercise-03"},
-    {"id": "exercise-01"},
-]
+def check_retained(previous, current):
+    removed = set(previous) - set(current)
+    if removed:
+        raise ValueError(f"Missing exercise IDs after merge: {sorted(removed)}")
 
-catalog_c = [
-    {"id": "exercise-04"},
-]
-
-catalogs = [catalog_a, catalog_b, catalog_c]
-
-def validate_global_ids(catalogs):
-    ids = set()
-
-    for catalog in catalogs:
-        for exercise in catalog:
-            exercise_id = exercise["id"]
-
-            if exercise_id in ids:
-                raise ValueError(f"id:{exercise_id} already exist in another exercise [ID VALIDATION]")
-
-            ids.add(exercise_id)
-    
 
 class CatalogTest(unittest.TestCase):
     def test_content_contract(self):
         ids = set()
         for name, track in [("dsa", "DSA"), ("aptitude", "Aptitude"), ("cs", "CS fundamentals")]:
-            questions = json.loads((CONTENT / f"{name}.json").read_text(encoding="utf-8"))
+            questions = load_bank((CONTENT / f"{name}.json").read_bytes())
             self.assertGreaterEqual(len(questions), 3)
             for q in questions:
                 with self.subTest(id=q["id"]):
@@ -55,10 +36,17 @@ class CatalogTest(unittest.TestCase):
                         self.assertIn(q["level"], ["Easy", "Medium", "Hard"])
                         for field in ["code", "hint", "complexity"]:
                             self.assertTrue(q[field].strip())
+                        self.assertIsInstance(q["examples"], list)
                         self.assertGreaterEqual(len(q["examples"]), 2)
+                        for example in q["examples"]:
+                            self.assertIsInstance(example, list)
+                            self.assertEqual(len(example), 2)
+                            self.assertIsInstance(example[0], list)
                     else:
+                        self.assertNotIn("code", q, "The UI treats entries with code as DSA drills")
+                        self.assertIsInstance(q["options"], list)
                         self.assertEqual(len(q["options"]), 4)
-                        self.assertEqual(len(set(q["options"])), 4)
+                        self.assertEqual(len({option.strip() for option in q["options"]}), 4)
                         self.assertTrue(all(option.strip() for option in q["options"]))
                         self.assertIs(type(q["answer"]), int)
                         self.assertIn(q["answer"], range(4))
@@ -71,26 +59,42 @@ for args, expected in json.load(sys.stdin):
     if actual != expected or type(actual) is not type(expected):
         raise AssertionError(f"{args!r}: expected {expected!r}, got {actual!r}")
 """
-        for q in json.loads((CONTENT / "dsa.json").read_text(encoding="utf-8")):
+        for q in load_bank((CONTENT / "dsa.json").read_bytes()):
             with self.subTest(id=q["id"]):
+                cases = list(q["examples"])
+                if q["id"] == "team-combinations-backtracking":
+                    pool = list(range(32))
+                    cases.extend([[[pool[::-1], 32], [pool]], [[pool, 33], []]])
                 subprocess.run([sys.executable, "-I", "-c", q["code"] + "\n" + harness],
-                               input=json.dumps(q["examples"]), text=True, check=True, timeout=5)
+                               input=json.dumps(cases), text=True, check=True, timeout=5)
 
-    def test_duplicate_ids(self):
-        with self.assertRaises(ValueError):
-            validate_global_ids(catalogs)
+    def test_duplicate_fields_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            load_bank('[{"id":"first","id":"second"}]')
 
-    def test_unique_ids(self):
-        names = ["aptitude", "cs", "dsa"]
-        loaded_catalog = []
+    def test_replacement_cannot_hide_lost_id(self):
+        with self.assertRaisesRegex(ValueError, "first"):
+            check_retained(["first", "second"], ["second", "new"])
 
-        for name in names:
-            json_content = json.loads(
-                (CONTENT / f"{name}.json").read_text(encoding="utf-8")
+    @unittest.skipUnless(os.getenv("CATALOG_BASE_SHA"), "Set CATALOG_BASE_SHA to compare with base")
+    def test_preserve_existing_ids(self):
+        for name in BANKS:
+            path = f"content/{name}.json"
+            base = subprocess.check_output(
+                ["git", "show", f"{os.environ['CATALOG_BASE_SHA']}:{path}"], cwd=CONTENT.parent
             )
-            loaded_catalog.append(json_content)
+            current = load_bank((CONTENT.parent / path).read_bytes())
+            with self.subTest(bank=name):
+                check_retained([q["id"] for q in load_bank(base)], [q["id"] for q in current])
 
-        validate_global_ids(loaded_catalog)    
+    def test_refresh_counts(self):
+        original = (CONTENT.parent / "README.md").read_text(encoding="utf-8")
+        counts = {"dsa": 101, "aptitude": 102, "cs": 103}
+        updated = refresh(original, counts)
+        self.assertEqual(self.get_readme_counts(updated), (counts, 306))
+        self.assertEqual(refresh(updated, counts), updated)
+        with self.assertRaises(ValueError):
+            refresh(original.replace("content/cs.json", "missing.json"), counts)
 
     def count_exercises(self):
         names = ["aptitude", "cs", "dsa"] 
@@ -172,5 +176,5 @@ for args, expected in json.load(sys.stdin):
         self.assertEqual(
             self.count_exercises(),
             self.get_readme_counts(),
-            "README counts do not match the catalogs"
+            "README counts do not match the catalogs. Run python scripts/catalog_counts.py"
         )

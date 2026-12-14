@@ -44,7 +44,8 @@ function restore(key: string): Session | null {
     s.ids.length !== 6 ||
     new Set(s.ids).size !== 6 ||
     !s.ids.every((id: unknown) => quizzes.some((q) => q.id === id)) ||
-    !Number.isFinite(s.end) ||
+    s.ids.filter((id: unknown) => quizzes.some(q => q.id === id && q.track === "Aptitude")).length !== 3 ||
+    !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > Date.now() + duration ||
     typeof s.finished !== "boolean" ||
     !s.answers ||
     typeof s.answers !== "object" ||
