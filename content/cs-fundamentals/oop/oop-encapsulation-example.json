@@ -1,0 +1,15 @@
+{
+  "id": "oop-encapsulation-example",
+  "track": "CS fundamentals",
+  "topic": "OOP",
+  "title": "Identify encapsulation in a class design",
+  "prompt": "A BankAccount class stores its balance in a private field and only allows callers to read or modify it through deposit(amount), withdraw(amount), and getBalance() methods that validate inputs. Assuming the language enforces private member visibility, which object-oriented principle does this design primarily demonstrate?",
+  "options": [
+    "Encapsulation, because internal state is bundled with methods that control access to it",
+    "Inheritance, because BankAccount reuses fields and methods from a parent class",
+    "Polymorphism, because different subclasses can override deposit(amount) at runtime",
+    "Abstraction, because the class cannot be instantiated directly"
+  ],
+  "answer": 0,
+  "explanation": "Encapsulation bundles data (the balance field) with the methods that operate on it while restricting direct external access to the internal state. By making balance private and exposing validated methods, the class protects invariants such as preventing negative balances. Inheritance involves deriving a subclass from a base class, polymorphism allows a single interface to dispatch to different implementations at runtime, and an abstract class (not shown here) is what prevents direct instantiation."
+}
