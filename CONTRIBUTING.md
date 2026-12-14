@@ -44,7 +44,7 @@ You are now on `feature/next-topic`, based on the current upstream
 
 ## Add an exercise
 
-Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID. Other contributors and saved progress refer to that ID.
+Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID of at most 160 characters. Avoid the reserved name `constructor` because the app stores answers in JavaScript objects. Other contributors and saved progress refer to that ID.
 
 | Bank | Required content |
 | --- | --- |
@@ -53,6 +53,20 @@ Add one entry to the relevant bank. Follow a neighboring entry as a complete exa
 | `content/cs.json` | CS fundamentals track, topic, title, prompt, four distinct options, zero-based correct answer index and a technical explanation. State any language or database assumptions. |
 
 Use content you have permission to publish under the repository license. Keep distractors plausible and check the answer independently. The quiz grader and mock use the same bank.
+
+### Resolve a catalog conflict
+
+Keep each distinct exercise in its own object, separated by a comma. Compare IDs against the latest base before resolving a conflict. Accepting both sides can leave duplicate keys inside one object, silently hiding an exercise. Keep existing IDs stable so saved progress still resolves.
+
+After editing a bank, run these commands from the repository root. Replace upstream/main with your local reference to the latest OpenFlow main branch if needed.
+
+```sh
+python scripts/catalog_counts.py
+CATALOG_BASE_SHA=$(git rev-parse upstream/main) python -m unittest discover -s tests
+git diff --check
+```
+
+The first command refreshes the README total and track counts. Review and commit the README alongside the bank. The comparison flags missing IDs in each bank, even when the total stays unchanged.
 
 ## Verify and submit
 
@@ -63,6 +77,7 @@ npm run typecheck
 npm run build
 npx playwright install chromium
 npm run test:filters
+npx playwright test -c tests/account/playwright.config.ts
 ```
 
 The filter suite starts its own local server and uses Chromium in guest mode. It needs no account or Supabase credentials.
