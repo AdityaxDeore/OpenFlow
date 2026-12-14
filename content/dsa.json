@@ -348,6 +348,146 @@
     ]
   },
   {
+    "id": "course-prerequisite-cycle",
+    "track": "DSA",
+    "topic": "Graphs & BFS",
+    "title": "Can you complete every course?",
+    "level": "Medium",
+    "prompt": "Your department offers n courses numbered 0 through n − 1. Each pair [course, prerequisite] means you must finish prerequisite before course, so [2, 0] gives the directed edge 0 → 2. Return True if you can complete every course in some order, otherwise False. All IDs are valid. Repeated pairs express the same requirement, and a course that requires itself cannot be completed. There are 0 to 100,000 courses and 0 to 200,000 pairs. With no courses, return True.",
+    "hint": "Which courses can you take immediately? Keep a queue of those courses and a count of unmet prerequisites for each remaining course.",
+    "explanation": "Use Kahn’s topological sort. Start with every course of indegree zero, including isolated courses. When you finish a course, decrement the indegree of each course it unlocks. Enqueue a course exactly when its count reaches zero. Duplicate pairs add matching increments and decrements, so completing a prerequisite once clears all copies. If the queue empties early, every remaining course still depends on another remaining course. Following those dependencies must eventually revisit a course, proving a cycle. For example, with four courses and pairs [[1, 0], [2, 3], [3, 2]], you can finish 0 and 1, but 2 and 3 wait for each other.",
+    "complexity": "O(V + E) time and O(V + E) space for V courses and E input pairs, including duplicates. Each course enters the queue at most once. Each edge is stored once and scanned at most once. The adjacency lists hold V lists and E entries, and the queue and indegrees use O(V) space.",
+    "code": "from collections import deque\n\ndef solve(n, prerequisites):\n    dependents = [[] for _ in range(n)]\n    indegree = [0] * n\n    for course, prerequisite in prerequisites:\n        dependents[prerequisite].append(course)\n        indegree[course] += 1\n\n    ready = deque(i for i in range(n) if indegree[i] == 0)\n    completed = 0\n    while ready:\n        current = ready.popleft()\n        completed += 1\n        for course in dependents[current]:\n            indegree[course] -= 1\n            if indegree[course] == 0:\n                ready.append(course)\n    return completed == n",
+    "examples": [
+      [
+        [
+          4,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          5,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          4,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          []
+        ],
+        true
+      ],
+      [
+        [
+          1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          3,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        true
+      ]
+    ]
+  },
+  {
     "id": "study-sessions",
     "track": "DSA",
     "topic": "Dynamic programming",
@@ -707,5 +847,557 @@
         0
       ]
     ]
-  }
+  },
+  {
+    "id": "team-combinations-backtracking",
+    "track": "DSA",
+    "topic": "Backtracking",
+    "title": "Enumerate every size-k team once",
+    "level": "Medium",
+    "prompt": "Given a list of distinct candidate IDs and a team size k, return every size-k combination exactly once, in lexicographic order by ID. Order inside a combination must also be ascending. Return an empty list when k is negative or larger than the pool. A pool of n IDs therefore yields C(n, k) combinations.",
+    "hint": "Sort the pool once, then only ever extend a combination with IDs that come after the last one chosen.",
+    "explanation": "Sorting the pool first turns 'lexicographic order' into 'ascending index order', so the output needs no later sorting. The recursion has three steps per level: choose an ID at index i, recurse with start = i + 1 so later picks must come after it, then undo the choice by popping. Requiring start = i + 1 is what prevents permutations, so [a, b] is produced but [b, a] never is. The base case len(path) == k records a copy of the path, because the path list itself keeps mutating after the append. Search cost is O(C(n, k) * k) because each of the C(n, k) leaves copies k IDs; result storage is the same O(C(n, k) * k) held in the returned list; auxiliary space is only O(k) for the path and the recursion stack, which is why the trace fits in memory even when the result does not.",
+    "complexity": "O(C(n, k) × k) time · O(C(n, k) × k) for results, plus O(k) auxiliary stack",
+    "code": "def solve(candidates, k):\n    pool = sorted(candidates)\n    results = []\n    path = []\n\n    def choose(start):\n        if len(path) == k:\n            results.append(list(path))\n            return\n        for i in range(start, len(pool)):\n            path.append(pool[i])\n            choose(i + 1)\n            path.pop()\n\n    if k < 0:\n        return []\n    choose(0)\n    return results",
+    "id": "duplicate-within-k",
+    "track": "DSA",
+    "topic": "Arrays",
+    "title": "Two equal values within k indices",
+    "level": "Easy",
+    "prompt": "Given a list of integers and a nonnegative k, return True when two equal values sit at different indices at most k positions apart, and False otherwise. k = 0 can never match, because two equal values must occupy different indices.",
+    "hint": "Keep the most recent index of each value and check the distance before overwriting it.",
+    "explanation": "The scan stores the last index seen for every value. At each step the distance i - last[v] tells whether the previous occurrence is still inside the window of size k; if it is, the answer is True. Overwriting last[v] with the current index matters, because a stale index outside the window must not be reused for a later match. For n values and w distinct keys the cost is O(n) time and O(w) space.",
+    "complexity": "O(n) time · O(w) space for w distinct values",
+    "code": "def solve(values, k):\n    last = {}\n    for i, v in enumerate(values):\n        if v in last and i - last[v] <= k:\n            return True\n        last[v] = i\n    return False",
+    "examples": [
+      [
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          2
+        ],
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "c",
+            "a",
+            "b"
+          ],
+          2
+        ],
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "a",
+            "b"
+          ],
+          0
+        ],
+        [
+          []
+        ]
+      ],
+      [
+        [
+          [
+            "a"
+          ],
+          3
+        ],
+        []
+      ],
+      [
+        [
+          [],
+          1
+        ],
+        []
+            1,
+            2,
+            3,
+            1
+          ],
+          3
+        ],
+        true
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            1
+          ],
+          3
+        ],
+        false
+      ],
+      [
+        [
+          [
+            1,
+            1
+          ],
+          0
+        ],
+        false
+      ],
+      [
+        [
+          [
+            5
+          ],
+          2
+        ],
+        false
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            1,
+            2
+          ],
+          1
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": "prefix-sum-range-queries",
+    "track": "DSA",
+    "topic": "Arrays",
+    "title": "Sum multiple ranges with prefix sums",
+    "level": "Medium",
+    "prompt": "A campus library records its daily change in available books as an integer array, values. Returns add books and loans subtract them. For each query [left, right], find the net change from day left through day right, including both endpoints. Days are indexed from zero. Return the sums in query order, keeping repeated queries. There are at most 100,000 values and 100,000 queries. Each query satisfies 0 ≤ left ≤ right < len(values). If there are no queries, return [].",
+    "hint": "Imagine a running total written just before each day. Which two totals surround the days you want to include?",
+    "explanation": "Let prefix[i] be the sum of the first i values. Start with prefix[0] = 0 so ranges beginning on day 0 need no special case. For [left, right], prefix[right + 1] includes the last day. Subtract prefix[left] to remove exactly the days before left. For example, [5, -3, 2, -6] gives prefix sums [0, 5, 2, 4, -2]. The query [1, 3] returns -2 − 5 = -7. For a single day [2, 2], the difference is 4 − 2 = 2.",
+    "complexity": "O(n + q) time: build n + 1 prefix sums in one pass, then use one subtraction per query for q queries. O(n) auxiliary space for the prefix array, excluding the O(q) space for the returned answers.",
+    "code": "def solve(values, queries):\n    prefix = [0]\n    for value in values:\n        prefix.append(prefix[-1] + value)\n\n    return [prefix[right + 1] - prefix[left] for left, right in queries]",
+    "examples": [
+      [
+        [
+          [
+            5,
+            -3,
+            2,
+            -6
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        [
+          -7,
+          2,
+          -2
+        ]
+      ],
+      [
+        [
+          [
+            6,
+            0,
+            -6
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        [
+          0,
+          6,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            -4,
+            -2,
+            -8
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          -8,
+          -6
+        ]
+      ],
+      [
+        [
+          [
+            7
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          7
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            -1
+          ],
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [],
+          []
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "first-unique-character",
+    "track": "DSA",
+    "topic": "Strings",
+    "title": "Index of the first character that appears once",
+    "level": "Easy",
+    "prompt": "Given a lowercase English string, return the zero-based index of the first character that appears exactly once in the whole string. Return -1 when no character qualifies.",
+    "hint": "Count every character first, then scan left to right for the first count of one.",
+    "explanation": "One pass builds a frequency map in O(1) extra work per character, because the alphabet is fixed at 26 letters. A second pass walks the string from index 0 and stops at the first character whose count is 1, which guarantees the earliest such index. If the scan finishes, no character is unique and the answer is -1.",
+    "complexity": "O(n) time · O(1) space for a fixed 26-letter alphabet",
+    "code": "def solve(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    for i, ch in enumerate(text):\n        if counts[ch] == 1:\n            return i\n    return -1",
+    "examples": [
+      [
+        [
+          "swiss"
+        ],
+        1
+      ],
+      [
+        [
+          "aabb"
+        ],
+        -1
+      ],
+      [
+        [
+          ""
+        ],
+        -1
+      ],
+      [
+        [
+          "z"
+        ],
+        0
+      ],
+      [
+        [
+          "aabbc"
+        ],
+        4
+      ]
+    ]
+  },
+  {
+    "id": "recursive-digit-sum",
+    "track": "DSA",
+    "topic": "Recursion",
+    "title": "Sum the digits with recursion",
+    "level": "Easy",
+    "prompt": "Given a nonnegative integer n up to 1,000,000,000, return the sum of its digits. Use recursion so each call peels off exactly one digit.",
+    "hint": "What is left of the number once you drop its last digit?",
+    "explanation": "Each call adds n % 10 and recurses on n // 10, so the inputs shrink from 507 to 50 to 5 to 0 while collecting 7, then 0, then 5 for a total of 12. The base case is any single digit, where that digit is already the answer, and zero returns zero. For d digits the cost is O(d) time and O(d) stack frames.",
+    "complexity": "O(d) time · O(d) stack space, where d is the number of digits",
+    "code": "def solve(n):\n    if n < 10:\n        return n\n    return n % 10 + solve(n // 10)",
+    "examples": [
+      [
+        [
+          0
+        ],
+        0
+      ],
+      [
+        [
+          7
+        ],
+        7
+      ],
+      [
+        [
+          507
+        ],
+        12
+      ],
+      [
+        [
+          1001
+        ],
+        2
+      ],
+      [
+        [
+          1000000000
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "id": "missing-range-number",
+    "track": "DSA",
+    "topic": "Bit manipulation",
+    "title": "Find the absent number in a range",
+    "level": "Easy",
+    "prompt": "Given n distinct integers drawn from the inclusive range 0 through n, exactly one value is missing. Return that missing integer. Constraints: 0 ≤ n ≤ 1,000,000, and an empty list means n = 0.",
+    "hint": "XOR all indices from 0 through n with all stored values. Each present number appears twice (once as an index and once as a value) and cancels out, leaving only the missing number.",
+    "explanation": "XOR has two useful properties: a value XOR itself is zero, and zero leaves a value unchanged. XOR together every index from 0 through n and every stored value. Each number present in the list cancels its matching index, so the surviving result is the missing number. The empty list has n = 0 and returns 0. This uses a single accumulator, so auxiliary space stays constant and the running time is linear. In fixed-width integer languages, XOR also avoids the overflow risk of adding the values; Python integers do not overflow.",
+    "complexity": "O(n) time · O(1) auxiliary space",
+    "code": "def solve(values):\n    missing = len(values)\n    for i, value in enumerate(values):\n        missing ^= i ^ value\n    return missing",
+    "examples": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        0
+      ],
+      [
+        [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            0
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        2
+      ]
+    ]
+  },
+  {
+    "id": "next-warmer-day",
+    "track": "DSA",
+    "topic": "Stacks",
+    "title": "Find the next warmer day",
+    "level": "Medium",
+    "prompt": "A campus weather station records one integer temperature per day. Given 0 to 100,000 readings in chronological order, return a list of the same length. For each day, report how many days pass before the first strictly warmer reading. An equal reading does not count. Return 0 for a day if no warmer day follows it.",
+    "hint": "Keep a stack of day indices still waiting for a warmer reading. Which days can you resolve as soon as today’s reading arrives?",
+    "explanation": "Start with zero waits. Keep unresolved indices on a stack with temperatures in non-increasing order from bottom to top. When today is warmer than the top day, pop that index and record the difference in indices. This is its first warmer day because any earlier warmer reading would already have popped it. Stop at an equal or warmer reading: every day below it is at least as warm. Push today’s index. For [18, 18, 21], both 18s stay on the stack until 21 resolves them with waits of 2 and 1. Indices left at the end keep 0.",
+    "complexity": "O(n) time · O(n) auxiliary space. Each index is pushed once and popped at most once, so all pops together cost O(n), or O(1) amortized work per day.",
+    "code": "def solve(temperatures):\n    waits = [0] * len(temperatures)\n    pending = []\n    for day, temperature in enumerate(temperatures):\n        while pending and temperatures[pending[-1]] < temperature:\n            earlier = pending.pop()\n            waits[earlier] = day - earlier\n        pending.append(day)\n    return waits",
+    "examples": [
+      [
+        [
+          [
+            20,
+            17,
+            19,
+            19,
+            23,
+            18
+          ]
+        ],
+        [
+          4,
+          1,
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            18,
+            18,
+            21
+          ]
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            12,
+            9,
+            4,
+            -1
+          ]
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            -3,
+            -2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            8
+          ]
+        ],
+        [
+          0
+        ]
+      ]
+    ]
+  },
+  {
+  "id": "second-largest-distinct",
+  "track": "DSA",
+  "topic": "Arrays",
+  "title": "Find the second largest distinct value",
+  "level": "Easy",
+  "prompt": "Given a list of integers, return the second largest distinct value. Return null when fewer than two distinct values exist. Duplicates count once, and values may be negative. Solve it in one pass without sorting.",
+  "hint": "Track the largest and second-largest distinct values seen so far.",
+  "explanation": "Scan once, keeping the top two distinct values. A value above the largest pushes the old largest down to second; a value strictly between them becomes the new second. Duplicates of the largest are ignored, so they never fill the second spot. If no second distinct value was seen, the answer is null.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(items):\n    first = float('-inf')\n    second = float('-inf')\n    for item in items:\n        if item > first:\n            second = first\n            first = item\n        elif first > item > second:\n            second = item\n    return second if second != float('-inf') else None",
+  "examples": [
+    [[[5, 2, 9, 9, 1]], 5],
+    [[[-3, -1, -7]], -3],
+    [[[4, 4, 4]], null],
+    [[[]], null]
+  ]
+}
+  
 ]

@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-12T06:45:20.105Z",
+  "base": "http://127.0.0.1:3100",
+  "node": "v26.12.1",
+  "caching": "fresh browser context and Network.setCacheDisabled per run",
+  "note": "Lab measurement from one machine and a local production build.",
+  "summary": {
+    "route": "/dashboard",
+    "viewport": "768x1024",
+    "requests": 34,
+    "prefetchRequests": 16,
+    "prefetchBytes": 38440,
+    "jsBytes": 201812,
+    "transferredBytes": 247600
+  },
+  "samples": [
+    {
+      "requests": 34,
+      "prefetchRequests": 16,
+      "prefetchBytes": 38440,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 247600,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops",
+        "/practice/study-sessions",
+        "/practice/shortlist",
+        "/practice/detect-linked-cycle",
+        "/practice/org-depth",
+        "/practice/reverse-linked-chain"
+      ]
+    },
+    {
+      "requests": 34,
+      "prefetchRequests": 16,
+      "prefetchBytes": 38440,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 247600,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/team-hops",
+        "/practice/merge-hours",
+        "/practice/study-sessions",
+        "/practice/org-depth",
+        "/practice/shortlist",
+        "/practice/reverse-linked-chain",
+        "/practice/detect-linked-cycle"
+      ]
+    },
+    {
+      "requests": 34,
+      "prefetchRequests": 16,
+      "prefetchBytes": 38440,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 247600,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops",
+        "/practice/study-sessions",
+        "/practice/org-depth",
+        "/practice/shortlist",
+        "/practice/reverse-linked-chain",
+        "/practice/detect-linked-cycle"
+      ]
+    }
+  ]
+}

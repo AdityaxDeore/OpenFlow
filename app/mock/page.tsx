@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { quizzes, type Quiz } from "@/lib/catalog";
 
 import { useAccount } from "@/lib/account";
@@ -66,80 +66,104 @@ function restore(key: string): Session | null {
   return s;
 }
 
-/**
- * Read the retry queue. Question ids that no longer exist in the catalog are
- * dropped rather than trusted, so editing content cannot leave a dead entry the
- * learner cannot clear.
- */
-function restoreRetry(key: string): Retry | null {
+// Restore only retries belonging to the completed mock for this learner.
+function restoreRetry(key: string, session: Session): Retry | null {
   const raw = sessionStorage.getItem(`${key}.retry`);
   if (!raw) return null;
   const r = JSON.parse(raw);
   if (
-    !r ||
-    !Array.isArray(r.ids) ||
-    !Number.isFinite(r.originScore) ||
-    !Number.isFinite(r.originTotal) ||
-    !Number.isFinite(r.originEnd)
-  )
-    return null;
+    !r || !Array.isArray(r.ids) ||
+    r.originEnd !== session.end || r.originTotal !== session.ids.length ||
+    !r.answers || typeof r.answers !== "object" || Array.isArray(r.answers)
+  ) return null;
 
-  const ids = (r.ids as unknown[]).filter(
-    (id): id is string => typeof id === "string" && quizzes.some((q) => q.id === id),
+  const missed = quizzes.filter(
+    q => session.ids.includes(q.id) && session.answers[q.id] !== q.answer,
   );
-  if (!ids.length) return null;
+  const score = session.ids.length - missed.length;
+  if (!missed.length || r.originScore !== score) return null;
 
+  const pending = new Set(r.ids);
   const answers: Record<string, number> = {};
-  const stored = r.answers && typeof r.answers === "object" && !Array.isArray(r.answers) ? r.answers : {};
-  for (const [id, value] of Object.entries(stored)) {
-    const q = quizzes.find((q) => q.id === id);
-    if (
-      ids.includes(id) &&
-      q &&
-      typeof value === "number" &&
-      Number.isInteger(value) &&
-      value >= 0 &&
-      value < q.options.length
-    ) {
+  const ids: string[] = [];
+  for (const id of session.ids) {
+    const q = missed.find(item => item.id === id);
+    if (!q) continue;
+    const value: unknown = r.answers[id];
+    if (typeof value === "number" && Number.isInteger(value) &&
+        value >= 0 && value < q.options.length) {
       answers[id] = value;
+      if (value === q.answer) continue;
     }
+    // A missing ID without a correct retry is not evidence of completion.
+    if (!pending.has(id)) return null;
+    ids.push(id);
   }
+  return { ids, answers, originScore: score, originTotal: session.ids.length, originEnd: session.end };
+}
 
-  return {
-    ids,
-    answers,
-    originScore: r.originScore,
-    originTotal: r.originTotal,
-    originEnd: r.originEnd,
-  };
+function remaining(end: number) {
+  return Math.max(0, Math.ceil((end - Date.now()) / 1000));
+}
+
+// Owns the ticking state so only this component re-renders while the clock
+// runs, and only when the displayed second changes. The absolute deadline
+// stays the source of truth.
+function Countdown({ end, onExpire }: { end: number; onExpire: () => void }) {
+  const [seconds, setSeconds] = useState(() => remaining(end));
+  useEffect(() => {
+    const clock = window.setInterval(() => {
+      if (Date.now() >= end) {
+        window.clearInterval(clock);
+        onExpire();
+        return;
+      }
+      setSeconds(remaining(end));
+    }, 250);
+    return () => window.clearInterval(clock);
+  }, [end, onExpire]);
+  return (
+    <div className="clock">
+      <strong>Time remaining</strong>{" "}
+      <span>
+        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+      </span>
+    </div>
+  );
 }
 
 export default function Mock() {
   const { user, loading } = useAccount();
   const key = user ? `openflow.mock.v1.${user.id}` : "openflow.mock.v1";
+  if (loading) return <main className="wrap narrow">Loading session…</main>;
+  return <MockSession key={key} storageKey={key} />;
+}
+
+function MockSession({ storageKey: key }: { storageKey: string }) {
   const retryKey = `${key}.retry`;
   const [session, setSession] = useState<Session | null>(null);
   const [retry, setRetry] = useState<Retry | null>(null);
-  const [now, setNow] = useState(0);
+  const [expired, setExpired] = useState(false);
   const [ready, setReady] = useState(false);
   const [warning, setWarning] = useState("");
   useEffect(() => {
-    if (loading) return;
+    let restored: Session | null = null;
+    let queue: Retry | null = null;
     try {
-      setSession(restore(key));
-      setRetry(restoreRetry(key));
+      restored = restore(key);
+      if (restored && (restored.finished || Date.now() >= restored.end)) {
+        queue = restoreRetry(key, restored);
+      }
     } catch {
       setWarning("Session storage is unavailable or unreadable.");
     }
-    setNow(Date.now());
+    setSession(restored);
+    setRetry(queue);
+    setExpired(restored !== null && Date.now() >= restored.end);
     setReady(true);
-  }, [key, loading]);
-  const active = session !== null && !session.finished && now < session.end;
-  useEffect(() => {
-    if (!active) return;
-    const clock = window.setInterval(() => setNow(Date.now()), 250);
-    return () => window.clearInterval(clock);
-  }, [active]);
+  }, [key]);
+  const active = session !== null && !session.finished && !expired;
+  const expire = useCallback(() => setExpired(true), []);
   function save(s: Session) {
     setSession(s);
     try {
@@ -168,8 +192,7 @@ export default function Mock() {
   }
   function start() {
     const time = Date.now();
-    setNow(time);
-    // A new attempt makes the previous retry queue meaningless.
+    setExpired(false);
     clearRetry();
     save({
       ids: [
@@ -183,16 +206,14 @@ export default function Mock() {
   }
   function choose(id: string, value: number) {
     if (!session || session.finished) return;
-    const time = Date.now();
-    setNow(time);
-    if (time >= session.end) return;
+    if (Date.now() >= session.end) {
+      setExpired(true);
+      return;
+    }
     save({ ...session, answers: { ...session.answers, [id]: value } });
   }
   const questions =
     session?.ids.map((id) => quizzes.find((q) => q.id === id)!) ?? [];
-  const seconds = session
-    ? Math.max(0, Math.ceil((session.end - now) / 1000))
-    : 0;
   const score = questions.filter(
     (q) => session?.answers[q.id] === q.answer,
   ).length;
@@ -232,6 +253,9 @@ export default function Mock() {
     const ids = value === q.answer ? retry.ids.filter((x) => x !== id) : retry.ids;
     saveRetry({ ...retry, ids, answers: { ...retry.answers, [id]: value } });
   }
+  const answeredCount = questions.filter(
+    (q) => session?.answers[q.id] !== undefined,
+  ).length;
   return (
     <main className="wrap narrow">
       <h1>Placement mock</h1>
@@ -326,13 +350,7 @@ export default function Mock() {
       ) : (
         <>
           {active ? (
-            <div className="clock">
-              <strong>Time remaining</strong>{" "}
-              <span>
-                {Math.floor(seconds / 60)}:
-                {String(seconds % 60).padStart(2, "0")}
-              </span>
-            </div>
+            <Countdown key={session.end} end={session.end} onExpire={expire} />
           ) : (
             <section className="feedback" aria-live="polite">
               <h2>
@@ -350,10 +368,39 @@ export default function Mock() {
               )}
             </section>
           )}
+          <nav className="mock-nav" aria-label="Mock questions">
+            <ol>
+              {questions.map((q, index) => {
+                const answered = session.answers[q.id] !== undefined;
+                return (
+                  <li key={q.id}>
+                    <a
+                      href={`#mock-question-${index + 1}`}
+                      className={answered ? "mock-nav-link is-answered" : "mock-nav-link"}
+                    >
+                      {answered && <span aria-hidden="true">{"✓ "}</span>}
+                      {index + 1}
+                      <span className="mock-sr-only">
+                        {answered ? ", answered" : ", not answered"}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mock-nav-summary" aria-live="polite">
+              {answeredCount} of {questions.length} answered
+            </p>
+          </nav>
           {questions.map((q, index) => (
-            <section className="mock-item" key={q.id}>
-              <small>
-                {index + 1} of 6 · {q.topic}
+            <section
+              className="mock-item"
+              id={`mock-question-${index + 1}`}
+              key={q.id}
+            >
+              <small className="mock-question-meta">
+                <span className="mock-question-count">{index + 1} of 6</span>
+                <span>{q.topic}</span>
               </small>
               <h2>{q.title}</h2>
               <p>{q.prompt}</p>
@@ -361,7 +408,12 @@ export default function Mock() {
                 <fieldset>
                   <legend>Choose one answer</legend>
                   {q.options.map((option, i) => (
-                    <label key={option} className="option">
+                    <label
+                      key={option}
+                      className={
+                        session.answers[q.id] === i ? "option is-selected" : "option"
+                      }
+                    >
                       <input
                         type="radio"
                         name={q.id}
@@ -385,7 +437,10 @@ export default function Mock() {
             </section>
           ))}
           {active && (
-            <button onClick={() => save({ ...session, finished: true })}>
+            <button
+              className="mock-finish"
+              onClick={() => save({ ...session, finished: true })}
+            >
               Finish and review
             </button>
           )}
@@ -394,3 +449,4 @@ export default function Mock() {
     </main>
   );
 }
+

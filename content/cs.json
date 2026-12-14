@@ -133,5 +133,50 @@
     ],
     "answer": 1,
     "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B."
+  },
+  {
+    "id": "bst-inorder-traversal",
+    "track": "CS fundamentals",
+    "topic": "Data structures",
+    "title": "Inorder traversal of a binary search tree",
+    "prompt": "Insert 50, 30, 70, 20, 40 and 60 into an empty binary search tree in that order. The tree ends up with 50 at the root, 30 as its left child and 70 as its right child. Node 30 has 20 as its left child and 40 as its right child, and node 70 has 60 as its left child. Which order does an inorder traversal visit the nodes?",
+    "options": [
+      "20, 30, 40, 50, 60, 70",
+      "50, 30, 20, 40, 70, 60",
+      "20, 40, 30, 60, 70, 50",
+      "70, 60, 50, 40, 30, 20"
+    ],
+    "answer": 0,
+    "explanation": "An inorder traversal visits the left subtree, then the node, then the right subtree. From the root 50 it goes left into 30, then left again to 20, which gives 20, 30, 40. It then visits the root 50 and drops into the right subtree, taking 60 before 70. The preorder order would start at 50 and the postorder order would end at 50."
+  },
+  {
+    "id": "http-etag-revalidation",
+    "track": "CS fundamentals",
+    "topic": "Networks",
+    "title": "Revalidate a cached response with an ETag",
+    "prompt": "A browser keeps a cached copy of /dashboard together with the ETag \"v7\". On the next visit it sends a conditional GET carrying If-None-Match: \"v7\", and the resource on the server has not changed since. What does the server return, and what does the browser do with it?",
+    "options": [
+      "304 Not Modified with no message body, and the browser reuses the cached copy",
+      "200 OK with the full body, and the browser replaces the cached copy",
+      "304 Not Modified with the full body, and the browser replaces the cached copy",
+      "412 Precondition Failed, and the browser discards the cached copy"
+    ],
+    "answer": 0,
+    "explanation": "If-None-Match carries the ETag from the cached entry, so the server can tell the browser already holds this version. When nothing changed it answers 304 Not Modified with no message body, which saves re-sending the page, and the browser renders the cached representation. A 200 with the full body only happens once the resource changes. Sending 304 with a body contradicts the status, and 412 applies to a failed precondition such as If-Match, not to revalidation."
+  },
+  {
+    "id": "db-index-tradeoff",
+    "track": "CS fundamentals",
+    "topic": "DBMS",
+    "title": "Speed a selective lookup with an index",
+    "prompt": "A users table holds 10 million rows, and a login lookup by email, WHERE email = 'sam@example.com', currently scans the whole table. You add a B-tree index on email. Why can this make the lookup much faster, and what trade-off does it introduce?",
+    "options": [
+      "The index stores email values in sorted order with row pointers, so lookups can avoid scanning every row; the trade-off is that reads become slower on indexed tables because the database must check the index before every query, even when the filter is not selective.",
+      "The index keeps email values sorted with row pointers, so the engine can locate matching rows with far fewer comparisons than a full scan; the trade-off is extra storage and extra work on INSERT, DELETE, or UPDATE of the indexed column.",
+      "An index on email maintains sorted order for rapid lookups, but because the index stores rows in that same sorted physical order, adding a second index on another column would require duplicating the table data and is generally avoided.",
+      "A B-tree index on email keeps values sorted with row pointers, supporting efficient point queries; the trade-off is extra storage, but writes are unaffected because the database rebuilds indexes only during scheduled maintenance windows."
+    ],
+    "answer": 1,
+    "explanation": "Without an index, finding a matching email among 10 million rows may require scanning rows until a match is found. A B-tree index stores sorted email values with pointers to their rows, so for a selective filter the engine can traverse the tree, locate matching index entries, and fetch their rows in far fewer steps. For a non-unique index, multiple rows can share the same key, so the engine must check all matching entries rather than stopping at the first. The query planner may also choose a sequential scan instead of using the index when it estimates a scan is cheaper, such as for low-selectivity filters that match a large share of rows. The trade-off is extra storage and index maintenance on INSERT, DELETE, or UPDATE of the indexed column. An index does not always win: for a query returning a large share of the table, or on a small table, a table scan may be preferred."
   }
 ]
