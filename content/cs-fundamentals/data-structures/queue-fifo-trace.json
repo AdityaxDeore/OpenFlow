@@ -1,0 +1,15 @@
+{
+  "id": "queue-fifo-trace",
+  "track": "CS fundamentals",
+  "topic": "Data structures",
+  "title": "Trace FIFO queue operations",
+  "prompt": "Start with an empty standard FIFO queue and perform these operations in order: enqueue(10), enqueue(20), dequeue(), enqueue(30), enqueue(40), dequeue(). Assuming the queue has sufficient capacity so no overflow occurs, which element is at the front of the queue after the final operation?",
+  "options": [
+    "30",
+    "10",
+    "20",
+    "40"
+  ],
+  "answer": 0,
+  "explanation": "A FIFO (First-In, First-Out) queue removes elements in the same order they were added. After enqueue(10) and enqueue(20), the queue is [10, 20]. The first dequeue() removes 10, leaving [20]. Enqueueing 30 and 40 produces [20, 30, 40]. The second dequeue() removes 20, leaving [30, 40], so 30 is at the front. A LIFO stack would instead pop 20 first and 40 second."
+}
