@@ -1,0 +1,37 @@
+// Run with: npx playwright test -c tests/account/playwright.config.ts
+import { defineConfig } from "@playwright/test";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = resolve(__dirname, "../..");
+const fixture = resolve(root, "build/account-test");
+const url = "http://127.0.0.1:3201/account";
+
+export default defineConfig({
+  workers: 1,
+  outputDir: resolve(root, "test-results/account"),
+  use: {
+    baseURL: url,
+    viewport: { width: 360, height: 780 },
+    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {
+      executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+      args: ["--no-zygote", "--no-proxy-server"],
+    } : undefined,
+  },
+  webServer: {
+    cwd: root,
+    command: "npx --no-install next dev build/account-test --hostname 127.0.0.1 --port 3201",
+    url,
+    env: { NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_GITHUB_SIGN_IN: "true" },
+  },
+});
+
+// Keep the fake client out of production builds and the guest-mode browser suite.
+if (process.env.TEST_WORKER_INDEX === undefined) {
+  mkdirSync(resolve(fixture, "app/account"), { recursive: true });
+  mkdirSync(resolve(fixture, "lib"), { recursive: true });
+  for (const file of ["app/account/page.tsx", "app/layout.tsx", "app/globals.css", "tsconfig.json"]) {
+    copyFileSync(resolve(root, file), resolve(fixture, file));
+  }
+  copyFileSync(resolve(__dirname, "mock-account.jsx"), resolve(fixture, "lib/account.jsx"));
+}

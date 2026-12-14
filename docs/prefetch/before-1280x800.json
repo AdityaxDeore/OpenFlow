@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-12T06:45:08.507Z",
+  "base": "http://127.0.0.1:3100",
+  "node": "v26.12.1",
+  "caching": "fresh browser context and Network.setCacheDisabled per run",
+  "note": "Lab measurement from one machine and a local production build.",
+  "summary": {
+    "route": "/dashboard",
+    "viewport": "1280x800",
+    "requests": 30,
+    "prefetchRequests": 12,
+    "prefetchBytes": 28428,
+    "jsBytes": 201812,
+    "transferredBytes": 237588
+  },
+  "samples": [
+    {
+      "requests": 30,
+      "prefetchRequests": 12,
+      "prefetchBytes": 28428,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 237588,
+      "prefetchPaths": [
+        "/practice/pair-budget",
+        "/",
+        "/study",
+        "/mock",
+        "/tracks",
+        "/practice/sorted-squares",
+        "/practice/first-slot",
+        "/practice/peak-window",
+        "/practice/merge-hours",
+        "/practice/study-sessions",
+        "/practice/team-hops",
+        "/practice/review-brackets"
+      ]
+    },
+    {
+      "requests": 30,
+      "prefetchRequests": 12,
+      "prefetchBytes": 28428,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 237588,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops",
+        "/practice/study-sessions"
+      ]
+    },
+    {
+      "requests": 30,
+      "prefetchRequests": 12,
+      "prefetchBytes": 28428,
+      "jsRequests": 16,
+      "jsBytes": 201812,
+      "transferredBytes": 237588,
+      "prefetchPaths": [
+        "/",
+        "/tracks",
+        "/mock",
+        "/study",
+        "/practice/pair-budget",
+        "/practice/sorted-squares",
+        "/practice/peak-window",
+        "/practice/first-slot",
+        "/practice/review-brackets",
+        "/practice/merge-hours",
+        "/practice/team-hops",
+        "/practice/study-sessions"
+      ]
+    }
+  ]
+}

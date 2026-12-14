@@ -20,16 +20,23 @@ export default function RootLayout({
         <header>
           <nav className="wrap top" aria-label="Main navigation">
             <Link className="brand" href="/">
+              <svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-hidden="true">
+                <path d="M17 13C9 -1 2 6 2 13s7 14 15 0S32 6 32 13s-7 14-15 0Z"
+                  transform="rotate(-13 17 13)" stroke="var(--accent)" strokeWidth="3.5" />
+              </svg>
               OpenFlow
             </Link>
-            <div>
+            <div className="top-links">
               <Link href="/tracks">Learn</Link>
               <Link href="/dashboard">Practice</Link>
               <Link href="/mock">Mock</Link>
               <Link href="/study">Study tools</Link>
               <AccountLink />
               <a href="https://github.com/ali0786mehdi/OpenFlow/blob/main/CONTRIBUTING.md">
-                Contribute ↗
+                Contribute
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
               </a>
             </div>
           </nav>

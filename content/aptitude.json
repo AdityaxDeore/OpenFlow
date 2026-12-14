@@ -240,6 +240,66 @@
     "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily."
   },
   {
+    "id": "meridian-passage-main-claim",
+    "track": "Aptitude",
+    "topic": "Verbal reasoning",
+    "title": "State the main claim of a hiring announcement",
+    "prompt": "Meridian Systems will replace the first-round coding test in its campus hiring with a thirty-minute pair-programming session, starting next season. The company says the change follows an internal review in which candidates who scored well on the written test often could not explain their own submitted code out loud. Recruiters have welcomed the move. Two campus placement officers, however, pointed out that a pair session needs one engineer per candidate, and Meridian cannot staff that at the scale of its current drives. Meridian plans to run the format at four campuses before deciding whether to extend it.\n\nWhich statement best expresses the main claim of the passage?",
+    "options": [
+      "Meridian is replacing its first-round test with pair programming, but will decide whether to extend it only after a limited trial.",
+      "Meridian has proved that pair programming selects better engineers than a written coding test.",
+      "Campus placement officers oppose Meridian's change because it will slow down hiring.",
+      "Recruiters believe the written coding test was the strongest part of Meridian's process."
+    ],
+    "answer": 0,
+    "explanation": "The passage reports a decision plus a condition: the change starts next season and a four-campus trial comes before any extension. Option 2 is the strongest distractor, but the internal review only found that strong test-takers could not explain their code, which is not the same as proving pair sessions select better engineers. Option 3 overstates the officers, who raised a staffing constraint rather than opposition, and option 4 contradicts the passage, where recruiters welcomed the move."
+  },
+  {
+    "id": "meridian-passage-inference",
+    "track": "Aptitude",
+    "topic": "Verbal reasoning",
+    "title": "Draw an inference the passage supports",
+    "prompt": "Meridian Systems will replace the first-round coding test in its campus hiring with a thirty-minute pair-programming session, starting next season. The company says the change follows an internal review in which candidates who scored well on the written test often could not explain their own submitted code out loud. Recruiters have welcomed the move. Two campus placement officers, however, pointed out that a pair session needs one engineer per candidate, and Meridian cannot staff that at the scale of its current drives. Meridian plans to run the format at four campuses before deciding whether to extend it.\n\nWhich statement is best supported by the passage?",
+    "options": [
+      "If Meridian extends the format beyond four campuses, it will need substantially more engineer time per candidate than it uses today.",
+      "Meridian will abandon pair programming after the four-campus trial.",
+      "The internal review measured how candidates performed once hired.",
+      "Recruiters expect the pair session to take less engineering time than the written test."
+    ],
+    "answer": 0,
+    "explanation": "The supporting sentence is the officers' observation that a pair session needs one engineer per candidate and Meridian cannot staff that at current scale, so expanding it implies more engineer time per candidate. Option 2 is unsupported in either direction: the passage says the decision comes after the trial, not what the decision will be. Option 3 misreads the review, which compared written-test scores with the ability to explain code, not with on-the-job performance. Option 4 is contradicted, since the officers' concern is exactly that the new format is expensive in engineering time."
+  },
+  {
+    "id": "meridian-passage-assumption",
+    "track": "Aptitude",
+    "topic": "Verbal reasoning",
+    "title": "Identify the assumption behind a hiring change",
+    "prompt": "Meridian Systems will replace the first-round coding test in its campus hiring with a thirty-minute pair-programming session, starting next season. The company says the change follows an internal review in which candidates who scored well on the written test often could not explain their own submitted code out loud. Recruiters have welcomed the move. Two campus placement officers, however, pointed out that a pair session needs one engineer per candidate, and Meridian cannot staff that at the scale of its current drives. Meridian plans to run the format at four campuses before deciding whether to extend it.\n\nMeridian's decision rests on which unstated assumption?",
+    "options": [
+      "Being able to explain one's own code aloud is a meaningful signal of engineering ability for the roles being hired.",
+      "Written coding tests cannot be scored consistently across candidates.",
+      "Most candidates prefer pair programming to a written test.",
+      "Engineers who run pair sessions need no training to assess candidates reliably."
+    ],
+    "answer": 0,
+    "explanation": "The argument moves from 'strong test-takers could not explain their code' to 'so test the explaining instead', which only holds if the explaining is itself a relevant signal. Option 2 is a different claim: the passage never says the written test was unreliable, only that it missed something. Option 3 concerns candidate preference, which plays no part in Meridian's stated reasoning. Option 4 raises a real staffing question but the officers' objection is about headcount, not assessor training, so the passage does not depend on it."
+  },
+  {
+    "id": "train-passes-platform",
+    "track": "Aptitude",
+    "topic": "Speed & distance",
+    "title": "Time for a train to clear a platform",
+    "prompt": "A train 180 m long travels at a constant 72 km/h and has to pass a platform 320 m long completely. How long does it take from the moment the engine reaches the platform until the last coach leaves it?",
+    "options": [
+      "25 s",
+      "16 s",
+      "9 s",
+      "50 s"
+    ],
+    "answer": 0,
+    "explanation": "Convert the speed first: 72 km/h times 1000/3600 gives 20 m/s. Clearing the platform means the whole train must travel its own length plus the platform length, so 180 + 320 = 500 m. At 20 m/s that takes 500 / 20 = 25 s. Dividing only the platform length gives 16 s and only the train length gives 9 s, and neither covers both."
+  },
+  {
     "id": "successive-percentage-change",
     "track": "Aptitude",
     "topic": "Percentages",
@@ -255,6 +315,21 @@
     "explanation": "Start at 100. A 20% rise gives 120, and 20% of 120 is 24, so the fall lands on 96. The result is 4 below the start, which is a 4% decrease on the original 100. It is not a 4 percentage point change, because that phrase compares two rates on the same base, and it is not zero, because the rise and the fall act on different bases."
   },
   {
+    "id": "compound-interest",
+    "track": "Aptitude",
+    "topic": "Compound interest",
+    "title": "Calculate compound interest",
+    "prompt": "A principal of ₹2,000 earns compound interest at 10% per annum, compounded annually for 2 years. What is the compound interest earned?",
+    "options": [
+      "₹400",
+      "₹420",
+      "₹2,400",
+      "₹2,420"
+    ],
+    "answer": 1,
+    "explanation": "The amount after 2 years is A = P(1 + r)^t = 2000(1 + 0.10)^2 = 2000 × 1.21 = ₹2,420. Compound interest is A − P = 2420 − 2000 = ₹420. (Simple interest would be ₹400, and the final amount with simple interest would be ₹2,400.)"
+  },
+  {
     "id": "deadline-time-zone",
     "track": "Aptitude",
     "topic": "Time zones",
@@ -268,5 +343,20 @@
     ],
     "answer": 0,
     "explanation": "Add 5 hours to 23:30 New York time to reach UTC, giving 04:30 on 16 December. Singapore sits 8 hours ahead of UTC, so add 8 more hours: 12:30 on 16 December. The date rolls over in UTC before it reaches Singapore, so any option dated 15 December is wrong, and 20:30 comes from shifting the wrong way."
+  },
+  {
+    "id": "mixed-salt-concentration",
+    "track": "Aptitude",
+    "topic": "Mixtures & concentration",
+    "title": "Mix two salt solutions",
+    "prompt": "300 mL of a 12% salt solution (by volume, idealized volume/volume mix) is mixed with 200 mL of a 27% salt solution (by volume, idealized volume/volume mix). Assuming the volumes are additive, what is the concentration of salt in the mixture?",
+    "options": [
+      "15%",
+      "18%",
+      "19.5%",
+      "21%"
+    ],
+    "answer": 1,
+    "explanation": "Solute is conserved when the solutions are mixed: no salt is created or lost. The first solution is 12% salt by volume and the second is 27% salt by volume. With additive volumes the mixture concentration is: 12% of 300 mL = 36 mL of salt, and 27% of 200 mL = 54 mL of salt. The total salt is 36 + 54 = 90 mL, and the total volume is 300 + 200 = 500 mL. Thus 90 mL / 500 mL = 18%. Averaging 12% and 27% directly would give 19.5%, but that ignores the unequal volumes."
   }
 ]

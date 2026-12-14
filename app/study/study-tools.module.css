@@ -1,0 +1,120 @@
+/* Scoped styles for the /study daily challenge and bookmark sections (issue #140).
+   Uses the existing theme tokens from app/globals.css; nothing here is global. */
+section.daily {
+  border-left: 4px solid var(--accent);
+}
+.dailyItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+.dailyLink {
+  display: inline-block;
+  min-width: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.track {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.saved {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.savedItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.savedItem:first-child {
+  border-top: 1px solid var(--line);
+}
+.savedLink {
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.remove {
+  min-height: 2.75rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.remove:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.remove:active {
+  transform: translateY(1px);
+}
+.pick {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pickLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.pickLabel:hover {
+  background: var(--accent-soft);
+}
+.pickLabel input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+}
+.pickLabel:has(input:focus-visible) {
+  outline: 3px solid #ffd87f;
+  outline-offset: 2px;
+}
+.pickLabel input:focus-visible {
+  outline: none;
+}
+.remove:focus-visible,
+.dailyLink:focus-visible,
+.savedLink:focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .savedItem {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .savedLink {
+    flex: none;
+  }
+  .remove {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .remove {
+    transition: none;
+  }
+  .remove:active {
+    transform: none;
+  }
+}

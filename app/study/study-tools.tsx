@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
+import LearningInsights from "@/components/study/LearningInsights";
+import styles from "./study-tools.module.css";
 
 const storageKey = "openflow.study.bookmarks.v1";
 type Question = (typeof catalog)[number];
@@ -80,9 +82,10 @@ export default function StudyTools() {
     <h1>Study tools</h1>
     <p>Plan your next practice session and revisit saved exercises.</p>
     {warning && <p role="status">{warning} <button onClick={retryLoad}>Retry</button></p>}
-    <section className="feedback" aria-label="Daily challenge">
+    <LearningInsights answers={answers} ready={ready} />
+    <section className={"feedback " + styles.daily} aria-label="Daily challenge">
       <h2>Daily challenge</h2>
-      {daily ? <p><Link href={"/practice/" + daily.id}>{daily.title}</Link> · {daily.track}</p> : <p>Loading today's challenge…</p>}
+      {daily ? <p className={styles.dailyItem}><Link className={styles.dailyLink} href={"/practice/" + daily.id}>{daily.title}</Link><span className={styles.track}>{daily.track}</span></p> : <p>Loading today's challenge…</p>}
     </section>
     <section className="feedback" aria-label="Practice progress">
       <h2>Practice completion</h2>
@@ -104,9 +107,9 @@ export default function StudyTools() {
       <p>Bookmarks are shared by users of this browser profile, not synced to your account. Do not use them for private notes.</p>
       {storageWarning && <p role="status">{storageWarning}</p>}
       <h3>Saved exercises ({bookmarks.length})</h3>
-      {bookmarks.length ? <ul>{catalog.filter(q => bookmarks.includes(q.id)).map(q => <li key={q.id}><Link href={"/practice/" + q.id}>{q.title}</Link>{" "}<button type="button" className="secondary" onClick={() => toggle(q.id)}>Remove bookmark</button></li>)}</ul> : <p>No bookmarks yet.</p>}
+      {bookmarks.length ? <ul className={styles.saved} aria-label="Saved exercises">{catalog.filter(q => bookmarks.includes(q.id)).map(q => <li className={styles.savedItem} key={q.id}><Link className={styles.savedLink} href={"/practice/" + q.id}>{q.title}</Link><button type="button" className={"secondary " + styles.remove} aria-label={"Remove bookmark: " + q.title} onClick={() => toggle(q.id)}>Remove bookmark</button></li>)}</ul> : <p>No bookmarks yet.</p>}
       <details><summary>Choose exercises to bookmark</summary>
-        <ul>{catalog.map(q => <li key={q.id}><label><input type="checkbox" disabled={!loaded} checked={bookmarks.includes(q.id)} onChange={() => toggle(q.id)} /> {q.title} · {q.track}</label></li>)}</ul>
+        <ul className={styles.pick}>{catalog.map(q => <li key={q.id}><label className={styles.pickLabel}><input type="checkbox" disabled={!loaded} checked={bookmarks.includes(q.id)} onChange={() => toggle(q.id)} /> {q.title} · {q.track}</label></li>)}</ul>
       </details>
     </section>
   </main>;
