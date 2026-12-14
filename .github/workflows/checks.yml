@@ -1,8 +1,27 @@
 name: Checks
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
 permissions:
   contents: read
 jobs:
+  contributor-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Review exercises and linked issues
+        run: python3 -I scripts/review_pr.py
+        env:
+          GH_TOKEN: ${{ github.token }}
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -17,13 +36,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests
+      - id: content
+        run: python -m unittest discover -s tests
         env:
           CATALOG_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      - run: npm ci
-      - run: node --test tests/guest-progress.test.mjs
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:filters
-      - run: npx playwright test -c tests/account/playwright.config.ts
+      - id: dependencies
+        run: npm ci
+      - id: guest
+        run: node --test tests/guest-progress.test.mjs
+      - id: types
+        run: npm run typecheck
+      - id: build
+        run: npm run build
+      - id: chromium
+        run: npx playwright install --with-deps chromium
+      - id: browser
+        run: npm run test:filters
+      - id: account
+        run: npx playwright test -c tests/account/playwright.config.ts
+      - name: Summarize validation
+        if: always()
+        run: |
+          {
+            echo '## Validation results'
+            echo '| Check | Result |'
+            echo '| --- | --- |'
+            echo '| Catalog, solutions and reviewer tests | ${{ steps.content.outcome }} |'
+            echo '| Dependencies | ${{ steps.dependencies.outcome }} |'
+            echo '| Guest progress | ${{ steps.guest.outcome }} |'
+            echo '| TypeScript | ${{ steps.types.outcome }} |'
+            echo '| Production build | ${{ steps.build.outcome }} |'
+            echo '| Chromium setup | ${{ steps.chromium.outcome }} |'
+            echo '| Browser flows | ${{ steps.browser.outcome }} |'
+            echo '| Account retries | ${{ steps.account.outcome }} |'
+          } >> "$GITHUB_STEP_SUMMARY"
