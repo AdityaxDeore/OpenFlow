@@ -12,6 +12,17 @@ from scripts.catalog_counts import BANKS, load_bank, refresh
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 
 
+def validate_id(value, seen):
+    # Match practice_answers.exercise_id and avoid inherited keys in JS answer maps.
+    if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value):
+        raise ValueError(f"Invalid exercise ID: {value!r}")
+    if len(value) > 160 or value == "constructor":
+        raise ValueError(f"Exercise ID cannot be used for saved progress: {value!r}")
+    if value in seen:
+        raise ValueError(f"Duplicate exercise ID: {value}")
+    seen.add(value)
+
+
 def check_retained(previous, current):
     removed = set(previous) - set(current)
     if removed:
@@ -26,9 +37,7 @@ class CatalogTest(unittest.TestCase):
             self.assertGreaterEqual(len(questions), 3)
             for q in questions:
                 with self.subTest(id=q["id"]):
-                    self.assertTrue(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", q["id"]))
-                    self.assertNotIn(q["id"], ids)
-                    ids.add(q["id"])
+                    validate_id(q["id"], ids)
                     self.assertEqual(q["track"], track)
                     for field in ["title", "topic", "prompt", "explanation"]:
                         self.assertTrue(q[field].strip())
@@ -67,6 +76,13 @@ for args, expected in json.load(sys.stdin):
                     cases.extend([[[pool[::-1], 32], [pool]], [[pool, 33], []]])
                 subprocess.run([sys.executable, "-I", "-c", q["code"] + "\n" + harness],
                                input=json.dumps(cases), text=True, check=True, timeout=5)
+
+    def test_progress_ids(self):
+        seen = set()
+        validate_id("a" * 160, seen)
+        for invalid in ["a" * 161, "constructor", "a" * 160, "bad--id"]:
+            with self.subTest(id=invalid), self.assertRaises(ValueError):
+                validate_id(invalid, seen)
 
     def test_duplicate_fields_rejected(self):
         with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):

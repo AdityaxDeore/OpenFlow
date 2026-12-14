@@ -44,7 +44,7 @@ You are now on `feature/next-topic`, based on the current upstream
 
 ## Add an exercise
 
-Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID. Other contributors and saved progress refer to that ID.
+Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID of at most 160 characters. Avoid the reserved name `constructor` because the app stores answers in JavaScript objects. Other contributors and saved progress refer to that ID.
 
 | Bank | Required content |
 | --- | --- |
