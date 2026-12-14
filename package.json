@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "pretypecheck": "npm run catalog",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node node_modules/typescript7/bin/tsc --noEmit",
     "pretest:filters": "npm run catalog",
     "test:filters": "playwright test",
     "bench:catalog": "node scripts/catalog-lookup-benchmark.mjs",
@@ -24,10 +24,11 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.61.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "typescript7": "npm:typescript@7.0.2"
   }
 }
