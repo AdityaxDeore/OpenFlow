@@ -62,7 +62,8 @@ export default function Spotlight() {
     }
 
     function follow(event: PointerEvent) {
-      if (event.pointerType !== "mouse" || motion.matches) return;
+      // Reduced motion disables automatic animation, never direct mouse input.
+      if (event.pointerType !== "mouse") return;
       cancelAnimationFrame(frame);
       pointer = { clientX: event.clientX, clientY: event.clientY };
       position();
@@ -91,6 +92,10 @@ export default function Spotlight() {
       }
     }
 
+    function motionChanged() {
+      if (!pointer) sync();
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (!visible || !pointer) sync();
@@ -103,7 +108,7 @@ export default function Spotlight() {
     window.addEventListener("blur", sync);
     window.addEventListener("scroll", position);
     window.addEventListener("resize", position);
-    motion.addEventListener("change", sync);
+    motion.addEventListener("change", motionChanged);
     document.addEventListener("visibilitychange", sync);
     return () => {
       cancelAnimationFrame(frame);
@@ -115,7 +120,7 @@ export default function Spotlight() {
       window.removeEventListener("blur", sync);
       window.removeEventListener("scroll", position);
       window.removeEventListener("resize", position);
-      motion.removeEventListener("change", sync);
+      motion.removeEventListener("change", motionChanged);
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
