@@ -1,0 +1,15 @@
+{
+  "id": "sql-group-having-result",
+  "track": "CS fundamentals",
+  "topic": "SQL",
+  "title": "Identify the result of GROUP BY and HAVING",
+  "prompt": "Assume standard SQL with a non-NULL table expenses(id, dept, amount) containing rows: (1, 'Eng', 40), (2, 'Eng', 120), (3, 'Eng', 90), (4, 'HR', 60), (5, 'HR', 70), (6, 'Sales', 30), (7, 'Sales', 120). Which (dept, total) rows are returned by:\nSELECT dept, SUM(amount) AS total FROM expenses WHERE amount >= 50 GROUP BY dept HAVING SUM(amount) >= 150 ORDER BY dept;",
+  "options": [
+    "(Eng, 210)",
+    "(Eng, 250)",
+    "(Eng, 250), (Sales, 150)",
+    "(Eng, 210), (HR, 130), (Sales, 120)"
+  ],
+  "answer": 0,
+  "explanation": "In standard SQL (assuming non-NULL values), WHERE filters individual rows before grouping, whereas HAVING filters aggregated groups after GROUP BY. Step 1 (WHERE amount >= 50): rows (1, 'Eng', 40) and (6, 'Sales', 30) are discarded. Step 2 (GROUP BY dept): remaining rows sum to Eng = 120 + 90 = 210, HR = 60 + 70 = 130, and Sales = 120. Step 3 (HAVING SUM(amount) >= 150): only Eng (210) meets the group threshold, while HR (130) and Sales (120) are excluded. Failing to apply WHERE yields (Eng, 250), (Sales, 150), while ignoring HAVING returns all three post-WHERE groups: (Eng, 210), (HR, 130), (Sales, 120)."
+}
