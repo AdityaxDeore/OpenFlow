@@ -75,7 +75,7 @@ npm run test:filters
 npx playwright test -c tests/account/playwright.config.ts
 ```
 
-Use `npm run typecheck` to run the TypeScript 7 CLI (`typescript7`). Next.js 15 still uses the TypeScript 5.9 compiler API from `typescript` for configuration and build checks. Keep both checks enabled until Next.js supports the newer API.
+Use `npm run typecheck` to run the TypeScript 7 CLI (`typescript7`). The separate `typescript` 5.x dependency remains installed for framework compatibility. Run both typecheck and the Next.js 16 production build; do not remove either compiler dependency without verifying compatibility.
 
 The filter suite starts its own local server and uses Chromium in guest mode. It needs no account or Supabase credentials.
 

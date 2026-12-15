@@ -74,7 +74,7 @@ Open [localhost:3000](http://localhost:3000) and try [Find a pair within the exa
 
 ### Where to work
 
-OpenFlow uses Next.js 15, React 19 and TypeScript. Supabase provides optional authentication and PostgreSQL storage.
+OpenFlow uses Next.js 16, React 19 and TypeScript. Supabase provides optional authentication and PostgreSQL storage.
 
 | Task | Start here |
 | --- | --- |
@@ -115,6 +115,7 @@ Thanks to everyone who writes exercises, tests solutions, improves accessibility
 <!-- contributors:start -->
 <p align="center">
   <a href="https://github.com/Adonaaai">@Adonaaai</a> ·
+  <a href="https://github.com/Babin123456">@Babin123456</a> ·
   <a href="https://github.com/Deepanshi-0103">@Deepanshi-0103</a> ·
   <a href="https://github.com/flaviomartil">@flaviomartil</a> ·
   <a href="https://github.com/gourav-shaw">@gourav-shaw</a> ·
