@@ -1,0 +1,15 @@
+{
+  "id": "git-inspect-unstaged-diff",
+  "track": "CS fundamentals",
+  "topic": "Git",
+  "title": "Choose the correct command to inspect unstaged changes",
+  "prompt": "You modified a tracked file app.py, staged it with git add app.py, and then made one more edit to app.py in your working tree without running git add again. Which command shows only the latest edit in your working tree compared to what is currently staged?",
+  "options": [
+    "git diff",
+    "git diff --cached",
+    "git status --short",
+    "git log -p -n 1"
+  ],
+  "answer": 0,
+  "explanation": "With no extra flags, git diff compares the working tree against the staging area (index), so it displays only the unstaged edit made after git add app.py. By contrast, git diff --cached (or git diff --staged) compares the staging area against HEAD, showing what is already staged for the next commit. git status --short lists file states without line-by-line diffs, and git log -p -n 1 shows the most recent commit rather than working-tree changes."
+}
