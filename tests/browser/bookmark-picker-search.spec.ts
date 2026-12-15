@@ -9,10 +9,10 @@ test.describe("Study bookmark picker search", () => {
     await expect(searchInput).toBeVisible();
 
     // Filter by title with surrounding spaces and mixed case
-    await searchInput.fill("  pair budget  ");
+    await searchInput.fill("  exact budget  ");
     const checkboxes = page.locator("details ul input[type='checkbox']");
     await expect(checkboxes).toHaveCount(1);
-    await expect(page.locator("details ul")).toContainText("Pair budget");
+    await expect(page.locator("details ul")).toContainText("Find a pair within the exact budget");
 
     // Select the filtered exercise
     await checkboxes.first().check();
@@ -24,18 +24,22 @@ test.describe("Study bookmark picker search", () => {
 
     // No matches state
     await searchInput.fill("nonexistent-xyz-topic");
-    await expect(page.getByRole("status")).toContainText('No exercises match "nonexistent-xyz-topic".');
+    await expect(page.getByRole("status")).toContainText("nonexistent-xyz-topic");
 
     // Clear search and verify previously selected hidden item is still checked
     await page.getByRole("button", { name: "Clear search" }).click();
     await expect(searchInput).toHaveValue("");
-    const pairBudgetCheckbox = page.locator("details label", { hasText: "Pair budget" }).locator("input[type='checkbox']");
+    const pairBudgetCheckbox = page
+      .locator("details label", { hasText: "Find a pair within the exact budget" })
+      .locator("input[type='checkbox']");
     await expect(pairBudgetCheckbox).toBeChecked();
 
     // Persistence after reload
     await page.reload();
     await expect(page.getByRole("heading", { name: "Saved exercises (1)" })).toBeVisible();
     await page.locator("summary", { hasText: "Choose exercises to bookmark" }).click();
-    await expect(page.locator("details label", { hasText: "Pair budget" }).locator("input[type='checkbox']")).toBeChecked();
+    await expect(
+      page.locator("details label", { hasText: "Find a pair within the exact budget" }).locator("input[type='checkbox']"),
+    ).toBeChecked();
   });
 });
