@@ -8,7 +8,21 @@ import { useProgress } from "@/lib/progress";
 export default function Exercise({ q, next }: { q: Question; next?: string }) {
   const { answers, ready, record, warning, retryLoad } = useProgress();
   const [choice, setChoice] = useState<number | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const saved = answers[q.id];
+
+  async function copySolution(code: string) {
+    if (!navigator.clipboard?.writeText) {
+      setCopyState("error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
+    }
+  }
   return (
     <main className="wrap narrow">
       <Link
@@ -65,6 +79,20 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
               <pre className="drill-code" tabIndex={0}>
                 <code>{q.code}</code>
               </pre>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => copySolution(q.code)}
+              >
+                Copy Python solution
+              </button>
+              <p role="status" aria-live="polite">
+                {copyState === "copied"
+                  ? "Copied Python solution to clipboard."
+                  : copyState === "error"
+                    ? "Clipboard access is unavailable. Select the code block above and copy it manually (Ctrl+C / Cmd+C)."
+                    : ""}
+              </p>
               <p className="drill-complexity">{q.complexity}</p>
             </div>
           </details>
