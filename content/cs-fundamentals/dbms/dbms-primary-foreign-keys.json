@@ -1,0 +1,15 @@
+{
+  "id": "dbms-primary-foreign-keys",
+  "track": "CS fundamentals",
+  "topic": "DBMS",
+  "title": "Identify a valid primary and foreign key relationship",
+  "prompt": "Consider a relational database with two tables: Students(student_id, name) where student_id is the PRIMARY KEY, and Enrollments(enrollment_id, student_id, course_code) where enrollment_id is the PRIMARY KEY and student_id is a FOREIGN KEY referencing Students(student_id) with NOT NULL enforced. If Students currently contains rows with student_id values 101 and 102, which row can be validly inserted into Enrollments?",
+  "options": [
+    "(1, 101, 'CS101')",
+    "(2, 999, 'CS101')",
+    "(3, NULL, 'CS101')",
+    "(1, 102, 'CS102') after (1, 101, 'CS101') is already in Enrollments"
+  ],
+  "answer": 0,
+  "explanation": "Assuming standard SQL primary-key and foreign-key constraints are enforced, a PRIMARY KEY must be unique and non-null, and a FOREIGN KEY with NOT NULL must match an existing primary key in the referenced table (referential integrity). Row (1, 101, 'CS101') has a unique non-null enrollment_id (1) and a valid student_id (101) present in Students. Row (2, 999, 'CS101') violates referential integrity because 999 does not exist in Students; (3, NULL, 'CS101') violates the NOT NULL constraint on student_id; and inserting a second row with enrollment_id 1 violates primary-key uniqueness."
+}
