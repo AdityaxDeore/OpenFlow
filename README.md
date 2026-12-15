@@ -122,6 +122,7 @@ Thanks to everyone who writes exercises, tests solutions, improves accessibility
   <a href="https://github.com/KLATBOSS">@KLATBOSS</a> ·
   <a href="https://github.com/likhitha827">@likhitha827</a> ·
   <a href="https://github.com/Nandaninaulaa">@Nandaninaulaa</a> ·
+  <a href="https://github.com/Rashtra03">@Rashtra03</a> ·
   <a href="https://github.com/ShubhiySharma">@ShubhiySharma</a> ·
   <a href="https://github.com/Siddharth-AI">@Siddharth-AI</a> ·
   <a href="https://github.com/suirindo">@suirindo</a> ·
