@@ -46,6 +46,8 @@ test("parseReviewQueue filters unknown IDs and malformed entries", () => {
       { id: "pair-budget", dueDate: "2026-12-15", streak: 2 },
       { id: "unknown-id", dueDate: "2026-12-15", streak: 0 },
       { id: "pair-budget", dueDate: "bad-date", streak: 0 },
+      { id: "pair-budget", dueDate: "2026-99-99", streak: 0 },
+      { id: "pair-budget", dueDate: "2026-02-30", streak: 0 },
     ],
   });
   assert.deepEqual(parseReviewQueue(raw, known), [

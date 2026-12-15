@@ -7,7 +7,7 @@ import { useAccount } from "@/lib/account";
 import {
   loadReviewQueue,
   localDateString,
-  saveReviewQueue,
+  mutateReviewQueue,
   scheduleReview,
   type ReviewEntry,
   type ReviewRating,
@@ -15,7 +15,7 @@ import {
 import styles from "./GuestReviewQueue.module.css";
 
 export default function GuestReviewQueue() {
-  const { user } = useAccount();
+  const { user, loading } = useAccount();
   const knownIds = useMemo(() => new Set(catalog.map((q) => q.id)), []);
   const byId = useMemo(() => new Map(catalog.map((q) => [q.id, q])), []);
   const [entries, setEntries] = useState<ReviewEntry[]>([]);
@@ -25,7 +25,7 @@ export default function GuestReviewQueue() {
   const [today, setToday] = useState(() => localDateString());
 
   useEffect(() => {
-    if (user) return;
+    if (loading || user) return;
     const sync = () => {
       const result = loadReviewQueue(knownIds);
       setEntries(result.entries);
@@ -44,9 +44,9 @@ export default function GuestReviewQueue() {
       window.removeEventListener("storage", onStorage);
       window.clearInterval(timer);
     };
-  }, [user, knownIds]);
+  }, [loading, user, knownIds]);
 
-  if (user) {
+  if (loading || user) {
     return null;
   }
 
@@ -55,26 +55,35 @@ export default function GuestReviewQueue() {
   const activeSelection =
     selectedId && !queuedIds.has(selectedId) ? selectedId : (available[0]?.id ?? "");
 
-  function updateEntries(next: ReviewEntry[]) {
-    setEntries(next);
-    setWarning(saveReviewQueue(next));
-  }
-
   function addExercise() {
-    if (!activeSelection || queuedIds.has(activeSelection)) return;
-    updateEntries([...entries, { id: activeSelection, dueDate: today, streak: 0 }]);
+    if (!activeSelection) return;
+    const currentDate = localDateString();
+    const result = mutateReviewQueue(knownIds, entries, (current) =>
+      current.some((e) => e.id === activeSelection)
+        ? current
+        : [...current, { id: activeSelection, dueDate: currentDate, streak: 0 }],
+    );
+    setEntries(result.entries);
+    setWarning(result.warning);
   }
 
   function rateExercise(id: string, rating: ReviewRating) {
-    updateEntries(
-      entries.map((entry) =>
-        entry.id === id ? scheduleReview(entry, rating, today) : entry,
+    const currentDate = localDateString();
+    const result = mutateReviewQueue(knownIds, entries, (current) =>
+      current.map((entry) =>
+        entry.id === id ? scheduleReview(entry, rating, currentDate) : entry,
       ),
     );
+    setEntries(result.entries);
+    setWarning(result.warning);
   }
 
   function removeExercise(id: string) {
-    updateEntries(entries.filter((entry) => entry.id !== id));
+    const result = mutateReviewQueue(knownIds, entries, (current) =>
+      current.filter((entry) => entry.id !== id),
+    );
+    setEntries(result.entries);
+    setWarning(result.warning);
   }
 
   const dueEntries = entries.filter((e) => e.dueDate <= today);
