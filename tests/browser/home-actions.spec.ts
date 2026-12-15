@@ -32,3 +32,36 @@ test("the hero stays still with reduced motion and fits narrow screens", async (
   expect(await art.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
   await expect(art).not.toHaveAttribute("style", /--x/);
 });
+
+test("the OpenFlow mark follows the mouse over hero text and links only", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const hero = page.getByRole("region", { name: "Get ready for placements." });
+  const mark = hero.locator(':scope > [aria-hidden="true"] > svg');
+  await expect(page.locator("header .brand svg circle")).toHaveCount(3);
+  await expect(mark.locator("circle")).toHaveCount(3);
+  await expect(async () => {
+    await page.mouse.move(230, 290);
+    await expect(hero).toHaveCSS("cursor", "none", { timeout: 250 });
+  }).toPass({ timeout: 5000 });
+  for (const [x, y] of [[1100, 330], [180, 280]]) {
+    await page.mouse.move(x, y);
+    const box = (await mark.boundingBox())!;
+    expect(box.x + box.width / 2).toBeCloseTo(x, 0);
+    expect(box.y + box.height / 2).toBeCloseTo(y, 0);
+  }
+  await page.evaluate(() => window.scrollTo(0, 100));
+  await expect.poll(async () => {
+    const box = (await mark.boundingBox())!;
+    return box.y + box.height / 2;
+  }).toBeCloseTo(280, 0);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.mouse.move(80, 20);
+  await expect(hero).not.toHaveCSS("cursor", "none");
+  const mock = hero.getByRole("link", { name: "8-minute mock" });
+  await mock.hover();
+  await expect(mark).toHaveCSS("width", "32px");
+  await expect(mock).toHaveCSS("cursor", "none");
+  await mock.click();
+  await expect(page).toHaveURL(/\/mock$/);
+});

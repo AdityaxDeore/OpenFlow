@@ -22,11 +22,16 @@
   --radius: clamp(13rem, 21vw, 20rem);
   position: absolute;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
   pointer-events: none;
   user-select: none;
   font: 400 .81rem/1 "JetBrains Mono Variable", monospace;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
   mask-image: radial-gradient(ellipse 54% 70% at 26% 50%, transparent 20%, #0002 55%, #000 86%);
 }
 
@@ -72,8 +77,17 @@
   translate: -50% -50%;
   width: 3.75rem;
   border-radius: 50%;
-  background: var(--bg);
-  box-shadow: 0 0 18px 8px var(--bg);
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px #000);
+}
+
+.hero[data-logo-cursor], .hero[data-logo-cursor] * {
+  cursor: none;
+}
+
+.hero[data-logo-cursor]:has(a:hover) .lens {
+  width: 2rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -156,6 +170,8 @@
     --x: 50%;
     --radius: 13rem;
     font-size: .72rem;
+  }
+  .surface {
     mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
   }
   .row { grid-template-columns: repeat(9, 12.5rem); height: 2.85rem; }

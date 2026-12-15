@@ -1,3 +1,4 @@
+import FlowMark from "./flow-mark";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -20,10 +21,7 @@ export default function RootLayout({
         <header>
           <nav className="wrap top" aria-label="Main navigation">
             <Link className="brand" href="/">
-              <svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-hidden="true">
-                <path d="M17 13C9 -1 2 6 2 13s7 14 15 0S32 6 32 13s-7 14-15 0Z"
-                  transform="rotate(-13 17 13)" stroke="var(--accent)" strokeWidth="3.5" />
-              </svg>
+              <FlowMark />
               OpenFlow
             </Link>
             <div className="top-links">
