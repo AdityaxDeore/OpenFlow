@@ -4,6 +4,7 @@ for (const width of [360, 1280]) {
   test(`homepage practice and mock actions at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
+    await expect(page.getByTestId("branded-loader")).toHaveCount(0);
 
     const main = page.getByRole("main");
     const practice = main.getByRole("link", { name: "Start practising" });
