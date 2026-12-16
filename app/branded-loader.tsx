@@ -36,7 +36,7 @@ export default function BrandedLoader() {
   }, []);
   if (!visible) return null;
   return (
-    <div className={styles.overlay} data-testid="branded-loader" data-ready={progress === 100} role="status" aria-label="Loading OpenFlow">
+    <div className={styles.overlay} data-testid="branded-loader" data-ready={progress === 100} aria-hidden={progress === 100}>
       <svg width="90" height="90" viewBox="0 0 64 64" aria-hidden="true">
         <g fill="none" strokeWidth="5" strokeLinecap="round">
           <circle className={styles.outer} cx="32" cy="32" r="26" stroke="#818CF8" strokeDasharray="127.1 36.3" />
@@ -47,7 +47,7 @@ export default function BrandedLoader() {
       <div className={styles.brand}>OpenFlow<span>.</span></div>
       <div className={styles.tagline}>Learn. Practice. Evolve.</div>
       <div className={styles.percent}>{progress}%</div>
-      <div className={styles.track}><div style={{ width: progress + "%" }} /></div>
+      <div className={styles.track} role="progressbar" aria-label="Loading OpenFlow" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div style={{ width: progress + "%" }} /></div>
       <div className={styles.message}>{progress === 100 ? "Ready." : "Preparing your learning workspace..."}</div>
     </div>
   );
