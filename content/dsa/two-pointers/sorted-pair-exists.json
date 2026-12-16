@@ -1,0 +1,65 @@
+{
+  "id": "sorted-pair-exists",
+  "track": "DSA",
+  "topic": "Two pointers",
+  "title": "Can two sorted readings reach the target?",
+  "level": "Easy",
+  "prompt": "A lab logs integer readings in nondecreasing order. Given the list readings and an integer target, return True if readings[i] + readings[j] == target for some 0 <= i < j < len(readings), and False otherwise. A reading cannot pair with itself; equal values can pair if they occur at different indices. There are 0 to 100,000 readings. Each reading and the target is between -1,000,000,000 and 1,000,000,000.",
+  "hint": "Compare the smallest and largest remaining readings. If their sum is too small, could the smallest reading pair with any smaller partner?",
+  "explanation": "Start at opposite ends and only compare while left < right. When the sum is too small, the left reading paired with any other remaining reading would also be too small, so advance left. When the sum is too large, the right reading paired with any other remaining reading would also be too large, so move right inward. If the sum matches, the two distinct indices are a valid pair. If the pointers meet or cross, no pair remains.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(readings, target):\n    left, right = 0, len(readings) - 1\n    while left < right:\n        pair_sum = readings[left] + readings[right]\n        if pair_sum == target:\n            return True\n        if pair_sum < target:\n            left += 1\n        else:\n            right -= 1\n    return False",
+  "examples": [
+    [
+      [
+        [
+          -8,
+          -3,
+          1,
+          6,
+          11
+        ],
+        3
+      ],
+      true
+    ],
+    [
+      [
+        [
+          4,
+          4
+        ],
+        8
+      ],
+      true
+    ],
+    [
+      [
+        [
+          4
+        ],
+        8
+      ],
+      false
+    ],
+    [
+      [
+        [],
+        0
+      ],
+      false
+    ],
+    [
+      [
+        [
+          -6,
+          -2,
+          2,
+          9
+        ],
+        8
+      ],
+      false
+    ]
+  ]
+}

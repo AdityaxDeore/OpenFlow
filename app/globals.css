@@ -415,42 +415,6 @@ th {
 .signin { display:grid; gap:.75rem; max-width:25rem; margin:1.5rem 0; }
 
 /* Structured learning tracks: use the existing site tokens and focus styles. */
-.learning-tracks { margin-block: 1.5rem; }
-.learning-card, .track-page { --track-accent: var(--accent); }
-.track-dsa { --track-accent: #93c5fd; }
-.track-aptitude { --track-accent: #d8b4fe; }
-.track-cs-fundamentals { --track-accent: #86efac; }
-.track-icon-box { width: 3rem; height: 3rem; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: .65rem; color: var(--track-accent); background: var(--bg); flex-shrink: 0; }
-.track-icon { width: 1.65rem; height: 1.65rem; }
-.learning-tracks > h2 { margin-bottom: 1.25rem; }
-.learning-card {
-  gap: .65rem;
-  min-width: 0;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--track-accent) 6%, var(--surface)), var(--surface) 68%);
-}
-.track-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  margin-bottom: .5rem;
-}
-.learning-card .track-icon-box {
-  background: color-mix(in srgb, var(--track-accent) 10%, var(--bg));
-  border-color: color-mix(in srgb, var(--track-accent) 20%, var(--bg));
-}
-.learning-card h3, .topic-card h3 { font-size: 1.3rem; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
-.learning-card h3 { font-size: 1.18rem; letter-spacing: -.03em; }
-.learning-card p { margin: 0 0 .6rem; font-size: .95rem; }
-.learning-card small {
-  color: var(--track-accent);
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  padding-top: 1rem;
-}
-.learning-card:is(:hover, :focus-visible) { border-color: var(--track-accent); }
-.learning-card:is(:hover, :focus-visible) .track-card-top { color: var(--track-accent); }
 .track-hero { margin-bottom: 2.5rem; }
 .track-hero h1 { margin-top: .75rem; }
 .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
@@ -459,7 +423,6 @@ th {
 .topic-exercises li { border-top: 1px solid var(--line); padding-block: .7rem; overflow-wrap: anywhere; }
 .topic-exercises li:last-child { padding-bottom: 0; }
 .topic-exercises a { display: inline-block; }
-@media (max-width: 850px) { .learning-tracks .cards { grid-template-columns: 1fr; } }
 
 /* Mock question navigation: scoped to /mock via .mock-nav and .mock-item.
    Presentation only: the sticky timer, answers and submission above are unchanged. */

@@ -1,0 +1,15 @@
+{
+  "id": "context-vocabulary-choice",
+  "track": "Aptitude",
+  "topic": "Verbal reasoning",
+  "title": "Infer the meaning of makeshift",
+  "prompt": "Until the replacement doorstop arrived, Noor used a folded piece of cardboard as a makeshift wedge. What does makeshift mean in this sentence?",
+  "options": [
+    "Built in advance for regular use",
+    "Repaired to work as before",
+    "Borrowed from someone for a short time",
+    "Improvised for temporary use"
+  ],
+  "answer": 3,
+  "explanation": "Noor folds cardboard to make a wedge instead of using a doorstop, so the wedge is improvised. The word “until” shows it is only needed while Noor waits for the replacement. The sentence does not say Noor borrowed or repaired anything, or that the wedge was built for regular use."
+}

@@ -1,3 +1,4 @@
+import BrandedLoader from "./branded-loader";
 import FlowMark from "./flow-mark";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><AccountProvider>
+      <body><BrandedLoader /><AccountProvider>
         <a className="skip" href="#content">
           Skip navigation
         </a>

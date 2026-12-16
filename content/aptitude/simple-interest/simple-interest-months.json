@@ -1,0 +1,15 @@
+{
+  "id": "simple-interest-months",
+  "track": "Aptitude",
+  "topic": "Simple interest",
+  "title": "Calculate simple interest over months",
+  "prompt": "A principal of ₹8,000 is invested at a simple interest rate of 6% per annum for 9 months. How much interest is earned?",
+  "options": [
+    "₹320",
+    "₹480",
+    "₹360",
+    "₹4,320"
+  ],
+  "answer": 2,
+  "explanation": "Convert 9 months to years: 9 / 12 = 0.75 years. Using SI = (P × R × T) / 100 = (8,000 × 6 × 0.75) / 100 = 36,000 / 100 = ₹360 (principal remains ₹8,000; ₹360 is the interest earned)."
+}

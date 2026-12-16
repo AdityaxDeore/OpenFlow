@@ -1,0 +1,65 @@
+{
+  "id": "last-target-index",
+  "track": "DSA",
+  "topic": "Binary search",
+  "title": "Find the final scan of a badge ID",
+  "level": "Easy",
+  "prompt": "Badge IDs in a scan log are sorted in nondecreasing order and may repeat. Given the integer list badges and an integer target, return the last zero-based index at which target occurs. If the ID does not occur, return -1. There are 0 to 100,000 badges; IDs and target are between -1,000,000,000 and 1,000,000,000.",
+  "hint": "Binary-search for the first ID strictly greater than the target. Which index would hold the last matching ID?",
+  "explanation": "Search between two bounds for the first position containing an ID greater than target, using len(badges) as the position if none is greater. When badges[mid] <= target, the answer must come after mid; otherwise mid may be the first greater position, so keep it as the upper bound. The slot immediately before the resulting bound is the last candidate, and it is returned only if it exists and equals target.",
+  "complexity": "O(log n) time for nonempty input · O(1) auxiliary space",
+  "code": "def solve(badges, target):\n    low, high = 0, len(badges)\n    while low < high:\n        mid = (low + high) // 2\n        if badges[mid] <= target:\n            low = mid + 1\n        else:\n            high = mid\n    candidate = low - 1\n    if candidate >= 0 and badges[candidate] == target:\n        return candidate\n    return -1",
+  "examples": [
+    [
+      [
+        [
+          -4,
+          0,
+          0,
+          0,
+          5
+        ],
+        0
+      ],
+      3
+    ],
+    [
+      [
+        [
+          2,
+          4,
+          4
+        ],
+        4
+      ],
+      2
+    ],
+    [
+      [
+        [
+          0
+        ],
+        -1
+      ],
+      -1
+    ],
+    [
+      [
+        [
+          1,
+          4,
+          9
+        ],
+        5
+      ],
+      -1
+    ],
+    [
+      [
+        [],
+        10
+      ],
+      -1
+    ]
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "minimum-coins",
+  "track": "DSA",
+  "topic": "Dynamic programming",
+  "title": "Make change with the fewest coins",
+  "level": "Medium",
+  "prompt": "Given coin denominations and a target amount, return the fewest coins needed to make the amount exactly. Each denomination can be used any number of times. Return -1 if the amount cannot be made. Denominations are positive integers and the amount is a nonnegative integer.",
+  "hint": "Build the answer for every amount from 0 up to the target. For each amount, try every coin that fits and keep the smallest count.",
+  "explanation": "Let dp[x] be the fewest coins that make amount x, with dp[0] = 0 and every other entry starting unreachable. For each amount from 1 to the target, dp[x] is 1 plus the best dp[x - coin] over all coins that fit. If the target stays unreachable, return -1. Taking the largest coin first can fail, for example coins 1, 3 and 4 with amount 6, where greedy uses three coins but 3 + 3 uses two.",
+  "complexity": "O(amount × denominations) time · O(amount) space",
+  "code": "def solve(coins, amount):\n    unreachable = amount + 1\n    dp = [unreachable] * (amount + 1)\n    dp[0] = 0\n    for total in range(1, amount + 1):\n        for coin in coins:\n            if coin <= total:\n                dp[total] = min(dp[total], dp[total - coin] + 1)\n    return dp[amount] if dp[amount] != unreachable else -1",
+  "examples": [
+    [
+      [
+        [
+          1,
+          2,
+          5
+        ],
+        11
+      ],
+      3
+    ],
+    [
+      [
+        [
+          2
+        ],
+        3
+      ],
+      -1
+    ],
+    [
+      [
+        [
+          1,
+          3,
+          4
+        ],
+        6
+      ],
+      2
+    ],
+    [
+      [
+        [
+          1,
+          2,
+          5
+        ],
+        0
+      ],
+      0
+    ]
+  ]
+}

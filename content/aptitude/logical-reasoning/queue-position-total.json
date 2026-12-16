@@ -1,0 +1,15 @@
+{
+  "id": "queue-position-total",
+  "track": "Aptitude",
+  "topic": "Logical reasoning",
+  "title": "Count people in a museum entry queue",
+  "prompt": "In a single-file museum queue, Leena is eighth from the front and thirteenth from the back. How many people are in the queue?",
+  "options": [
+    "20 people",
+    "21 people",
+    "19 people",
+    "22 people"
+  ],
+  "answer": 0,
+  "explanation": "Eighth from the front means seven people are ahead of Leena. Thirteenth from the back means twelve are behind her. Include Leena once: 7 + 1 + 12 = 20 people. Adding the two given positions without subtracting one would count Leena twice."
+}

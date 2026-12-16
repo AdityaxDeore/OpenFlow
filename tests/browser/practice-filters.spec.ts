@@ -66,6 +66,7 @@ test("normalizes search and preserves unrelated parameters and fragments", async
 
   await missed(page).check();
   await search(page).fill("  ");
+  await expect.poll(() => new URL(page.url()).searchParams.has("q")).toBe(false);
   url = new URL(page.url());
   expect(url.searchParams.has("q")).toBe(false);
   expect(url.searchParams.get("missed")).toBe("1");

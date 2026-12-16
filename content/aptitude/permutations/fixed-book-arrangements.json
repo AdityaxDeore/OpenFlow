@@ -1,0 +1,15 @@
+{
+  "id": "fixed-book-arrangements",
+  "track": "Aptitude",
+  "topic": "Permutations",
+  "title": "Arrange books with one fixed shelf position",
+  "prompt": "Six distinct books are placed in one row on a shelf. The atlas must be third from the left. In how many different orders can the books be arranged?",
+  "options": [
+    "24 arrangements",
+    "720 arrangements",
+    "120 arrangements",
+    "240 arrangements"
+  ],
+  "answer": 2,
+  "explanation": "The atlas has just one permitted position, so there are five empty positions for five distinct books. Fill those positions from left to right: there are 5 choices, then 4, then 3, then 2, then 1. Multiply them: 5! = 5 × 4 × 3 × 2 × 1 = 120 arrangements."
+}
