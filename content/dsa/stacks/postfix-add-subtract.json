@@ -1,0 +1,56 @@
+{
+  "id": "postfix-add-subtract",
+  "track": "DSA",
+  "topic": "Stacks",
+  "title": "Evaluate a ledger written in postfix order",
+  "level": "Easy",
+  "prompt": "A ledger stores one valid postfix expression as a list of whitespace-free string tokens. Each token is either a signed or unsigned decimal integer (between -1,000,000,000 and 1,000,000,000), '+' or '-'. Each operator follows its two operands or subexpressions; a single number is also valid. There are 1 to 100,000 tokens. Return the integer result. For example, ['20', '7', '-'] means 20 - 7, not 7 - 20.",
+  "hint": "Keep unfinished values in a stack. The most recently pushed value is the right operand, especially important for subtraction.",
+  "explanation": "Push each integer as a value. For an operator, the top two values are the completed right and left operands, in that pop order. Compute left + right or left - right and push the result; it can then be used by a later operator. Valid input leaves exactly one value on the stack.",
+  "complexity": "O(n) time · O(n) auxiliary space for n tokens",
+  "code": "def solve(tokens):\n    stack = []\n    for token in tokens:\n        if token == \"+\" or token == \"-\":\n            right = stack.pop()\n            left = stack.pop()\n            stack.append(left + right if token == \"+\" else left - right)\n        else:\n            stack.append(int(token))\n    return stack[0]",
+  "examples": [
+    [
+      [
+        [
+          "18",
+          "25",
+          "-"
+        ]
+      ],
+      -7
+    ],
+    [
+      [
+        [
+          "-12"
+        ]
+      ],
+      -12
+    ],
+    [
+      [
+        [
+          "20",
+          "4",
+          "6",
+          "+",
+          "-"
+        ]
+      ],
+      10
+    ],
+    [
+      [
+        [
+          "5",
+          "-11",
+          "+",
+          "+3",
+          "-"
+        ]
+      ],
+      -9
+    ]
+  ]
+}
