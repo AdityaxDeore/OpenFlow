@@ -1,0 +1,15 @@
+{
+  "id": "monthly-sales-table-change",
+  "track": "Aptitude",
+  "topic": "Data interpretation",
+  "title": "Read the change in monthly notebook sales",
+  "prompt": "A shop records the following sales (month → notebooks sold): April → 120; May → 150; June → 135. How many more notebooks did it sell in May than in April?",
+  "options": [
+    "15 notebooks",
+    "25 notebooks",
+    "30 notebooks",
+    "25%"
+  ],
+  "answer": 2,
+  "explanation": "Read the April and May counts: 120 notebooks and 150 notebooks. Subtract April from May: 150 − 120 = 30 notebooks. Dividing 30 by 120 would give a 25% increase, but the question asks for the change in units, not the percentage."
+}
