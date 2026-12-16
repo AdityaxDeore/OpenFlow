@@ -8,8 +8,8 @@
     "15 notebooks",
     "25 notebooks",
     "30 notebooks",
-    "25%"
+    "45 notebooks"
   ],
   "answer": 2,
-  "explanation": "Read the April and May counts: 120 notebooks and 150 notebooks. Subtract April from May: 150 − 120 = 30 notebooks. Dividing 30 by 120 would give a 25% increase, but the question asks for the change in units, not the percentage."
+  "explanation": "Read the April and May sales figures: 120 and 150 notebooks. Subtract the earlier count from the later count: 150 − 120 = 30 notebooks. The number 15 compares May with June instead. The number 25 comes from the percentage increase (30 ÷ 120 × 100 = 25%), not from the number of notebooks sold. The number 45 incorrectly adds both month-to-month changes (30 + 15)."
 }
