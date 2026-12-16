@@ -30,7 +30,7 @@ export default defineConfig({
 if (process.env.TEST_WORKER_INDEX === undefined) {
   mkdirSync(resolve(fixture, "app/account"), { recursive: true });
   mkdirSync(resolve(fixture, "lib"), { recursive: true });
-  for (const file of ["app/account/page.tsx", "app/layout.tsx", "app/flow-mark.tsx", "app/globals.css", "tsconfig.json"]) {
+  for (const file of ["app/account/page.tsx", "app/layout.tsx", "app/flow-mark.tsx", "app/branded-loader.tsx", "app/branded-loader.module.css", "app/globals.css", "tsconfig.json"]) {
     copyFileSync(resolve(root, file), resolve(fixture, file));
   }
   copyFileSync(resolve(__dirname, "mock-account.jsx"), resolve(fixture, "lib/account.jsx"));
