@@ -13,8 +13,8 @@ export default defineConfig({
     } : undefined,
   },
   webServer: {
-reuseExistingServer: true,
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3200",
+    reuseExistingServer: !process.env.CI,
+    command: process.env.CI ? "npm run start -- --hostname 127.0.0.1 --port 3200" : "npm run dev -- --hostname 127.0.0.1 --port 3200",
     url,
     env: {
       NEXT_TELEMETRY_DISABLED: "1",
