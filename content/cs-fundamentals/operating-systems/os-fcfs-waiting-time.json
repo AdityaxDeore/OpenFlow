@@ -1,0 +1,15 @@
+{
+  "id": "os-fcfs-waiting-time",
+  "track": "CS fundamentals",
+  "topic": "Operating systems",
+  "title": "Identify a scheduling result under FCFS",
+  "prompt": "Assume a single CPU core, zero context-switch overhead, and nonpreemptive First-Come, First-Served (FCFS) scheduling for three CPU-bound processes with distinct arrival times: P1 (arrival 0 ms, burst 6 ms), P2 (arrival 2 ms, burst 3 ms), and P3 (arrival 4 ms, burst 3 ms). What is the average waiting time across the three processes?",
+  "options": [
+    "3 ms",
+    "5 ms",
+    "7 ms",
+    "9 ms"
+  ],
+  "answer": 0,
+  "explanation": "Under nonpreemptive FCFS with distinct arrivals 0 ms, 2 ms, and 4 ms, the execution order is P1, then P2, then P3. P1 starts at 0 ms and finishes at 6 ms, so its waiting time is 0 - 0 = 0 ms. P2 arrives at 2 ms and starts at 6 ms (finishing at 9 ms), so its waiting time is 6 - 2 = 4 ms. P3 arrives at 4 ms and starts at 9 ms (finishing at 12 ms), so its waiting time is 9 - 4 = 5 ms. The average waiting time is (0 + 4 + 5) / 3 = 3 ms. Averaging start times without subtracting arrivals gives 5 ms, averaging turnaround times (6, 7, 8 ms) gives 7 ms, and summing total waiting time without dividing by 3 gives 9 ms."
+}
