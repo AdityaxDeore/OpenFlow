@@ -1,0 +1,50 @@
+{
+  "id": "pivot-index",
+  "track": "DSA",
+  "topic": "Arrays",
+  "title": "Find the pivot index",
+  "level": "Easy",
+  "prompt": "Given a list of integers, return the smallest zero-based index where the sum of elements strictly to its left equals the sum of elements strictly to its right. Return -1 if no such index exists. Negative numbers and empty lists are allowed.",
+  "hint": "Track the total sum first, then walk left to right keeping a running left sum; the right sum is total minus left sum minus the current element.",
+  "explanation": "Compute the total sum of all elements in a first pass. Then maintain left_sum while iterating by index: at index i, the strictly right sum equals total - left_sum - nums[i]. Returning on the first match finds the smallest pivot index in O(n) time and O(1) extra space.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(nums):\n    total = sum(nums)\n    left = 0\n    for i, x in enumerate(nums):\n        if left == total - left - x:\n            return i\n        left += x\n    return -1",
+  "examples": [
+    [
+      [
+        [1, 7, 3, 6, 5, 6]
+      ],
+      3
+    ],
+    [
+      [
+        [2, 1, -1]
+      ],
+      0
+    ],
+    [
+      [
+        [0, 0, 0]
+      ],
+      0
+    ],
+    [
+      [
+        [1, 2, 3]
+      ],
+      -1
+    ],
+    [
+      [
+        [42]
+      ],
+      0
+    ],
+    [
+      [
+        []
+      ],
+      -1
+    ]
+  ]
+}
