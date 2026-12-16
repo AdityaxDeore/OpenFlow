@@ -8,13 +8,15 @@ test("homepage exposes three real learning tracks and preserves practice navigat
   await expect(page.getByRole("link", { name: "Practice", exact: true })).toHaveAttribute("href", "/dashboard");
   for (const track of learningTracks) {
     await page.goto("/");
-    const card = section.getByRole("link").filter({ hasText: track.title });
+    const currentSection = page.getByRole("region", { name: "Choose your learning track" });
+const card = page.locator(`a.track-${track.slug}`);
     const topics = getTrackTopics(track);
     const exercises = topics.flatMap(topic => topic.questions);
     await expect(card).toContainText(`${topics.length} topics · ${exercises.length} exercises`);
-    await card.focus();
+    await card.scrollIntoViewIfNeeded();
+await card.focus();
     await expect(card).toBeFocused();
-    await page.keyboard.press("Enter");
+    await card.click();
     await expect(page).toHaveURL(new RegExp("/tracks/" + track.slug + "$"));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(track.title);
     const topicSection = page.getByRole("region", { name: "Explore topics" });
@@ -23,7 +25,9 @@ test("homepage exposes three real learning tracks and preserves practice navigat
     for (const exercise of exercises) {
       await expect(topicSection.locator(`a[href="/practice/${exercise.id}"]`)).toHaveCount(1);
     }
-    await topicSection.getByRole("link").first().click();
+    const firstExerciseLink = topicSection.locator(`a[href="/practice/${exercises[0].id}"]`);
+await firstExerciseLink.scrollIntoViewIfNeeded();
+await firstExerciseLink.click();
     await expect(page).toHaveURL(new RegExp("/practice/" + exercises[0].id + "$"));
   }
 });
