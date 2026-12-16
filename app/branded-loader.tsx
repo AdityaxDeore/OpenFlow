@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import styles from "./branded-loader.module.css";
+
+export default function BrandedLoader() {
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    let frame = 0;
+    let exit = 0;
+    let done = false;
+    const start = performance.now();
+    const finish = () => {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(frame);
+      setProgress(100);
+      exit = window.setTimeout(() => setVisible(false), 180);
+    };
+    const tick = (now: number) => {
+      if (done) return;
+      setProgress(Math.min(95, Math.floor(95 * (1 - Math.exp(-(now - start) / 900)))));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    // Hydration plus the document load event are the initial readiness boundary.
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
+    return () => {
+      done = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(exit);
+      window.removeEventListener("load", finish);
+    };
+  }, []);
+  if (!visible) return null;
+  return (
+    <div className={styles.overlay} data-ready={progress === 100} aria-hidden="true">
+      <svg width="90" height="90" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" strokeWidth="5" strokeLinecap="round">
+          <circle className={styles.outer} cx="32" cy="32" r="26" stroke="#818CF8" strokeDasharray="127.1 36.3" />
+          <circle className={styles.middle} cx="32" cy="32" r="17" stroke="#5EEAD4" strokeDasharray="83.1 23.7" />
+          <circle className={styles.inner} cx="32" cy="32" r="8" stroke="#BEF264" strokeDasharray="39.1 11.2" />
+        </g>
+      </svg>
+      <div className={styles.brand}>OpenFlow<span>.</span></div>
+      <div className={styles.tagline}>Learn. Practice. Evolve.</div>
+      <div className={styles.percent}>{progress}%</div>
+      <div className={styles.track}><div style={{ width: progress + "%" }} /></div>
+      <div className={styles.message}>{progress === 100 ? "Ready." : "Preparing your learning workspace..."}</div>
+    </div>
+  );
+}
