@@ -1,0 +1,15 @@
+{
+  "id": "arrival-fixed-utc-offset",
+  "track": "Aptitude",
+  "topic": "Time zones",
+  "title": "Calculate local arrival time across fixed UTC offsets",
+  "prompt": "A flight departs City A (fixed offset UTC+02:00) at 21:40 on 10 March 2026 and flies for 6 hours 35 minutes to City B (fixed offset UTC-04:00). Assuming no daylight saving changes apply, what is the local arrival date and time in City B?",
+  "options": [
+    "10 March 2026, 22:15",
+    "11 March 2026, 02:15",
+    "11 March 2026, 06:15",
+    "11 March 2026, 22:15"
+  ],
+  "answer": 0,
+  "explanation": "First convert departure time from UTC+02:00 to UTC by subtracting 2 hours: 21:40 - 2 hours = 19:40 UTC on 10 March 2026. Add the 6 hours 35 minutes flight duration: 19:40 + 6 hours = 01:40 on 11 March 2026, plus 35 minutes gives 02:15 UTC on 11 March 2026. Convert to City B's fixed offset (UTC-04:00) by subtracting 4 hours from 02:15 on 11 March, which crosses midnight backward to 22:15 on 10 March 2026. Stopping at UTC gives 11 March 2026, 02:15; adding 4 hours instead of subtracting gives 11 March 2026, 06:15; and forgetting to roll the date back past midnight gives 11 March 2026, 22:15."
+}
