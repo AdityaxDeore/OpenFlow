@@ -36,7 +36,7 @@ export default function BrandedLoader() {
   }, []);
   if (!visible) return null;
   return (
-    <div className={styles.overlay} data-ready={progress === 100} aria-hidden="true">
+    <div className={styles.overlay} data-testid="branded-loader" data-ready={progress === 100} role="status" aria-label="Loading OpenFlow">
       <svg width="90" height="90" viewBox="0 0 64 64" aria-hidden="true">
         <g fill="none" strokeWidth="5" strokeLinecap="round">
           <circle className={styles.outer} cx="32" cy="32" r="26" stroke="#818CF8" strokeDasharray="127.1 36.3" />
