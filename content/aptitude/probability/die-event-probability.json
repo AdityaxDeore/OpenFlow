@@ -1,0 +1,15 @@
+{
+  "id": "die-event-probability",
+  "track": "Aptitude",
+  "topic": "Probability",
+  "title": "Roll an odd number less than five",
+  "prompt": "A fair six-sided die numbered 1 through 6 is rolled once. What is the probability that the face shows an odd number less than 5?",
+  "options": [
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3"
+  ],
+  "answer": 1,
+  "explanation": "The six faces are equally likely. The odd faces are 1, 3 and 5, but 5 is not less than 5. So only 1 and 3 qualify. Divide the two favorable outcomes by the six possible outcomes: 2/6 = 1/3."
+}

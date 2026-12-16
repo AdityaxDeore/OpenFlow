@@ -1,0 +1,15 @@
+{
+  "id": "weighted-course-grade",
+  "track": "Aptitude",
+  "topic": "Weighted averages",
+  "title": "Calculate a weighted course grade",
+  "prompt": "In a university course, the final grade is weighted as 20% assignments, 30% midterm exam, and 50% final exam (weights sum to 100%). A student scores 90% on assignments, 74% on the midterm exam, and 88% on the final exam. What is the student's weighted course grade?",
+  "options": [
+    "83.2%",
+    "84%",
+    "84.2%",
+    "85.8%"
+  ],
+  "answer": 2,
+  "explanation": "Confirm the weights sum to 100%: 20% + 30% + 50% = 100%. Multiply each score by its decimal weight: assignments contribute 0.20 × 90% = 18.0%, the midterm exam contributes 0.30 × 74% = 22.2%, and the final exam contributes 0.50 × 88% = 44.0%. Add the weighted contributions: 18.0% + 22.2% + 44.0% = 84.2%. Taking the unweighted mean gives (90% + 74% + 88%) / 3 = 84%, which ignores the unequal weights; swapping the 20% and 30% weights gives 85.8%; and miscalculating 0.30 × 74% as 21.2% gives 83.2%."
+}
