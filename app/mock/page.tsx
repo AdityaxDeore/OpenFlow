@@ -361,6 +361,28 @@ function MockSession({ storageKey: key }: { storageKey: string }) {
                 {Object.keys(session.answers).length} questions answered. Review
                 your responses below.
               </p>
+              <ul aria-label="Per-track breakdown">
+                {Array.from(new Set(questions.map((q) => q.track))).map((track) => {
+                  const trackQuestions = questions.filter((q) => q.track === track);
+                  const trackCorrect = trackQuestions.filter(
+                    (q) => session.answers[q.id] === q.answer,
+                  ).length;
+                  const trackIncorrect = trackQuestions.filter(
+                    (q) =>
+                      session.answers[q.id] !== undefined &&
+                      session.answers[q.id] !== q.answer,
+                  ).length;
+                  const trackUnanswered = trackQuestions.filter(
+                    (q) => session.answers[q.id] === undefined,
+                  ).length;
+                  return (
+                    <li key={track}>
+                      {track}: {trackCorrect} correct, {trackIncorrect} incorrect,{" "}
+                      {trackUnanswered} unanswered
+                    </li>
+                  );
+                })}
+              </ul>
               <button onClick={start}>Start another mock</button>
               {missed.length > 0 && (
                 <button type="button" onClick={beginRetry}>
