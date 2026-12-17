@@ -2,7 +2,7 @@ name: Checks
 on:
   push:
   pull_request:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled]
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
   verify:
+    # Runs on every event, including label-only ones: skipping it on
+    # labeled/unlabeled events could let a skipped job satisfy or obscure
+    # a previously failed required verification check.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
