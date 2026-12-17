@@ -2,7 +2,7 @@ name: Checks
 on:
   push:
   pull_request:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled]
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
   verify:
+    # Label-only events refresh the contributor-review report without
+    # rerunning the full build/browser suite.
+    if: github.event_name == 'push' || !contains(fromJson('["labeled", "unlabeled"]'), github.event.action)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
