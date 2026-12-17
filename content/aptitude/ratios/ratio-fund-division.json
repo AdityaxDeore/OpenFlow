@@ -3,13 +3,13 @@
   "track": "Aptitude",
   "topic": "Ratios",
   "title": "Divide a scholarship fund in a given ratio",
-  "prompt": "A scholarship fund of $12,000 is to be divided among three students in the ratio 3:4:5. How much does the student with the largest share receive?",
+  "prompt": "A scholarship fund of $12,000 is to be divided between two students in the ratio 3:5. How much does the student with the larger share receive?",
   "options": [
-    "3,000",
-    "4,000",
+    "4,500",
     "5,000",
-    "6,000"
+    "7,500",
+    "8,000"
   ],
-  "answer": 3,
-  "explanation": "Total ratio parts = 3 + 4 + 5 = 12. Each part = $12,000 / 12 = $1,000. The largest share is 5 parts = 5 × $1,000 = $5,000."
+  "answer": 2,
+  "explanation": "Total ratio parts = 3 + 5 = 8. Each part = $12,000 / 8 = $1,500. The larger share is 5 parts = 5 × $1,500 = $7,500."
 }
