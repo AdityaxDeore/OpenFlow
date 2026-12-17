@@ -23,9 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
   verify:
-    # Label-only events refresh the contributor-review report without
-    # rerunning the full build/browser suite.
-    if: github.event_name == 'push' || !contains(fromJson('["labeled", "unlabeled"]'), github.event.action)
+    # Runs on every event, including label-only ones: skipping it on
+    # labeled/unlabeled events could let a skipped job satisfy or obscure
+    # a previously failed required verification check.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
