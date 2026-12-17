@@ -1,5 +1,6 @@
 import unittest
 from urllib.error import HTTPError
+from pathlib import Path
 
 from scripts.review_pr import issue_notes, overlap_notes, references, review, scoring_notes
 
@@ -170,17 +171,16 @@ class ScoringReadinessTest(unittest.TestCase):
         self.assertIn("Advisory", report)
 
     def test_unchanged_template_does_not_imply_wocs(self):
-        template = """
-## Change
 
-Describe the change.
+        template_path = (
+            Path(__file__).resolve().parents[1]
+            / ".github"
+            / "PULL_REQUEST_TEMPLATE.md"
+        )
+        template = template_path.read_text(encoding="utf-8")
 
-## Winter of Code Social
-
-If participating, mention WOCS and link your assigned issue.
-If you used AI assistance, briefly describe its role.
-"""
         report = self.notes(self.pr([], body=template))
+
         self.assertIn(
             "Not identified as a WOCS candidate",
             report,
