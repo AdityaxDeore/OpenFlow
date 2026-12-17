@@ -101,6 +101,8 @@ AI assistance is welcome. Describe what you used it for in your PR, verify the r
 
 The issue label estimates the scope. Before merging an eligible PR, the project admin or assigned mentor reviews the actual contribution and applies `wocs` plus exactly one lowercase level label.
 
+The read-only contributor-review workflow reports WOCS scoring-label readiness, including missing or conflicting labels and differences from linked issues. Label changes refresh this advisory without running the full verification suite. Before manually merging, a human maintainer reviews the actual contribution scope and confirms `wocs` plus exactly one lowercase level label. The report does not verify registration, award points, approve PRs, or change the webhook.
+
 | PR label | Typical scope | Points |
 | --- | --- | ---: |
 | `level 1` | A focused beginner exercise, documentation change, or small UI fix | 2 |
