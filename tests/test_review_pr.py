@@ -111,6 +111,33 @@ class ReviewTest(unittest.TestCase):
         notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 3"]}))
         self.assertTrue(any("missing a level label" in note for note in notes))
 
+    def test_scoring_level_only_pr_not_ready_via_issue(self):
+        pr = self.scoring_pr(["level 2"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 2"]}))
+        self.assertFalse(any("look ready" in note for note in notes))
+        self.assertTrue(any("PR itself" in note for note in notes))
+
+    def test_scoring_uppercase_wocs_not_ready(self):
+        pr = self.scoring_pr(["WOCS", "level 2"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 2"]}))
+        self.assertFalse(any("look ready" in note for note in notes))
+        self.assertTrue(any("not lowercase" in note for note in notes))
+
+    def test_scoring_unavailable_issue_not_verified_non_candidate(self):
+        def offline(n):
+            raise TimeoutError
+
+        notes = scoring_notes(self.scoring_pr([]), "owner/repo", offline)
+        self.assertTrue(any("status unclear" in note for note in notes))
+        self.assertFalse(any(note.startswith("Not a WOCS candidate") for note in notes))
+
+    def test_scoring_unavailable_issue_blocks_ready(self):
+        def offline(n):
+            raise TimeoutError
+
+        notes = scoring_notes(self.scoring_pr(["wocs", "level 2"]), "owner/repo", offline)
+        self.assertFalse(any("look ready" in note for note in notes))
+
     def test_quality_suggestions(self):
         records = {"one": {"examples": [[[], 1], [[], 1]], "explanation": "TODO"},
                    "two": {"options": ["a", " A ", "b", "c"], "explanation": "Reason"}}
