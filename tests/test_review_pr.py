@@ -2,7 +2,7 @@ import unittest
 from urllib.error import HTTPError
 from pathlib import Path
 
-from scripts.review_pr import issue_notes, overlap_notes, references, review, scoring_notes
+from scripts.review_pr import issue_notes, overlap_notes, references, review, scoring_notes, scoring_summary
 
 
 class ReviewTest(unittest.TestCase):
@@ -189,5 +189,40 @@ class ScoringReadinessTest(unittest.TestCase):
 
         self.assertIn(
             "missing the exact lowercase 'wocs'",
+            report,
+        )
+
+    def test_scoring_summary_warns_when_issue_lookup_is_bounded(self):
+        pr = self.pr(
+            ["wocs", "level 2"],
+            body="Refs #1 #2 #3 #4 #5 #6",
+        )
+
+        checked = []
+
+        def fetch_issue(number):
+            checked.append(number)
+            return {
+                "labels": [
+                    {"name": "wocs"},
+                    {"name": "level 2"},
+                ]
+            }
+
+        report = "\n".join(
+            scoring_summary(pr, self.REPO, fetch_issue)
+        )
+
+        # Preserve the existing five-issue lookup limit.
+        self.assertEqual(checked, [1, 2, 3, 4, 5])
+
+        # Explicitly disclose incomplete scoring comparison.
+        self.assertIn(
+            "Only the first five linked issues were checked",
+            report,
+        )
+        self.assertIn(
+            "candidate detection and level comparisons "
+            "may be incomplete",
             report,
         )

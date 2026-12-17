@@ -197,6 +197,22 @@ def catalog(base):
         records[path] = data
     return records, changed & records.keys(), errors, len(changed - files)
 
+def scoring_summary(pr, repo, fetch_issue):
+    """Format the standalone, read-only scoring report."""
+    lines = [
+        "## WOCS scoring readiness",
+        "Label-change event: advisory only.",
+        *("- " + note for note in scoring_notes(pr, repo, fetch_issue)),
+    ]
+
+    if len(linked(pr, repo)) > 5:
+        lines.append(
+            "- Only the first five linked issues were checked; "
+            "WOCS candidate detection and level comparisons "
+            "may be incomplete."
+        )
+
+    return lines
 
 def main():
     pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["pull_request"]
@@ -214,11 +230,7 @@ def main():
         return fetch(f"issues/{number}")
 
     if sys.argv[1:] == ["--scoring-only"]:
-        lines = [
-            "## WOCS scoring readiness",
-            "Label-change event: advisory only.",
-            *("- " + note for note in scoring_notes(pr, repo, fetch_issue)),
-        ]
+        lines = scoring_summary(pr, repo, fetch_issue)
         summary = "\n".join(lines) + "\n"
         print(summary)
         with open(
