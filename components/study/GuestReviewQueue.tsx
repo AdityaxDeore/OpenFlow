@@ -8,7 +8,8 @@ import {
   loadReviewQueue,
   localDateString,
   mutateReviewQueue,
-  scheduleReview,
+  rateReviewEntry,
+  removeReviewEntry,
   type ReviewEntry,
   type ReviewRating,
 } from "@/lib/review-queue";
@@ -21,6 +22,7 @@ export default function GuestReviewQueue() {
   const [entries, setEntries] = useState<ReviewEntry[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [warning, setWarning] = useState("");
+  const [hasPendingUnsaved, setHasPendingUnsaved] = useState(false);
   const [selectedId, setSelectedId] = useState("");
   const [today, setToday] = useState(() => localDateString());
 
@@ -58,32 +60,44 @@ export default function GuestReviewQueue() {
   function addExercise() {
     if (!activeSelection) return;
     const currentDate = localDateString();
-    const result = mutateReviewQueue(knownIds, entries, (current) =>
-      current.some((e) => e.id === activeSelection)
-        ? current
-        : [...current, { id: activeSelection, dueDate: currentDate, streak: 0 }],
+    const result = mutateReviewQueue(
+      knownIds,
+      entries,
+      (current) => ({
+        entries: current.some((e) => e.id === activeSelection)
+          ? current
+          : [...current, { id: activeSelection, dueDate: currentDate, streak: 0 }],
+      }),
+      hasPendingUnsaved,
     );
     setEntries(result.entries);
     setWarning(result.warning);
+    setHasPendingUnsaved(!result.saved);
   }
 
-  function rateExercise(id: string, rating: ReviewRating) {
+  function rateExercise(expected: ReviewEntry, rating: ReviewRating) {
     const currentDate = localDateString();
-    const result = mutateReviewQueue(knownIds, entries, (current) =>
-      current.map((entry) =>
-        entry.id === id ? scheduleReview(entry, rating, currentDate) : entry,
-      ),
+    const result = mutateReviewQueue(
+      knownIds,
+      entries,
+      (current) => rateReviewEntry(current, expected, rating, currentDate),
+      hasPendingUnsaved,
     );
     setEntries(result.entries);
     setWarning(result.warning);
+    setHasPendingUnsaved(!result.saved);
   }
 
-  function removeExercise(id: string) {
-    const result = mutateReviewQueue(knownIds, entries, (current) =>
-      current.filter((entry) => entry.id !== id),
+  function removeExercise(expected: ReviewEntry) {
+    const result = mutateReviewQueue(
+      knownIds,
+      entries,
+      (current) => removeReviewEntry(current, expected),
+      hasPendingUnsaved,
     );
     setEntries(result.entries);
     setWarning(result.warning);
+    setHasPendingUnsaved(!result.saved);
   }
 
   const dueEntries = entries.filter((e) => e.dueDate <= today);
@@ -146,14 +160,14 @@ export default function GuestReviewQueue() {
                 <div className={styles.actions}>
                   <button
                     type="button"
-                    onClick={() => rateExercise(entry.id, "remembered")}
+                    onClick={() => rateExercise(entry, "remembered")}
                   >
                     Remembered
                   </button>
                   <button
                     type="button"
                     className="secondary"
-                    onClick={() => rateExercise(entry.id, "again")}
+                    onClick={() => rateExercise(entry, "again")}
                   >
                     Again
                   </button>
@@ -161,7 +175,7 @@ export default function GuestReviewQueue() {
                     type="button"
                     className="secondary"
                     aria-label={"Remove from review queue: " + q.title}
-                    onClick={() => removeExercise(entry.id)}
+                    onClick={() => removeExercise(entry)}
                   >
                     Remove
                   </button>
@@ -193,7 +207,7 @@ export default function GuestReviewQueue() {
                     type="button"
                     className="secondary"
                     aria-label={"Remove from review queue: " + q.title}
-                    onClick={() => removeExercise(entry.id)}
+                    onClick={() => removeExercise(entry)}
                   >
                     Remove
                   </button>

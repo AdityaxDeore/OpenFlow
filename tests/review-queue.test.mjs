@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   addDays,
   parseReviewQueue,
+  rateReviewEntry,
+  removeReviewEntry,
   scheduleReview,
 } from "../lib/review-queue.ts";
 
@@ -53,4 +55,20 @@ test("parseReviewQueue filters unknown IDs and malformed entries", () => {
   assert.deepEqual(parseReviewQueue(raw, known), [
     { id: "pair-budget", dueDate: "2026-12-15", streak: 2 },
   ]);
+});
+
+test("rateReviewEntry rejects stale entries that were already scheduled in another tab", () => {
+  const staleExpected = { id: "pair-budget", dueDate: "2026-12-15", streak: 0 };
+  const current = [{ id: "pair-budget", dueDate: "2026-12-16", streak: 1 }];
+  const res = rateReviewEntry(current, staleExpected, "remembered", "2026-12-15");
+  assert.equal(res.stale, true);
+  assert.deepEqual(res.entries, current);
+});
+
+test("removeReviewEntry rejects stale entries when replaced in another tab", () => {
+  const staleExpected = { id: "pair-budget", dueDate: "2026-12-15", streak: 2 };
+  const current = [{ id: "pair-budget", dueDate: "2026-12-15", streak: 0 }];
+  const res = removeReviewEntry(current, staleExpected);
+  assert.equal(res.stale, true);
+  assert.deepEqual(res.entries, current);
 });

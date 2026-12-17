@@ -111,14 +111,69 @@ export function saveReviewQueue(entries: ReviewEntry[]): string {
   }
 }
 
+export function rateReviewEntry(
+  current: ReviewEntry[],
+  expected: ReviewEntry,
+  rating: ReviewRating,
+  today: string = localDateString(),
+): { entries: ReviewEntry[]; stale: boolean } {
+  const existing = current.find((entry) => entry.id === expected.id);
+  if (
+    !existing ||
+    existing.dueDate !== expected.dueDate ||
+    existing.streak !== expected.streak ||
+    existing.dueDate > today
+  ) {
+    return { entries: current, stale: true };
+  }
+  return {
+    entries: current.map((entry) =>
+      entry.id === expected.id ? scheduleReview(entry, rating, today) : entry,
+    ),
+    stale: false,
+  };
+}
+
+export function removeReviewEntry(
+  current: ReviewEntry[],
+  expected: ReviewEntry,
+): { entries: ReviewEntry[]; stale: boolean } {
+  const existing = current.find((entry) => entry.id === expected.id);
+  if (
+    !existing ||
+    existing.dueDate !== expected.dueDate ||
+    existing.streak !== expected.streak
+  ) {
+    return { entries: current, stale: true };
+  }
+  return {
+    entries: current.filter((entry) => entry.id !== expected.id),
+    stale: false,
+  };
+}
+
 export function mutateReviewQueue(
   knownIds: Set<string>,
   fallbackEntries: ReviewEntry[],
-  mutator: (current: ReviewEntry[]) => ReviewEntry[],
-): { entries: ReviewEntry[]; warning: string } {
-  const loaded = loadReviewQueue(knownIds);
+  mutator: (current: ReviewEntry[]) => { entries: ReviewEntry[]; stale?: boolean },
+  hasPendingUnsaved: boolean = false,
+): { entries: ReviewEntry[]; warning: string; saved: boolean; stale: boolean } {
+  const loaded = hasPendingUnsaved ? { entries: fallbackEntries, warning: "" } : loadReviewQueue(knownIds);
   const base = loaded.warning ? fallbackEntries : loaded.entries;
-  const next = mutator(base);
-  const saveWarning = saveReviewQueue(next);
-  return { entries: next, warning: saveWarning || loaded.warning };
+  const result = mutator(base);
+  if (result.stale) {
+    return {
+      entries: base,
+      warning: "This exercise was updated in another tab. Refreshed to the latest schedule.",
+      saved: true,
+      stale: true,
+    };
+  }
+  const saveWarning = saveReviewQueue(result.entries);
+  return {
+    entries: result.entries,
+    warning: saveWarning || loaded.warning,
+    saved: saveWarning === "",
+    stale: false,
+  };
 }
