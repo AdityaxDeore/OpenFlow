@@ -1,0 +1,93 @@
+{
+  "id": "reachable-vertex-count",
+  "track": "DSA",
+  "topic": "Graphs & BFS",
+  "level": "Easy",
+  "title": "How many trail markers can you reach?",
+  "prompt": "A park has n trail markers numbered 0 through n − 1. Each pair [u, v] in edges is a trail that can be walked in either direction. Starting at source, return the number of distinct markers you can reach by walking along zero or more trails. Include source in the count. Constraints: 1 ≤ n ≤ 100,000; 0 ≤ len(edges) ≤ 200,000. All marker IDs, including source, are valid. Pairs can repeat, and a trail can connect a marker to itself.",
+  "hint": "Build a list of neighbors for each marker. In a breadth-first search, mark a marker as seen when you add it to the queue, not when you take it out.",
+  "explanation": "Store each trail in both markers’ neighbor lists. Put source in the queue and mark it seen, so an isolated source still counts as one. Repeatedly remove the front marker and enqueue any unseen neighbors, marking each one immediately. A marker enters the queue only via a trail from an already reachable marker, so no unreachable marker is counted. Conversely, along any path from source, processing each marker discovers the next one, so none of the reachable markers are missed. Marking on enqueue prevents cycles, repeated trails, and self-loops from adding a marker twice. The answer is the size of the seen set.",
+  "complexity": "O(V + E) time and O(V + E) space for V markers and E input pairs, counting repeats. The neighbor lists store two entries per pair, each visited marker is queued once, and each stored edge is scanned at most once.",
+  "code": "from collections import deque\n\ndef solve(n, edges, source):\n    neighbors = [[] for _ in range(n)]\n    for left, right in edges:\n        neighbors[left].append(right)\n        neighbors[right].append(left)\n\n    visited = {source}\n    queue = deque([source])\n    while queue:\n        current = queue.popleft()\n        for neighbor in neighbors[current]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return len(visited)",
+  "examples": [
+    [
+      [
+        6,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        0
+      ],
+      3
+    ],
+    [
+      [
+        4,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        0
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        [],
+        0
+      ],
+      1
+    ],
+    [
+      [
+        5,
+        [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        3
+      ],
+      4
+    ]
+  ]
+}
