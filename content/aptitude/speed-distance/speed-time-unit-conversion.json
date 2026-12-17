@@ -1,0 +1,15 @@
+{
+  "id": "speed-time-unit-conversion",
+  "track": "Aptitude",
+  "topic": "Speed & distance",
+  "title": "Find a shuttle's distance in 28 minutes",
+  "prompt": "An airport shuttle travels at a steady 45 km/h for 28 minutes without stopping. What distance does it cover in that time?",
+  "options": [
+    "12.6 km",
+    "21 km",
+    "22.5 km",
+    "45 km"
+  ],
+  "answer": 1,
+  "explanation": "The speed is in kilometres per hour, so first convert the time: 28 minutes ÷ 60 minutes per hour = 7/15 hour. Distance equals speed × time. Multiply 45 km/h by 7/15 hour to get 21 km. The hours cancel, leaving kilometres."
+}
