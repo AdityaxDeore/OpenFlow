@@ -90,12 +90,25 @@ def scoring_notes(pr, repo, fetch):
             continue
         issues.append((n, label_names(issue.get("labels"))))
     folded = {name.casefold() for name in names}
-    candidate = "wocs" in folded or any(
+    pr_wocs = "wocs" in folded
+    issue_wocs = any(
         "wocs" in {name.casefold() for name in labels} for _, labels in issues
     )
+    candidate = pr_wocs or issue_wocs
     if not candidate:
+        if unavailable:
+            return ["WOCS status unclear: the PR has no wocs label and linked issue lookup was "
+                    "unavailable for " + ", ".join(f"#{n}" for n in unavailable) +
+                    ", so non-candidate status can't be verified."]
         return ["Not a WOCS candidate (no wocs label on the PR or its linked issue)."]
     notes = []
+    if "wocs" not in names:
+        if pr_wocs:
+            bad = next(name for name in names if name.casefold() == "wocs")
+            notes.append(f"WOCS candidate PR label '{bad}' is not lowercase; use exactly 'wocs'.")
+        else:
+            notes.append("WOCS candidate is missing the exact lowercase 'wocs' label on the PR itself "
+                         "(a linked issue label is not enough).")
     levels = [name for name in names if name.casefold() in LEVEL_LABELS]
     exact = levels[0] if len(levels) == 1 and levels[0] in LEVEL_LABELS else None
     if not levels:
