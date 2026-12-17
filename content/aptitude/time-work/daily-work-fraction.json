@@ -1,0 +1,15 @@
+{
+  "id": "daily-work-fraction",
+  "track": "Aptitude",
+  "topic": "Time & work",
+  "title": "Calculate time using individual daily work rates",
+  "prompt": "A worker completes 1/6 of a task each day. At this constant rate, how many days will it take to complete the entire task?",
+  "options": [
+    "4 days",
+    "6 days",
+    "8 days",
+    "12 days"
+  ],
+  "answer": 1,
+  "explanation": "Daily work fraction = 1/6 task per day. Time to complete 1 task = 1 / (1/6) = 6 days. (The reciprocal of the daily fraction gives the total days.)"
+}
