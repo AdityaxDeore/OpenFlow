@@ -2,7 +2,7 @@ name: Checks
 on:
   push:
   pull_request:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled]
 permissions:
   contents: read
 jobs:
@@ -18,17 +18,33 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Ensure PR base commit is available
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: python3 -I scripts/ensure_base_commit.py
       - name: Review exercises and linked issues
         run: python3 -I scripts/review_pr.py
         env:
           GH_TOKEN: ${{ github.token }}
   verify:
+    # Runs on every event, including label-only ones: skipping it on
+    # labeled/unlabeled events could let a skipped job satisfy or obscure
+    # a previously failed required verification check.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Ensure PR base commit is available
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: python3 -I scripts/ensure_base_commit.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22

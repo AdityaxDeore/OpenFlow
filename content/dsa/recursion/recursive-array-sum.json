@@ -1,0 +1,60 @@
+{
+  "id": "recursive-array-sum",
+  "track": "DSA",
+  "topic": "Recursion",
+  "title": "Sum an integer array with recursion",
+  "level": "Easy",
+  "prompt": "Given a list `nums` of at most 500 integers, each between -1000000 and 1000000, return the sum of all its elements. Use recursion with an index-based helper instead of slicing the list, so no new lists are created. An empty list sums to 0.",
+  "hint": "Pick the element at the current index, then ask recursion for the sum of everything after it. What should happen when the index moves past the last element?",
+  "explanation": "The helper takes the list and an index. When the index reaches the length of the list there is nothing left to add, so it returns 0 — that is also why an empty list returns 0 immediately. Otherwise it returns nums[index] plus the helper's result for index + 1, so [4, -1, 7] unfolds as 4 + (-1 + (7 + 0)) = 10. Passing an index instead of slicing avoids copying the remaining elements on every call; slicing would make each call copy O(n) elements for O(n^2) total work. The list is capped at 500 elements so the recursion depth stays well inside Python's default recursion limit. Each element is visited once, giving O(n) time, and the call stack holds one frame per element, giving O(n) stack space.",
+  "complexity": "O(n) time · O(n) stack space, where n is the number of elements",
+  "code": "def solve(nums):\n    def helper(index):\n        if index == len(nums):\n            return 0\n        return nums[index] + helper(index + 1)\n\n    return helper(0)",
+  "examples": [
+    [
+      [
+        []
+      ],
+      0
+    ],
+    [
+      [
+        [
+          5
+        ]
+      ],
+      5
+    ],
+    [
+      [
+        [
+          4,
+          -1,
+          7
+        ]
+      ],
+      10
+    ],
+    [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      15
+    ],
+    [
+      [
+        [
+          -3,
+          -7,
+          10
+        ]
+      ],
+      0
+    ]
+  ]
+}
