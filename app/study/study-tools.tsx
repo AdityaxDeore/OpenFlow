@@ -17,6 +17,7 @@ export default function StudyTools() {
   const [loaded, setLoaded] = useState(false);
   const [storageWarning, setStorageWarning] = useState("");
   const [day, setDay] = useState<number | null>(null);
+  const [pickerQuery, setPickerQuery] = useState("");
   useEffect(() => {
     function sync() {
       try {
@@ -64,6 +65,10 @@ export default function StudyTools() {
     const item = items.find(q => answers[q.id] !== undefined && !solved(q)) ?? items.find(q => answers[q.id] === undefined);
     return item ? [item] : [];
   });
+  const trimmedQuery = pickerQuery.trim().toLowerCase();
+  const filteredPicker = trimmedQuery
+    ? catalog.filter(q => q.title.toLowerCase().includes(trimmedQuery) || q.topic.toLowerCase().includes(trimmedQuery))
+    : catalog;
   function exportProgress() {
     if (!ready) return;
     const report = { version: 1, exportedAt: new Date().toISOString(), exercises: catalog.map(q => ({
@@ -111,7 +116,28 @@ export default function StudyTools() {
       <h3>Saved exercises ({bookmarks.length})</h3>
       {bookmarks.length ? <ul className={styles.saved} aria-label="Saved exercises">{catalog.filter(q => bookmarks.includes(q.id)).map(q => <li className={styles.savedItem} key={q.id}><Link className={styles.savedLink} href={"/practice/" + q.id}>{q.title}</Link><button type="button" className={"secondary " + styles.remove} aria-label={"Remove bookmark: " + q.title} onClick={() => toggle(q.id)}>Remove bookmark</button></li>)}</ul> : <p>No bookmarks yet.</p>}
       <details><summary>Choose exercises to bookmark</summary>
-        <ul className={styles.pick}>{catalog.map(q => <li key={q.id}><label className={styles.pickLabel}><input type="checkbox" disabled={!loaded} checked={bookmarks.includes(q.id)} onChange={() => toggle(q.id)} /> {q.title} · {q.track}</label></li>)}</ul>
+        <div className={styles.pickerSearch}>
+          <label htmlFor="bookmark-picker-search">Search exercises by title or topic</label>
+          <div className={styles.pickerSearchRow}>
+            <input
+              id="bookmark-picker-search"
+              type="search"
+              value={pickerQuery}
+              onChange={event => setPickerQuery(event.target.value)}
+              placeholder="Search title or topic"
+            />
+            {pickerQuery && (
+              <button type="button" className="secondary" onClick={() => setPickerQuery("")}>
+                Clear search
+              </button>
+            )}
+          </div>
+        </div>
+        {filteredPicker.length ? (
+          <ul className={styles.pick}>{filteredPicker.map(q => <li key={q.id}><label className={styles.pickLabel}><input type="checkbox" disabled={!loaded} checked={bookmarks.includes(q.id)} onChange={() => toggle(q.id)} /> {q.title} · {q.topic}</label></li>)}</ul>
+        ) : (
+          <p role="status">No exercises match &ldquo;{pickerQuery.trim()}&rdquo;.</p>
+        )}
       </details>
     </section>
   </main>;
