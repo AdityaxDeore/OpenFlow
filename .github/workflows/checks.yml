@@ -18,6 +18,12 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Ensure PR base commit is available
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: python3 -I scripts/ensure_base_commit.py
       - name: Review exercises and linked issues
         run: python3 -I scripts/review_pr.py
         env:
@@ -29,6 +35,13 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Ensure PR base commit is available
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: python3 -I scripts/ensure_base_commit.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22
