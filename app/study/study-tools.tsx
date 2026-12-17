@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
 import LearningInsights from "@/components/study/LearningInsights";
+import GuestReviewQueue from "@/components/study/GuestReviewQueue";
 import styles from "./study-tools.module.css";
 
 const storageKey = "openflow.study.bookmarks.v1";
@@ -88,6 +89,7 @@ export default function StudyTools() {
     <p>Plan your next practice session and revisit saved exercises.</p>
     {warning && <p role="status">{warning} <button onClick={retryLoad}>Retry</button></p>}
     <LearningInsights answers={answers} ready={ready} />
+    <GuestReviewQueue />
     <section className={"feedback " + styles.daily} aria-label="Daily challenge">
       <h2>Daily challenge</h2>
       {daily ? <p className={styles.dailyItem}><Link className={styles.dailyLink} href={"/practice/" + daily.id}>{daily.title}</Link><span className={styles.track}>{daily.track}</span></p> : <p>Loading today's challenge…</p>}
