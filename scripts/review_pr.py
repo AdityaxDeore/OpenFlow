@@ -63,6 +63,79 @@ def normalized(value):
     return " ".join(value.casefold().split()) if isinstance(value, str) else ""
 
 
+LEVEL_LABELS = ("level 1", "level 2", "level 3")
+
+
+def label_names(labels):
+    return [label["name"] for label in labels or [] if isinstance(label, dict) and "name" in label]
+
+
+def scoring_notes(pr, repo, fetch):
+    # Advisory only: reports label readiness for the maintainer. Never infers
+    # contributor registration and never awards points.
+    author = pr.get("user") or {}
+    if author.get("type") == "Bot" or str(author.get("login", "")).endswith("[bot]"):
+        return ["Not a WOCS candidate (bot author); scoring labels not applicable."]
+    if pr.get("author_association") in {"OWNER", "MEMBER", "COLLABORATOR"}:
+        return ["Maintainer PR; not a WOCS candidate, scoring labels not applicable."]
+    names = label_names(pr.get("labels"))
+    issues = []
+    unavailable = []
+    for n in linked(pr, repo)[:5]:
+        try:
+            issue = fetch(n)
+        except Exception:
+            unavailable.append(n)
+            continue
+        if "pull_request" in issue:
+            continue
+        issues.append((n, label_names(issue.get("labels"))))
+    folded = {name.casefold() for name in names}
+    pr_wocs = "wocs" in folded
+    issue_wocs = any(
+        "wocs" in {name.casefold() for name in labels} for _, labels in issues
+    )
+    candidate = (
+        pr_wocs
+        or issue_wocs
+        or any(name.casefold() in LEVEL_LABELS for name in names)
+    )
+    if not candidate:
+        if unavailable:
+            return ["WOCS status unclear: the PR has no wocs label and linked issue lookup was "
+                    "unavailable for " + ", ".join(f"#{n}" for n in unavailable) +
+                    ", so non-candidate status can't be verified."]
+        return ["Not a WOCS candidate (no wocs label on the PR or its linked issue)."]
+    notes = []
+    if "wocs" not in names:
+        if pr_wocs:
+            bad = next(name for name in names if name.casefold() == "wocs")
+            notes.append(f"WOCS candidate PR label '{bad}' is not lowercase; use exactly 'wocs'.")
+        else:
+            notes.append("WOCS candidate is missing the exact lowercase 'wocs' label on the PR itself "
+                         "(a linked issue label is not enough).")
+    levels = [name for name in names if name.casefold() in LEVEL_LABELS]
+    exact = levels[0] if len(levels) == 1 and levels[0] in LEVEL_LABELS else None
+    if not levels:
+        notes.append("WOCS candidate is missing a level label (level 1, level 2 or level 3).")
+    elif len(levels) > 1:
+        notes.append("WOCS candidate has conflicting level labels: " + ", ".join(sorted(levels)) + ". Exactly one is expected.")
+    elif exact is None:
+        notes.append(f"WOCS candidate level label '{levels[0]}' is not lowercase; use exactly '{levels[0].casefold()}'.")
+    if exact is not None:
+        for n, labels in issues:
+            issue_levels = [name for name in labels if name.casefold() in LEVEL_LABELS]
+            if issue_levels and set(issue_levels) != {exact}:
+                notes.append(f"PR level label '{exact}' differs from linked issue #{n} level label(s): {', '.join(sorted(issue_levels))}. Advisory only.")
+            elif not issue_levels and "wocs" in {name.casefold() for name in labels}:
+                notes.append(f"Linked issue #{n} has no level label to match against the PR's '{exact}'. Advisory only.")
+    if unavailable:
+        notes.append("Level comparison unavailable for issue(s) " + ", ".join(f"#{n}" for n in unavailable) + ".")
+    if not notes:
+        notes.append("WOCS scoring labels look ready: wocs plus exactly one lowercase level label. The maintainer still confirms scope and labels before merging.")
+    return notes
+
+
 def review(records, changed):
     errors, warnings = [], []
     index = defaultdict(list)
@@ -124,126 +197,6 @@ def catalog(base):
         records[path] = data
     return records, changed & records.keys(), errors, len(changed - files)
 
-LEVEL_LABELS = {"level 1", "level 2", "level 3"}
-
-def label_names(item):
-    return {
-        label["name"]
-        for label in item.get("labels", [])
-        if isinstance(label, dict) and isinstance(label.get("name"), str)
-    }
-
-
-def scoring_notes(pr, repo, fetch_issue):
-    """Read-only, advisory WOCS label readiness report."""
-    lines = ["### WOCS scoring readiness"]
-    author = pr.get("user") or {}
-    login = author.get("login", "").casefold()
-    association = pr.get("author_association", "")
-
-    if (
-        author.get("type") == "Bot"
-        or login.endswith("[bot]")
-        or login in {"dependabot", "renovate"}
-    ):
-        return lines + ["Not applicable: automated/bot PR."]
-
-    owner = repo.split("/", 1)[0].casefold()
-    if association in {"OWNER", "MEMBER"} or login == owner:
-        return lines + ["Not applicable: maintainer-authored PR."]
-
-    pr_labels = label_names(pr)
-
-    candidate = any(
-        label.casefold() == "wocs" or
-        label.casefold() in LEVEL_LABELS
-        for label in pr_labels
-    )
-
-    linked_issues = []
-    unavailable = []
-
-    for number in linked(pr, repo)[:5]:
-        try:
-            issue = fetch_issue(number)
-        except (HTTPError, URLError, TimeoutError, ValueError, OSError):
-            unavailable.append(number)
-            continue
-
-        if "pull_request" in issue:
-            continue
-
-        labels = label_names(issue)
-        linked_issues.append((number, labels))
-        if any(label.casefold() == "wocs" for label in labels):
-            candidate = True
-
-    if not candidate:
-        return lines + [
-            "Not identified as a WOCS candidate; no scoring advice."
-        ]
-
-    warnings = []
-
-    if "wocs" not in pr_labels:
-        warnings.append("Missing exact lowercase `wocs` PR label.")
-
-    levels = sorted(pr_labels & LEVEL_LABELS)
-    if not levels:
-        warnings.append(
-            "Missing level label: add exactly one of "
-            "`level 1`, `level 2`, or `level 3`."
-        )
-    elif len(levels) > 1:
-        warnings.append(
-            "Conflicting PR level labels: " + ", ".join(levels) + "."
-        )
-
-    wrong_case = sorted(
-        label for label in pr_labels
-        if label.casefold() in LEVEL_LABELS and label not in LEVEL_LABELS
-    )
-    if wrong_case:
-        warnings.append(
-            "Noncanonical level labels do not count: "
-            + ", ".join(wrong_case) + "."
-        )
-
-    for number, labels in linked_issues:
-        issue_levels = sorted(labels & LEVEL_LABELS)
-        if len(issue_levels) > 1:
-            warnings.append(
-                f"Linked issue #{number} has conflicting level labels: "
-                + ", ".join(issue_levels) + "."
-            )
-        elif len(issue_levels) == 1 and len(levels) == 1:
-            if issue_levels[0] != levels[0]:
-                warnings.append(
-                    f"PR `{levels[0]}` differs from linked issue "
-                    f"#{number} `{issue_levels[0]}`; confirm actual scope."
-                )
-
-    if unavailable:
-        warnings.append(
-            "Linked issue lookup unavailable for "
-            + ", ".join(f"#{number}" for number in unavailable)
-            + "; label comparison may be incomplete."
-        )
-
-    if warnings:
-        lines.append("**Advisory: maintainer review required.**")
-        lines.extend("- " + warning for warning in warnings)
-    else:
-        lines.append(
-            "**Labels consistent.** Human scope review is still required."
-        )
-
-    lines.append(
-        "The maintainer must confirm actual contribution scope and "
-        "scoring labels before manually merging. This report does not "
-        "verify registration, award points, or modify labels."
-    )
-    return lines
 
 def main():
     pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["pull_request"]
@@ -262,9 +215,9 @@ def main():
 
     if sys.argv[1:] == ["--scoring-only"]:
         lines = [
-            "## Contributor review",
-            "Label-change event: scoring readiness only.",
-            *scoring_notes(pr, repo, fetch_issue),
+            "## WOCS scoring readiness",
+            "Label-change event: advisory only.",
+            *("- " + note for note in scoring_notes(pr, repo, fetch_issue)),
         ]
         summary = "\n".join(lines) + "\n"
         print(summary)
@@ -289,7 +242,8 @@ def main():
         except (OSError, ValueError):
             notes.append("Open PR comparison unavailable.")
     lines.extend("- " + item for item in notes)
-    lines.extend(scoring_notes(pr, repo, fetch_issue))
+    lines.append("### WOCS scoring readiness")
+    lines.extend("- " + item for item in scoring_notes(pr, repo, lambda n: fetch(f"issues/{n}")))
     for heading, items in [("Corrections required", errors), ("Review suggestions", warnings)]:
         lines.append(f"### {heading} ({len(items)})")
         lines.extend("- " + item for item in items[:30])

@@ -1,0 +1,49 @@
+{
+  "id": "lowercase-anagram-check",
+  "track": "DSA",
+  "topic": "Strings",
+  "title": "Check whether two lowercase strings are anagrams",
+  "level": "Easy",
+  "prompt": "Given two strings made only of lowercase English letters, return True when the second string is an anagram of the first — the same letters, each used the same number of times, in any order — and False otherwise. Two empty strings are anagrams of each other. Repeated letters matter: \"aab\" and \"abb\" are not anagrams.",
+  "hint": "If the lengths differ, stop early. Otherwise count the letters of one string and spend those counts on the other.",
+  "explanation": "Anagrams must have equal length, so a length mismatch settles it immediately. One pass counts how often each letter appears in the first string; a second pass decrements the count for every letter of the second string, and a count that would drop below zero means the second string uses a letter more times than the first provides. If both passes finish, every letter is used exactly as many times in both strings, so they are anagrams. Empty strings pass both checks trivially and return True.",
+  "complexity": "O(n) time · O(1) space for a fixed 26-letter alphabet",
+  "code": "def solve(first, second):\n    if len(first) != len(second):\n        return False\n    counts = {}\n    for ch in first:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in second:\n        if counts.get(ch, 0) == 0:\n            return False\n        counts[ch] -= 1\n    return True",
+  "examples": [
+    [
+      [
+        "listen",
+        "silent"
+      ],
+      true
+    ],
+    [
+      [
+        "aab",
+        "abb"
+      ],
+      false
+    ],
+    [
+      [
+        "",
+        ""
+      ],
+      true
+    ],
+    [
+      [
+        "abc",
+        "abcd"
+      ],
+      false
+    ],
+    [
+      [
+        "dormitory",
+        "dirtyroom"
+      ],
+      true
+    ]
+  ]
+}

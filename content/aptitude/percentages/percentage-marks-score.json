@@ -1,0 +1,15 @@
+{
+  "id": "percentage-marks-score",
+  "track": "Aptitude",
+  "topic": "Percentages",
+  "title": "Percentage marks from a score",
+  "prompt": "A student scores 437 marks out of a maximum of 500. What percentage of the maximum marks did the student score?",
+  "options": [
+    "85.4%",
+    "87.4%",
+    "89.4%",
+    "92.6%"
+  ],
+  "answer": 1,
+  "explanation": "Percentage = (marks obtained ÷ maximum marks) × 100. Here that is (437 ÷ 500) × 100 = 0.874 × 100 = 87.4%. The maximum is positive, so the division is always defined, and the result is exact to one decimal place with no rounding needed."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "max-fixed-window-sum",
+  "track": "DSA",
+  "topic": "Sliding window",
+  "title": "Find the best fixed-length energy stretch",
+  "level": "Easy",
+  "prompt": "A monitor records net energy changes as a nonempty integer list changes; negative numbers represent energy spent. Given an integer k with 1 <= k <= len(changes), return the largest sum among all contiguous stretches of exactly k readings. The list has at most 100,000 readings and each change is between -1,000,000,000 and 1,000,000,000.",
+  "hint": "After computing the first stretch, sliding it right changes only one outgoing value and one incoming value.",
+  "explanation": "Add the first k values to initialize both the current sum and the best sum, which may be negative. At each step, subtract the value that leaves and add the next value on the right. The updated sum is for the next contiguous stretch of exactly k readings, so compare it with the best seen. Every eligible stretch is considered once, including the first.",
+  "complexity": "O(n) time · O(1) auxiliary space",
+  "code": "def solve(changes, k):\n    window = 0\n    for i in range(k):\n        window += changes[i]\n    best = window\n    for i in range(k, len(changes)):\n        window += changes[i] - changes[i - k]\n        best = max(best, window)\n    return best",
+  "examples": [
+    [
+      [
+        [
+          5,
+          -9,
+          4,
+          7,
+          -2
+        ],
+        2
+      ],
+      11
+    ],
+    [
+      [
+        [
+          -8,
+          -3,
+          -6,
+          -2
+        ],
+        2
+      ],
+      -8
+    ],
+    [
+      [
+        [
+          -4,
+          6,
+          2
+        ],
+        1
+      ],
+      6
+    ],
+    [
+      [
+        [
+          7,
+          -10,
+          1
+        ],
+        3
+      ],
+      -2
+    ]
+  ]
+}
