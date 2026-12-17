@@ -6,31 +6,60 @@ import styles from "./branded-loader.module.css";
 export default function BrandedLoader() {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
+
   useEffect(() => {
+    const LOAD_FALLBACK_MS = 3000;
+
     let frame = 0;
     let exit = 0;
+    let fallback = 0;
     let done = false;
+
     const start = performance.now();
+
     const finish = () => {
       if (done) return;
       done = true;
+
+      window.removeEventListener("load", finish);
+      window.clearTimeout(fallback);
       cancelAnimationFrame(frame);
+
       setProgress(100);
       exit = window.setTimeout(() => setVisible(false), 180);
     };
+
     const tick = (now: number) => {
       if (done) return;
-      setProgress(Math.min(95, Math.floor(95 * (1 - Math.exp(-(now - start) / 900)))));
+
+      // Visual readiness animation, not measured network progress.
+      setProgress(
+        Math.min(
+          95,
+          Math.floor(95 * (1 - Math.exp(-(now - start) / 900)))
+        )
+      );
+
       frame = requestAnimationFrame(tick);
     };
+
     frame = requestAnimationFrame(tick);
-    // Hydration plus the document load event are the initial readiness boundary.
-    if (document.readyState === "complete") finish();
-    else window.addEventListener("load", finish, { once: true });
+
+    // Dismiss as soon as the normal readiness boundary is reached.
+    if (document.readyState === "complete") {
+      finish();
+    } else {
+      window.addEventListener("load", finish, { once: true });
+
+      // A stalled nonessential resource must not block usable UI forever.
+      fallback = window.setTimeout(finish, LOAD_FALLBACK_MS);
+    }
+
     return () => {
       done = true;
       cancelAnimationFrame(frame);
-      clearTimeout(exit);
+      window.clearTimeout(fallback);
+      window.clearTimeout(exit);
       window.removeEventListener("load", finish);
     };
   }, []);
