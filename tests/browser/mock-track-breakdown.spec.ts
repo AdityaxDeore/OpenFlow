@@ -8,16 +8,16 @@ test.describe("Mock per-track breakdown", () => {
     await page.evaluate(() => {
       const session = {
         ids: [
-          "avg-1", // Aptitude, answer: 1
-          "avg-2", // Aptitude, answer: 2
-          "avg-3", // Aptitude, answer: 0
+          "average-after-addition", // Aptitude, answer: 1
+          "gcd-two-integers", // Aptitude, answer: 1
+          "die-event-probability", // Aptitude, answer: 1
           "http-401-vs-403", // CS fundamentals, answer: 0
           "oop-dispatch", // CS fundamentals, answer: 1
           "db-atomicity", // CS fundamentals, answer: 2
         ],
         answers: {},
         end: Date.now() + 8 * 60 * 1000,
-        submitted: false,
+        finished: false,
       };
       sessionStorage.setItem("openflow.mock.v1", JSON.stringify(session));
     });
@@ -29,7 +29,7 @@ test.describe("Mock per-track breakdown", () => {
     const fieldsets = page.locator("fieldset");
     await expect(fieldsets).toHaveCount(6);
 
-    // Aptitude: 1 correct (index 1), 1 incorrect (index 0 instead of 2), 1 unanswered
+    // Aptitude: 1 correct (index 1), 1 incorrect (index 0 instead of 1), 1 unanswered
     await fieldsets.nth(0).locator("input[type='radio']").nth(1).check();
     await fieldsets.nth(1).locator("input[type='radio']").nth(0).check();
 
@@ -46,11 +46,14 @@ test.describe("Mock per-track breakdown", () => {
     await expect(breakdown).toContainText("Aptitude: 1 correct, 1 incorrect, 1 unanswered");
     await expect(breakdown).toContainText("CS fundamentals: 2 correct, 1 incorrect, 0 unanswered");
 
-    // Reload preserves score and breakdown
+    // Reload preserves score and per-track breakdown (1 + 2 = 3)
     await page.reload();
     await expect(page.getByRole("heading", { name: "Your score · 3 / 6" })).toBeVisible();
     await expect(page.getByRole("list", { name: "Per-track breakdown" })).toContainText(
       "Aptitude: 1 correct, 1 incorrect, 1 unanswered",
+    );
+    await expect(page.getByRole("list", { name: "Per-track breakdown" })).toContainText(
+      "CS fundamentals: 2 correct, 1 incorrect, 0 unanswered",
     );
 
     // Retry missed questions preserves original score
