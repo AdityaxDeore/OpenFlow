@@ -1,7 +1,7 @@
 import unittest
 from urllib.error import HTTPError
 
-from scripts.review_pr import issue_notes, overlap_notes, references, review
+from scripts.review_pr import issue_notes, overlap_notes, references, review, scoring_notes
 
 
 class ReviewTest(unittest.TestCase):
@@ -57,6 +57,59 @@ class ReviewTest(unittest.TestCase):
             errors, warnings = review({"one": first, "two": second}, {"two"})
             self.assertFalse(errors)
             self.assertEqual(len(warnings), 1)
+
+    def scoring_pr(self, labels, association="CONTRIBUTOR", user=None):
+        return {"number": 9, "title": "Change #5", "body": "",
+                "user": user or {"login": "Pat", "type": "User"},
+                "author_association": association,
+                "labels": [{"name": name} for name in labels]}
+
+    def scoring_fetch(self, labels_by_issue):
+        def fetch(n):
+            return {"state": "open", "assignees": [],
+                    "labels": [{"name": name} for name in labels_by_issue.get(n, [])]}
+        return fetch
+
+    def test_scoring_missing_level(self):
+        pr = self.scoring_pr(["wocs"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 1"]}))
+        self.assertTrue(any("missing a level label" in note for note in notes))
+
+    def test_scoring_valid_labels(self):
+        pr = self.scoring_pr(["wocs", "level 2"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 2"]}))
+        self.assertEqual(len(notes), 1)
+        self.assertIn("look ready", notes[0])
+
+    def test_scoring_conflicting_levels(self):
+        pr = self.scoring_pr(["wocs", "level 1", "level 2"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 1"]}))
+        self.assertTrue(any("conflicting" in note for note in notes))
+
+    def test_scoring_uppercase_level(self):
+        pr = self.scoring_pr(["wocs", "Level 2"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 2"]}))
+        self.assertTrue(any("not lowercase" in note for note in notes))
+
+    def test_scoring_mismatch_with_issue_is_advisory(self):
+        pr = self.scoring_pr(["wocs", "level 1"])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 2"]}))
+        self.assertTrue(any("differs from linked issue #5" in note for note in notes))
+
+    def test_scoring_non_applicable(self):
+        fetch = self.scoring_fetch({5: ["wocs", "level 1"]})
+        bot = self.scoring_pr([], user={"login": "dependabot[bot]", "type": "Bot"})
+        self.assertIn("bot author", scoring_notes(bot, "owner/repo", fetch)[0])
+        maintainer = self.scoring_pr(["wocs", "level 1"], association="MEMBER")
+        self.assertIn("Maintainer PR", scoring_notes(maintainer, "owner/repo", fetch)[0])
+        plain = self.scoring_pr([])
+        notes = scoring_notes(plain, "owner/repo", self.scoring_fetch({5: []}))
+        self.assertIn("Not a WOCS candidate", notes[0])
+
+    def test_scoring_candidate_via_issue_label(self):
+        pr = self.scoring_pr([])
+        notes = scoring_notes(pr, "owner/repo", self.scoring_fetch({5: ["wocs", "level 3"]}))
+        self.assertTrue(any("missing a level label" in note for note in notes))
 
     def test_quality_suggestions(self):
         records = {"one": {"examples": [[[], 1], [[], 1]], "explanation": "TODO"},
