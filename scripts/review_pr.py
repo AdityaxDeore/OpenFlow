@@ -153,11 +153,11 @@ def scoring_notes(pr, repo, fetch_issue):
         return lines + ["Not applicable: maintainer-authored PR."]
 
     pr_labels = label_names(pr)
-    title_body = pr.get("title", "") + "\n" + (pr.get("body") or "")
 
-    candidate = (
-        any(label.casefold() == "wocs" for label in pr_labels)
-        or bool(re.search(r"\bWOCS\b|winter of code social", title_body, re.I))
+    candidate = any(
+        label.casefold() == "wocs" or
+        label.casefold() in LEVEL_LABELS
+        for label in pr_labels
     )
 
     linked_issues = []

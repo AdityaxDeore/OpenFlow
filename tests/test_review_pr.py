@@ -40,12 +40,14 @@ class ReviewTest(unittest.TestCase):
             raise TimeoutError
 
         pr = {"title": "Docs", "body": None}
-        self.assertIn("No local issue", issue_notes(pr, "owner/repo", offline)[0])
+        self.assertIn("No local issue", issue_notes(
+            pr, "owner/repo", offline)[0])
         pr["body"] = "Refs #42"
         self.assertIn("unavailable", issue_notes(pr, "owner/repo", offline)[0])
 
     def test_duplicate_against_base_and_within_pr(self):
-        q = {"prompt": "Pick one", "options": ["A", "B", "C", "D"], "answer": 0}
+        q = {"prompt": "Pick one", "options": [
+            "A", "B", "C", "D"], "answer": 0}
         records = {"one": q, "two": dict(q, title="Renamed")}
         for changed in [{"one"}, {"one", "two"}]:
             self.assertEqual(len(review(records, changed)[0]), 1)
@@ -64,6 +66,7 @@ class ReviewTest(unittest.TestCase):
         errors, warnings = review(records, set(records))
         self.assertFalse(errors)
         self.assertEqual(len(warnings), 3)
+
 
 class ScoringReadinessTest(unittest.TestCase):
     REPO = "owner/repo"
@@ -165,3 +168,29 @@ class ScoringReadinessTest(unittest.TestCase):
         )
         self.assertIn("lookup unavailable", report)
         self.assertIn("Advisory", report)
+
+    def test_unchanged_template_does_not_imply_wocs(self):
+        template = """
+## Change
+
+Describe the change.
+
+## Winter of Code Social
+
+If participating, mention WOCS and link your assigned issue.
+If you used AI assistance, briefly describe its role.
+"""
+        report = self.notes(self.pr([], body=template))
+        self.assertIn(
+            "Not identified as a WOCS candidate",
+            report,
+        )
+
+    def test_level_label_identifies_missing_wocs(self):
+        report = self.notes(
+            self.pr(["level 2"], body="Improve catalog validation")
+        )
+        self.assertIn(
+            "Missing exact lowercase `wocs`",
+            report,
+        )
