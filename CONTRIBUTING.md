@@ -63,6 +63,42 @@ Use content you have permission to publish under the repository license. Keep di
 
 CI compares IDs against the pull request base. To check locally, fetch the latest main and use `CATALOG_BASE_SHA=$(git rev-parse upstream/main) python -m unittest discover -s tests` in a POSIX shell, substituting your remote name if needed.
 
+
+### Troubleshoot missing PR base commits
+
+CI uses shallow checkouts (`fetch-depth: 2`), so the exact PR
+base commit may be unavailable, causing `fatal: bad object`
+or `fatal: not a tree object`.
+
+Both CI jobs run `scripts/ensure_base_commit.py` using:
+- `BASE_SHA`: Exact PR base commit SHA.
+- `BASE_REPOSITORY`: Trusted base repository (owner/name).
+- `BASE_REF`: Trusted base branch.
+
+The helper verifies the commit and tree, fetches the exact SHA
+at depth 1 if missing, then retries from the trusted base branch
+at depths 64, 256 and 1024. It fails explicitly if the exact
+base remains unavailable.
+
+**Reproduce:** Create a temporary repository with diverged base
+and feature branches. Shallow-clone the feature branch using
+`git clone --depth 1` and a `file://` URL. Confirm that
+`git cat-file -e "<base-sha>^{commit}"` fails. Fetch the exact
+SHA with `git fetch --no-tags --depth=1 origin <base-sha>`,
+then verify the commit, tree and `git diff` comparison succeed.
+
+**Verify:**
+```sh
+python -m unittest discover -s tests -p "test_ensure_base_commit.py" -v
+python -m unittest discover -s tests
+```
+
+Confirm both `contributor-review` and `verify` pass in PR CI.
+If fetching fails, check the SHA, repository, branch and access;
+contact a maintainer rather than skipping validation or
+substituting a different commit.
+
+
 ## Verify and submit
 
 ```sh
