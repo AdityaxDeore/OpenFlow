@@ -1,0 +1,49 @@
+{
+  "id": "max-affordable-books",
+  "track": "DSA",
+  "topic": "Greedy algorithms",
+  "title": "Choose the maximum number of affordable books",
+  "level": "Easy",
+  "prompt": "Given a list of nonnegative book prices and a budget, you may buy each book at most once. Return the maximum number of books you can purchase without exceeding the budget. Books priced at 0 are free and always count.",
+  "hint": "Which books leave the most budget for the rest?",
+  "explanation": "Sorting the prices and taking the cheapest books first is optimal. Any optimal selection that skips a cheaper book in favor of a more expensive one can be improved by swapping them, never reducing the count. Zero-priced books cost nothing and should always be included. If the budget is 0, only free books can be bought.",
+  "complexity": "O(n log n) time · O(n) space for the sorted copy",
+  "code": "def solve(prices, budget):\n    count = 0\n    for price in sorted(prices):\n        if price <= budget:\n            count += 1\n            budget -= price\n        else:\n            break\n    return count",
+  "examples": [
+    [
+      [
+        [3, 1, 2, 4, 5],
+        10
+      ],
+      4
+    ],
+    [
+      [
+        [0, 0, 5, 10],
+        0
+      ],
+      2
+    ],
+    [
+      [
+        [100, 200, 300],
+        50
+      ],
+      0
+    ],
+    [
+      [
+        [5, 5, 5, 5],
+        12
+      ],
+      2
+    ],
+    [
+      [
+        [],
+        100
+      ],
+      0
+    ]
+  ]
+}
