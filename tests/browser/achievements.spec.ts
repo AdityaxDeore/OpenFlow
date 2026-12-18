@@ -64,7 +64,7 @@ test("mobile learner can correct an answer, see badges and filter the collection
   await expect(page.getByRole("article")).toHaveCount(8);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.reload();
-  await expect(page.getByRole("img", { name: "New quiz solved" })).toHaveCount(1);
+  await expect(page.getByRole("img", { name: "New quiz solved", exact: true })).toHaveCount(1);
 });
 
 test("blocked badge storage does not interfere with normal practice saves", async ({ page }) => {
@@ -84,5 +84,25 @@ test("blocked badge storage does not interfere with normal practice saves", asyn
   await expect(page.getByRole("heading", { name: "Correct", exact: true })).toBeVisible();
   await page.goto("/dashboard");
   await page.getByRole("link", { name: /View achievements/ }).click();
-  await expect(page.getByRole("img", { name: "New quiz solved" })).toHaveCount(0);
+  await expect(page.getByRole("img", { name: "No new quiz solved", exact: true })).toHaveCount(7);
+  await expect(page.getByRole("img", { name: "New quiz solved", exact: true })).toHaveCount(0);
+});
+
+test("a failed practice write earns no badge or activity day", async ({ page }) => {
+  await page.addInitScript(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith("openflow.practice.")) throw new Error("quota");
+      write.call(this, key, value);
+    };
+  });
+  const q = quizzes[0];
+  await page.goto("/practice/" + q.id);
+  await page.getByRole("radio").nth(q.answer).check();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText(/Progress is available for this page only/)).toBeVisible();
+  await expect(page.getByText(/Badge earned/)).toHaveCount(0);
+  await page.goto("/achievements");
+  await expect(page.getByRole("img", { name: "No new quiz solved", exact: true })).toHaveCount(7);
+  await expect(page.getByText("0 / 10", { exact: true }).first()).toBeVisible();
 });
