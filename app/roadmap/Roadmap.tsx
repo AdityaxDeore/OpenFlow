@@ -1,0 +1,115 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useAccount } from "@/lib/account";
+import { createPlan, durations, readPlan, schedule, type Duration, type Plan, type Result } from "./plan";
+import styles from "./roadmap.module.css";
+
+export default function Roadmap({ result }: { result?: Result }) {
+  const { user, loading } = useAccount();
+  const storageKey = "openflow.roadmap.v1:" + (user?.id ?? "guest");
+  return loading ? null : <Planner key={storageKey} storageKey={storageKey} result={result} />;
+}
+
+function Planner({ storageKey, result }: { storageKey: string; result?: Result }) {
+  const [plan, setPlan] = useState<Plan | null | undefined>();
+  const [days, setDays] = useState<Duration>(7);
+  const [warning, setWarning] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [week, setWeek] = useState(0);
+  const unavailable = "Changes are in memory only. Leaving this page may lose them.";
+
+  useEffect(() => {
+    function load() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const saved = readPlan(raw);
+        setPlan(saved);
+        setDays(saved?.days ?? 7);
+        const nextDay = saved ? schedule(saved).find(s => !saved.done.includes(s.day))?.day : undefined;
+        setWeek(Math.floor(((nextDay ?? 1) - 1) / 7));
+        setWarning(raw !== null && !saved ? "This saved plan is invalid. Create a new one from your results." : "");
+        setEditing(false);
+      } catch {
+        setPlan(null);
+        setWarning(unavailable);
+      }
+    }
+    load();
+    function sync(event: StorageEvent) {
+      if (event.key === storageKey || event.key === null) load();
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [storageKey]);
+
+  function save(value: Plan) {
+    setPlan(value);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(value));
+      setWarning("");
+    } catch { setWarning(unavailable); }
+  }
+
+  if (plan === undefined) return <p>Loading roadmap…</p>;
+  const sessions = plan ? schedule(plan) : [];
+  const pending = sessions.find(s => !plan?.done.includes(s.day));
+  const attempted = result && result.skipped < result.total;
+
+  return <section className={styles.box} aria-label="Preparation roadmap">
+    <h2>Preparation roadmap</h2>
+    {warning && <p role="alert">{warning}</p>}
+    {!result && !plan && <p>Finish the <Link href="/readiness">readiness assessment</Link> to build your plan.</p>}
+    {result && !attempted && <p>No questions attempted. Answer at least one question on a retake to personalize a plan.</p>}
+    {result && attempted && (!plan || editing) && <>
+      <p>Start with your most frequent mistakes, then check skipped topics. Revisit priorities between new exercises and finish with a reassessment.</p>
+      <fieldset className={styles.options}>
+        <legend>Choose a study period</legend>
+        {durations.map(n => <button key={n} aria-pressed={days === n}
+          className={days === n ? undefined : "secondary"} onClick={() => setDays(n)}>{n} days</button>)}
+      </fieldset>
+      <p>Allow 25 minutes per practice day and 35 minutes for the final assessment. This plan stays in this browser under your current account or guest profile.</p>
+      {plan && <p>This replaces your saved plan and clears its checkmarks.</p>}
+      <button onClick={() => {
+        save(createPlan(result, days, Date.now()));
+        setWeek(0);
+        setEditing(false);
+      }}>{plan ? "Confirm replacement" : "Create roadmap"}</button>{" "}
+      {plan && <button className="secondary" onClick={() => setEditing(false)}>Cancel</button>}
+    </>}
+    {plan && !editing && <>
+      <div className={styles.row}>
+        <strong>{plan.days}-day plan</strong>
+        <span role="status">{plan.done.length} of {plan.days} days complete</span>
+      </div>
+      <progress aria-label="Roadmap completion" value={plan.done.length} max={plan.days} />
+      {pending ? <p>Next up · Day {pending.day} — {pending.title}</p> :
+        <p>Plan complete. Compare your reasoning with your first attempt and choose what to practise next.</p>}
+      {plan.days > 7 && <div className={styles.row} role="group" aria-label="Study weeks">
+        {Array.from({ length: Math.ceil(plan.days / 7) }, (_, i) =>
+          <button key={i} className={week === i ? undefined : "secondary"} aria-pressed={week === i}
+            onClick={() => setWeek(i)}>Week {i + 1}</button>)}
+      </div>}
+      <ol start={week * 7 + 1} className={styles.list}>
+        {sessions.slice(week * 7, week * 7 + 7).map(s => {
+          const checked = plan.done.includes(s.day);
+          return <li key={s.day} className={checked ? styles.complete : undefined}>
+            <small>Day {s.day} · {s.minutes} min</small>
+            <h3>{s.title}</h3>
+            <small>{s.reason}</small>
+            <p>{s.task}</p>
+            <div className={styles.row}>
+              <Link prefetch={false} href={s.href}>{s.action}</Link>
+              <label><input type="checkbox" aria-label={"Complete day " + s.day} checked={checked}
+                onChange={() => save({ ...plan, done: checked ? plan.done.filter(n => n !== s.day) : [...plan.done, s.day] })} />
+                {checked ? "Done" : "Mark done"}</label>
+            </div>
+          </li>;
+        })}
+      </ol>
+      <p>Saved plans stay separate from later assessments. Completion is self-reported.</p>
+      {result && attempted && <button className="secondary" onClick={() => setEditing(true)}>Build from this result</button>}
+    </>}
+  </section>;
+}
