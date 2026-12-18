@@ -86,7 +86,9 @@ export default function StudyTools() {
   }
   return <main className="wrap">
     <h1>Study tools</h1>
+    <p><Link href="/readiness">Check placement readiness</Link> or <Link href="/roadmap">continue your saved roadmap</Link>.</p>
     <p><Link href="/topic-tests">Build a timed test</Link> · Combine topics from all three tracks.</p>
+    <p><Link href="/companies">Practise company rounds</Link> · Choose a guide and try its timed questions.</p>
     <p><Link href="/mistakes">Mistake notebook</Link> · Review missed questions and save corrections.</p>
     <p>Plan your next practice session and revisit saved exercises.</p>
     {warning && <p role="status">{warning} <button onClick={retryLoad}>Retry</button></p>}

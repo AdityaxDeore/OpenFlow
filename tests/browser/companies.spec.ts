@@ -45,11 +45,15 @@ test("round expires and stays locked after refresh", async ({ page }) => {
   await page.getByRole("button", { name: "Start practice round" }).click();
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Clear choice" }).click();
+  const beforeExpiry = await page.evaluate(() => Date.now());
   await page.clock.fastForward(361_000);
   await expect(page.getByText(/Time expired/)).toBeVisible();
+  await page.clock.setSystemTime(beforeExpiry);
   await page.reload();
   await expect(page.getByText(/0 \/ 4 correct · 4 skipped/)).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
+  await page.getByRole("link", { name: "Return to study tools" }).click();
+  await expect(page.getByRole("link", { name: "Practise company rounds" })).toHaveAttribute("href", "/companies");
 });
 
 test("blocked tab storage still permits practice", async ({ page }) => {

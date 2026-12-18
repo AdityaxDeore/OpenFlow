@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
 import { sections } from "./questions";
 import { minutes, questions, report, restore, start, transition, type Action, type Attempt } from "./engine";
@@ -27,6 +28,7 @@ function Results({ attempt, restart }: { attempt: Attempt; restart: () => void }
       </li>)}</ol>
     </> : <p>Full marks. Try a <Link href="/tracks/dsa">coding exercise</Link> to test implementation skills.</p>}
     <Roadmap result={result} />
+    <p><Link href="/study">Return to study tools</Link></p>
     <h2>Section breakdown</h2>
     <div className={styles.grid}>{result.groups.map(group => <section className={styles.panel} key={group.name}>
       <h3>{group.name}</h3>
@@ -56,49 +58,15 @@ export default function Readiness() {
 }
 
 function Diagnostic({ storageKey }: { storageKey: string }) {
-  const [attempt, setAttempt] = useState<Attempt | null | undefined>(undefined);
-  const [warning, setWarning] = useState("");
-  const [now, setNow] = useState(0);
+  const { attempt, setAttempt, warning } = useTabAttempt(
+    storageKey, restore, "The previous session could not be restored. Start a new assessment.",
+    "Storage unavailable. Keep this page open. Refreshing may lose your answers.",
+  );
+  const expire = useCallback((now: number) => {
+    setAttempt(s => s && transition(s, { type: "tick" }, now));
+  }, [setAttempt]);
   const [confirming, setConfirming] = useState(false);
   const focus = useRef<HTMLDivElement>(null);
-  const failure = "Storage unavailable. Keep this page open. Refreshing may lose your answers.";
-
-  useEffect(() => {
-    const time = Date.now();
-    setNow(time);
-    try {
-      const raw = sessionStorage.getItem(storageKey);
-      const saved = raw === null ? null : restore(raw, time);
-      if (raw !== null && !saved) setWarning("The previous session could not be restored. Start a new assessment.");
-      setAttempt(saved);
-    } catch {
-      setWarning(failure);
-      setAttempt(null);
-    }
-  }, [storageKey]);
-
-  useEffect(() => {
-    if (!attempt) return;
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(attempt));
-      setWarning("");
-    } catch { setWarning(failure); }
-  }, [attempt, storageKey]);
-
-  useEffect(() => {
-    if (attempt?.status !== "active") return;
-    const tick = () => {
-      const time = Date.now();
-      setNow(time);
-      if (time >= attempt.end) setAttempt(s => s && transition(s, { type: "tick" }, time));
-    };
-    const interval = window.setInterval(tick, 500);
-    document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", tick);
-    };
-  }, [attempt?.status, attempt?.end]);
 
   useEffect(() => {
     if (attempt) {
@@ -109,7 +77,6 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
 
   function begin() {
     const time = Date.now();
-    setNow(time);
     setConfirming(false);
     setAttempt(start(time));
   }
@@ -121,7 +88,6 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
 
   if (attempt === undefined) return <main className="wrap narrow">Loading assessment…</main>;
   const answered = attempt?.answers.filter(a => a !== null).length ?? 0;
-  const remaining = Math.max(0, Math.ceil(((attempt?.end ?? 0) - now) / 1000));
   const index = attempt?.index ?? 0;
   const q = questions[index];
 
@@ -144,7 +110,7 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
       </> : attempt.status !== "active" ? <Results attempt={attempt} restart={begin} /> : <>
         <div className={styles.row}>
           <strong>{answered} of {questions.length} answered</strong>
-          <strong role="timer" aria-label="Time remaining">{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</strong>
+          <Countdown end={attempt.end} onExpire={expire} />
         </div>
         <progress aria-label="Answered" value={answered} max={questions.length} />
         {confirming ? <>
