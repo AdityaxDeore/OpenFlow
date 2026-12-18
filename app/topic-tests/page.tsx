@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
 import { byId, levels, topicOf } from "./pool";
 import { change, grade, groupsFor, restore, start, type Difficulty, type Session } from "./engine";
@@ -88,54 +89,23 @@ function Report({ session, reset }: { session: Session; reset: () => void }) {
       <p>{q.explanation}</p>
       {!q.id.startsWith("concept:") && <Link prefetch={false} href={"/practice/" + q.id}>Practise this question</Link>}
     </details>)}
+    <p><Link href="/study">Return to study tools</Link></p>
     <p>Building another test clears this report.</p>
     <button onClick={reset}>Build another test</button>
   </>;
 }
 
 function Test({ storageKey }: { storageKey: string }) {
-  const [session, setSession] = useState<Session | null | undefined>();
-  const [time, setTime] = useState(0);
+  const { attempt: session, setAttempt: setSession, warning, reset } = useTabAttempt(
+    storageKey, restore, "Your previous test could not be restored. Please start a new one.",
+    "Tab storage unavailable. Refreshing may lose your test.",
+  );
+  const expire = useCallback((now: number) => {
+    setSession(s => s && change(s, { type: "tick" }, now));
+  }, [setSession]);
   const [confirm, setConfirm] = useState(false);
-  const [warning, setWarning] = useState("");
   const focus = useRef<HTMLDivElement>(null);
-  const unavailable = "Tab storage unavailable. Refreshing may lose your test.";
-
-  useEffect(() => {
-    const now = Date.now();
-    setTime(now);
-    try {
-      const raw = sessionStorage.getItem(storageKey);
-      const saved = raw === null ? null : restore(raw, now);
-      if (raw !== null && !saved) setWarning("Your previous test could not be restored. Please start a new one.");
-      setSession(saved);
-    } catch { setSession(null); setWarning(unavailable); }
-  }, [storageKey]);
-
-  useEffect(() => {
-    if (!session) return;
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(session));
-      setWarning("");
-    } catch { setWarning(unavailable); }
-  }, [session, storageKey]);
-
-  const end = session?.end;
   const status = session?.status;
-  useEffect(() => {
-    if (!end || status !== "active") return;
-    const tick = () => {
-      const now = Date.now();
-      setTime(now);
-      if (now >= end) setSession(s => s && change(s, { type: "tick" }, now));
-    };
-    const interval = window.setInterval(tick, 500);
-    document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", tick);
-    };
-  }, [end, status]);
 
   useEffect(() => {
     if (status) {
@@ -151,21 +121,19 @@ function Test({ storageKey }: { storageKey: string }) {
 
   if (session === undefined) return <p>Loading test…</p>;
   if (!session) return <>{warning && <p role="alert">{warning}</p>}<Builder begin={s => {
-    setTime(Date.now()); setSession(s); setConfirm(false);
+    setSession(s); setConfirm(false);
   }} /></>;
   const { ids, index, answers } = session;
   const q = byId.get(ids[index])!;
-  const seconds = Math.max(0, Math.ceil((session.end - time) / 1000));
   const skipped = answers.filter(a => a === null).length;
   return <div ref={focus} tabIndex={-1}>
     {warning && <p role="alert">{warning}</p>}
     {status !== "active" ? <Report session={session} reset={() => {
-      try { sessionStorage.removeItem(storageKey); } catch { setWarning(unavailable); }
-      setSession(null);
+      reset();
       window.scrollTo(0, 0);
     }} /> : <>
       <div className={styles.row}><strong>{ids.length - skipped} of {ids.length} answered</strong>
-        <strong role="timer" aria-label="Time remaining">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong>
+        <Countdown end={session.end} onExpire={expire} />
       </div>
       <progress aria-label="Questions answered" max={ids.length} value={ids.length - skipped} />
       {confirm ? <>

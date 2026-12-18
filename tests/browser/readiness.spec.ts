@@ -10,6 +10,9 @@ test("diagnostic form, scoring, recovery and deadline", () => {
   const full = report(questions.map(q => q.answer));
   expect(full.correct).toBe(30);
   expect(full.priorities).toHaveLength(0);
+  for (const value of [-1, 0.5, questions[0].options.length]) {
+    expect(transition(blank, { type: "pick", value }, 200)).toBe(blank);
+  }
   const saved = transition(blank, { type: "pick", value: 1 }, 200);
   expect(restore(JSON.stringify(saved), 300)).toEqual(saved);
   expect(restore("broken", 300)).toBeNull();
@@ -78,4 +81,30 @@ test("the running timer locks answers at the deadline", async ({ page }) => {
   await expect(page.getByText(/Time expired/)).toBeVisible();
   await expect(page.getByText("1 correct · 0 incorrect · 29 skipped")).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
+});
+
+test("a temporary storage failure retries the latest answer on focus", async ({ page }) => {
+  await page.goto("/study");
+  await expect(page.getByRole("link", { name: "continue your saved roadmap" })).toHaveAttribute("href", "/roadmap");
+  await page.getByRole("link", { name: "Check placement readiness" }).click();
+  await page.getByRole("button", { name: "Start assessment" }).click();
+  await page.evaluate(() => {
+    const save = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith("openflow.readiness.") && !document.body.dataset.recovered) {
+        throw new Error("temporarily blocked");
+      }
+      save.call(this, key, value);
+    };
+  });
+  await page.getByRole("radio").first().check();
+  await expect(page.getByText(/Storage unavailable/)).toBeVisible();
+  await page.getByRole("radio").nth(1).check();
+  await page.evaluate(() => {
+    document.body.dataset.recovered = "true";
+    window.dispatchEvent(new Event("focus"));
+  });
+  await expect(page.getByText(/Storage unavailable/)).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("radio").nth(1)).toBeChecked();
 });

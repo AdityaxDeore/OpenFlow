@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback } from "react";
+import { Countdown, useTabAttempt } from "@/components/TimedAttempt";
 import { useAccount } from "@/lib/account";
 import { getExerciseById, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
@@ -9,17 +10,23 @@ import type { Guide } from "./guides";
 import styles from "./companies.module.css";
 
 const duration = 6 * 60_000;
-type Round = { end: number; picks: (number | null)[]; submitted: boolean };
+type Round = { end: number; picks: (number | null)[]; submitted: boolean; expired?: boolean };
+
+function closeIfExpired(round: Round, now: number): Round {
+  if (round.submitted || round.expired || now < round.end) return round;
+  return { ...round, expired: true };
+}
 
 function restore(raw: string, guide: Guide, now: number): Round | null {
   try {
     const s = JSON.parse(raw);
     if (!s || !Number.isSafeInteger(s.end) || s.end <= 0 || s.end > now + duration ||
-      typeof s.submitted !== "boolean" || !Array.isArray(s.picks) ||
+      typeof s.submitted !== "boolean" || (s.expired !== undefined && typeof s.expired !== "boolean") ||
+      (s.submitted && s.expired) || !Array.isArray(s.picks) ||
       s.picks.length !== guide.questions.length ||
       !s.picks.every((v: unknown) => v === null ||
         (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4))) return null;
-    return s;
+    return closeIfExpired(s, now);
   } catch { return null; }
 }
 
@@ -49,57 +56,29 @@ export default function Practice({ guide }: { guide: Guide }) {
 }
 
 function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide }) {
-  const [round, setRound] = useState<Round | null | undefined>();
-  const [now, setNow] = useState(0);
-  const [notice, setNotice] = useState("");
-  const unavailable = "Tab storage unavailable. Keep this page open to retain answers.";
-  useEffect(() => {
-    const time = Date.now();
-    setNow(time);
-    try {
-      const raw = sessionStorage.getItem(storageKey);
-      const saved = raw === null ? null : restore(raw, guide, time);
-      if (raw !== null && !saved) setNotice("Invalid saved round. Start again.");
-      setRound(saved);
-    } catch { setRound(null); setNotice(unavailable); }
-  }, [storageKey, guide]);
-
-  useEffect(() => {
-    if (!round) return;
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(round));
-      setNotice("");
-    } catch { setNotice(unavailable); }
-  }, [storageKey, round]);
-
-  const end = round?.end;
-  const finished = !!round && (round.submitted || now >= round.end);
-  useEffect(() => {
-    if (!end || finished) return;
-    const tick = () => setNow(Date.now());
-    const interval = window.setInterval(tick, 500);
-    document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", tick);
-    };
-  }, [end, finished]);
+  const readRound = useCallback((raw: string, now: number) => restore(raw, guide, now), [guide]);
+  const { attempt: round, setAttempt: setRound, warning: notice } = useTabAttempt(
+    storageKey, readRound, "Invalid saved round. Start again.",
+    "Tab storage unavailable. Keep this page open to retain answers.",
+  );
+  const expire = useCallback((now: number) => {
+    setRound(s => s && closeIfExpired(s, now));
+  }, [setRound]);
+  const finished = round?.submitted || round?.expired;
 
   function begin() {
     const time = Date.now();
-    setNow(time);
     setRound({ end: time + duration, picks: guide.questions.map(() => null), submitted: false });
   }
   function update(index?: number, choice?: number) {
     const time = Date.now();
-    setNow(time);
     setRound(prev => {
-      if (!prev || prev.submitted || time >= prev.end) return prev;
+      if (!prev || prev.submitted || prev.expired) return prev;
+      if (time >= prev.end) return closeIfExpired(prev, time);
       if (index === undefined) return { ...prev, submitted: true };
       return { ...prev, picks: prev.picks.map((v, i) => i === index ? choice ?? null : v) };
     });
   }
-  const seconds = Math.max(0, Math.ceil(((end ?? 0) - now) / 1000));
   const skipped = round?.picks.filter(p => p === null).length ?? 0;
   const score = guide.questions.filter((item, i) => item[2] === round?.picks[i]).length;
 
@@ -107,7 +86,7 @@ function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide })
     {notice && <p role="alert">{notice}</p>}
     {round === undefined ? <p>Loading round…</p> : !round ? <button onClick={begin}>Start practice round</button> : <>
       {finished ? <p role="status"><strong>{round.submitted ? "Submitted" : "Time expired"} · {score} / {guide.questions.length} correct · {skipped} skipped</strong></p> :
-        <div className={styles.timer}><strong role="timer" aria-label="Time remaining">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong> · {skipped} unanswered</div>}
+        <div className={styles.timer}><Countdown end={round.end} onExpire={expire} /> · {skipped} unanswered</div>}
       {guide.questions.map(([prompt, options, answer, explanation], i) => {
         const pick = round.picks[i];
         return finished ? <article key={prompt}>
@@ -124,6 +103,7 @@ function TimedRound({ storageKey, guide }: { storageKey: string; guide: Guide })
         </fieldset>;
       })}
       {finished ? <>
+        <p><Link href="/study">Return to study tools</Link></p>
         <p>A retake replaces this result and repeats the questions.</p>
         <button onClick={begin}>Retake round</button>
       </> : <button onClick={() => update()}>Submit round</button>}

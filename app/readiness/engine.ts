@@ -26,9 +26,16 @@ export function transition(state: Attempt, action: Action, now: number): Attempt
   switch (action.type) {
     case "finish": return { ...state, status: "submitted" };
     case "go": return questions[action.index] ? { ...state, index: action.index } : state;
-    case "pick": return { ...state, answers: state.answers.map((old, i) => i === state.index ? action.value : old) };
+    case "pick":
+      if (!validChoice(action.value, state.index)) return state;
+      return { ...state, answers: state.answers.map((old, i) => i === state.index ? action.value : old) };
     case "tick": return state;
   }
+}
+
+function validChoice(value: unknown, index: number) {
+  return value === null || (typeof value === "number" && Number.isInteger(value) &&
+    value >= 0 && value < questions[index].options.length);
 }
 
 export function restore(raw: string, now: number): Attempt | null {
@@ -38,8 +45,7 @@ export function restore(raw: string, now: number): Attempt | null {
       !Number.isInteger(s.index) || !questions[s.index] ||
       !["active", "submitted", "expired"].includes(s.status) ||
       !Array.isArray(s.answers) || s.answers.length !== questions.length ||
-      !s.answers.every((a: unknown, i: number) => a === null ||
-        (typeof a === "number" && Number.isInteger(a) && a >= 0 && a < questions[i].options.length))) return null;
+      !s.answers.every(validChoice)) return null;
     return transition(s, { type: "tick" }, now);
   } catch { return null; }
 }
