@@ -108,7 +108,8 @@ function Planner({ storageKey, result }: { storageKey: string; result?: Result }
           </li>;
         })}
       </ol>
-      <p>Saved plans stay separate from later assessments. Completion is self-reported.</p>
+      <p>Completion is self-reported. New assessments leave this plan unchanged.</p>
+      {result && !warning && <p><Link href="/roadmap">Open saved roadmap</Link></p>}
       {result && attempted && <button className="secondary" onClick={() => setEditing(true)}>Build from this result</button>}
     </>}
   </section>;

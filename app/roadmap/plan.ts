@@ -1,5 +1,5 @@
-import { sections } from "./questions";
-import type { report } from "./engine";
+import { sections } from "../readiness/questions";
+import type { report } from "../readiness/engine";
 
 export type Result = ReturnType<typeof report>;
 export const durations = [7, 15, 30] as const;
