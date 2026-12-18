@@ -1,0 +1,32 @@
+.root { overflow-wrap: anywhere; }
+.root > div { scroll-margin-top: 3rem; }
+.root > div:focus { outline: none; }
+.root h2 { margin-top: 2rem; }
+.root h3, .panel h2 { margin: .4rem 0; }
+.root li { margin-bottom: 1rem; }
+.root small, .score { color: var(--accent); }
+.root .title { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.score { font-size: 2.5rem; font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.panel, .root label, .root details {
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+  padding: 1.1rem;
+}
+.panel p:last-child { margin: 0; }
+.panel small { color: var(--muted); }
+.root progress { width: 100%; height: .65rem; accent-color: var(--accent); margin: .8rem 0 1.5rem; }
+.row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem; }
+.row strong { font-variant-numeric: tabular-nums; }
+.root fieldset { min-width: 0; }
+.root legend { color: var(--ink); font-size: 1.2rem; }
+.root label { display: flex; align-items: center; gap: .9rem; margin-top: .75rem; cursor: pointer; }
+.root label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.root input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; }
+.map { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.4rem, 1fr)); gap: .55rem; margin: 1rem 0 2rem; }
+.map button { padding: .65rem .1rem; min-height: 44px; }
+.map [aria-current] { box-shadow: 0 0 0 2px var(--ink); }
+.root details { margin-bottom: .9rem; }
+.root summary { cursor: pointer; }
+.root details[open] summary { margin-bottom: 1rem; }
