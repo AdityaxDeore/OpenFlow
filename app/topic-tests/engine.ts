@@ -49,6 +49,12 @@ export function start(level: Difficulty, topics: string[], count: number, minute
 type Action = { type: "pick"; choice: number | null } | { type: "go"; index: number }
   | { type: "finish" } | { type: "tick" };
 
+function validPick(id: string, choice: unknown): boolean {
+  const q = byId.get(id);
+  return !!q && (choice === null || (typeof choice === "number" && Number.isInteger(choice) &&
+    choice >= 0 && choice < q.options.length));
+}
+
 export function change(s: Session, action: Action, now: number): Session {
   if (s.status !== "active") return s;
   if (now >= s.end) return { ...s, status: "expired" };
@@ -56,7 +62,9 @@ export function change(s: Session, action: Action, now: number): Session {
     case "tick": return s;
     case "finish": return { ...s, status: "submitted" };
     case "go": return s.ids[action.index] ? { ...s, index: action.index } : s;
-    case "pick": return { ...s, answers: s.answers.map((v, i) => i === s.index ? action.choice : v) };
+    case "pick":
+      if (!validPick(s.ids[s.index], action.choice)) return s;
+      return { ...s, answers: s.answers.map((v, i) => i === s.index ? action.choice : v) };
   }
 }
 
@@ -69,11 +77,7 @@ export function restore(raw: string, now: number): Session | null {
         !Array.isArray(s.ids) || !s.ids.length || s.ids.length > pool.length ||
         new Set(s.ids).size !== s.ids.length || !Number.isInteger(s.index) || !s.ids[s.index] ||
         !Array.isArray(s.answers) || s.answers.length !== s.ids.length ||
-        !s.ids.every((id: string, i: number) => {
-          const q = byId.get(id);
-          const v = s.answers[i];
-          return q && (v === null || (Number.isInteger(v) && v >= 0 && v < q.options.length));
-        })) return null;
+        !s.ids.every((id: string, i: number) => validPick(id, s.answers[i]))) return null;
     return change(s, { type: "tick" }, now);
   } catch { return null; }
 }

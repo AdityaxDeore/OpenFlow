@@ -25,6 +25,13 @@ test("topic sampling is bounded, distinct and respects difficulty", () => {
 test("late answers and corrupt sessions cannot change grading", () => {
   const s = start("Easy", [], 2, 1, 100)!;
   expect(restore(JSON.stringify(s), 200)).toEqual(s);
+  const size = byId.get(s.ids[0])!.options.length;
+  for (const choice of [-1, size, 0.5, NaN, Infinity]) {
+    expect(change(s, { type: "pick", choice }, 200)).toBe(s);
+  }
+  const picked = change(s, { type: "pick", choice: size - 1 }, 200);
+  expect(picked.answers[0]).toBe(size - 1);
+  expect(change(picked, { type: "pick", choice: null }, 201).answers[0]).toBeNull();
   const late = change(s, { type: "pick", choice: 0 }, s.end);
   expect(late.status).toBe("expired");
   expect(grade(late).skipped).toBe(2);
