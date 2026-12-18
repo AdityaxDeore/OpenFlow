@@ -1,14 +1,16 @@
-name: Achievement database checks
+name: Achievement and study database checks
 on:
   push:
     paths:
       - 'supabase/migrations/**'
       - 'supabase/tests/achievement_evidence.sql'
+      - 'supabase/tests/study_items.sql'
       - '.github/workflows/achievement-db.yml'
   pull_request:
     paths:
       - 'supabase/migrations/**'
       - 'supabase/tests/achievement_evidence.sql'
+      - 'supabase/tests/study_items.sql'
       - '.github/workflows/achievement-db.yml'
 
 permissions:
@@ -54,3 +56,5 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612090001_practice_answers.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612180001_achievement_evidence.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/achievement_evidence.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612180002_study_items.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/study_items.sql
