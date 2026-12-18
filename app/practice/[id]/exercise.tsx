@@ -1,5 +1,6 @@
 "use client";
 
+import { usePracticeBadges } from "@/app/achievements/usePracticeBadges";
 import { PracticeNote } from "@/app/mistakes/Editor";
 import Link from "next/link";
 import { useState } from "react";
@@ -11,6 +12,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const saved = answers[q.id];
+  const badges = usePracticeBadges(q.id, answers, ready, warning);
 
   async function copySolution(code: string) {
     if (!navigator.clipboard?.writeText) {
@@ -140,7 +142,11 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           {saved === undefined ? (
             <button
               disabled={!ready || choice === null}
-              onClick={() => choice !== null && record(q.id, choice)}
+              onClick={() => {
+                if (choice === null) return;
+                badges.submitted(choice);
+                void record(q.id, choice);
+              }}
             >
               Check answer
             </button>
@@ -152,6 +158,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
               }`}
             >
               <h2>{saved === q.answer ? "Correct" : "Review this question"}</h2>
+              {badges.notice && <p>{badges.notice} · <Link href="/achievements">View badges</Link></p>}
               <strong>Answer · {q.options[q.answer]}</strong>
               <p>{q.explanation}</p>
               <button

@@ -87,6 +87,7 @@ export default function Library({
   return (
     <main className="wrap">
       <h1>{user ? "Your practice dashboard" : "Practice library"}</h1>
+      <p><Link href="/achievements">View achievements →</Link></p>
       {user && <p>{user.email ?? user.user_metadata.user_name}</p>}
       <p>
         {ready ? Object.keys(answers).length : "…"} of {catalog.length}{" "}
