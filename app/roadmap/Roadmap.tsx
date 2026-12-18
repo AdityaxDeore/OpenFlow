@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useStudyItems } from "@/lib/study-items";
 import { useAccount } from "@/lib/account";
 import { createPlan, durations, readPlan, schedule, type Duration, type Plan, type Result } from "./plan";
 import styles from "./roadmap.module.css";
@@ -9,10 +10,13 @@ import styles from "./roadmap.module.css";
 export default function Roadmap({ result }: { result?: Result }) {
   const { user, loading } = useAccount();
   const storageKey = "openflow.roadmap.v1:" + (user?.id ?? "guest");
-  return loading ? null : <Planner key={storageKey} storageKey={storageKey} result={result} />;
+  return loading ? null : <Planner key={storageKey} storageKey={storageKey} learner={user?.id} result={result} />;
 }
 
-function Planner({ storageKey, result }: { storageKey: string; result?: Result }) {
+function Planner({ storageKey, result, learner }: { storageKey: string; result?: Result; learner?: string }) {
+  const cloud = useStudyItems(learner, "roadmap");
+  const item = cloud.items.get("roadmap");
+  const [legacy, setLegacy] = useState<string | null>(null);
   const [plan, setPlan] = useState<Plan | null | undefined>();
   const [days, setDays] = useState<Duration>(7);
   const [warning, setWarning] = useState("");
@@ -21,10 +25,12 @@ function Planner({ storageKey, result }: { storageKey: string; result?: Result }
   const unavailable = "Changes are in memory only. Leaving this page may lose them.";
 
   useEffect(() => {
+    if (!cloud.ready) return;
     function load() {
       try {
-        const raw = localStorage.getItem(storageKey);
+        const raw = item ? JSON.stringify(item.payload) : localStorage.getItem(storageKey);
         const saved = readPlan(raw);
+        setLegacy(learner && !item && saved ? raw : null);
         setPlan(saved);
         setDays(saved?.days ?? 7);
         const nextDay = saved ? schedule(saved).find(s => !saved.done.includes(s.day))?.day : undefined;
@@ -37,28 +43,46 @@ function Planner({ storageKey, result }: { storageKey: string; result?: Result }
       }
     }
     load();
+    if (learner) return;
     function sync(event: StorageEvent) {
       if (event.key === storageKey || event.key === null) load();
     }
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, [storageKey]);
+  }, [storageKey, learner, cloud.ready, cloud.items.size]);
 
-  function save(value: Plan) {
+  async function save(value: Plan) {
+    if (learner) {
+      if (!await cloud.write("roadmap", value, item?.revision)) return false;
+      if (legacy) {
+        try {
+          if (localStorage.getItem(storageKey) === legacy) localStorage.removeItem(storageKey);
+        } catch { /* Preserve the successful cloud write. */ }
+        setLegacy(null);
+      }
+      setPlan(value);
+      setWarning("");
+      return true;
+    }
     setPlan(value);
     try {
       localStorage.setItem(storageKey, JSON.stringify(value));
       setWarning("");
     } catch { setWarning(unavailable); }
+    return true;
   }
 
-  if (plan === undefined) return <p>Loading roadmap…</p>;
+  if (!cloud.ready && cloud.error) return <p role="alert">{cloud.error} <button onClick={cloud.refresh}>Retry roadmap</button></p>;
+  if (!cloud.ready || plan === undefined) return <p>Loading roadmap…</p>;
   const sessions = plan ? schedule(plan) : [];
   const pending = sessions.find(s => !plan?.done.includes(s.day));
   const attempted = result && result.skipped < result.total;
 
   return <section className={styles.box} aria-label="Preparation roadmap">
     <h2>Preparation roadmap</h2>
+    {cloud.error && <p role="alert">{cloud.error} <button onClick={cloud.refresh}>Reload roadmap</button></p>}
+    {legacy && plan && <p>This older plan is only on this browser. <button disabled={cloud.busy} onClick={() => save(plan)}>Save plan to account</button></p>}
+    {learner && item && <small>Saved to your account · Reopen to see changes from another device.</small>}
     {warning && <p role="alert">{warning}</p>}
     {!result && !plan && <p>Finish the <Link href="/readiness">readiness assessment</Link> to build your plan.</p>}
     {result && !attempted && <p>No questions attempted. Answer at least one question on a retake to personalize a plan.</p>}
@@ -69,10 +93,10 @@ function Planner({ storageKey, result }: { storageKey: string; result?: Result }
         {durations.map(n => <button key={n} aria-pressed={days === n}
           className={days === n ? undefined : "secondary"} onClick={() => setDays(n)}>{n} days</button>)}
       </fieldset>
-      <p>Allow 25 minutes per practice day and 35 minutes for the final assessment. This plan stays in this browser under your current account or guest profile.</p>
+      <p>Allow 25 minutes per practice day and 35 minutes for the final assessment. {learner ? "This plan saves to your private account." : "This plan stays in this browser."}</p>
       {plan && <p>This replaces your saved plan and clears its checkmarks.</p>}
-      <button onClick={() => {
-        save(createPlan(result, days, Date.now()));
+      <button disabled={cloud.busy} onClick={async () => {
+        if (!await save(createPlan(result, days, Date.now()))) return;
         setWeek(0);
         setEditing(false);
       }}>{plan ? "Confirm replacement" : "Create roadmap"}</button>{" "}
@@ -101,7 +125,7 @@ function Planner({ storageKey, result }: { storageKey: string; result?: Result }
             <p>{s.task}</p>
             <div className={styles.row}>
               <Link prefetch={false} href={s.href}>{s.action}</Link>
-              <label><input type="checkbox" aria-label={"Complete day " + s.day} checked={checked}
+              <label><input type="checkbox" disabled={cloud.busy || !!legacy} aria-label={"Complete day " + s.day} checked={checked}
                 onChange={() => save({ ...plan, done: checked ? plan.done.filter(n => n !== s.day) : [...plan.done, s.day] })} />
                 {checked ? "Done" : "Mark done"}</label>
             </div>

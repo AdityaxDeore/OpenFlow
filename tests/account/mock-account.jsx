@@ -19,7 +19,26 @@ function request(method) {
   });
 }
 
+function studyQuery() {
+  const input = { where: {}, op: "read" };
+  async function execute() {
+    return (await fetch("/fixture-study", { method: "POST", body: JSON.stringify(input) })).json();
+  }
+  const builder = {
+    eq(k, v) { input.where[k] = v; return builder; },
+    like(k, v) { input.where[k] = v; return builder; },
+    update(row) { input.op = "update"; input.row = row; return builder; },
+    insert(row) { input.op = "insert"; input.row = row; return builder; },
+    delete() { input.op = "delete"; return builder; },
+    select() { return input.op === "read" ? builder : execute(); },
+    order() { return builder; },
+    range() { return execute(); },
+  };
+  return builder;
+}
+
 function from(table) {
+  if (table === "study_items") return studyQuery();
   return { select: () => ({ eq: (column, learner) => {
     if (column !== "learner_id" || learner !== "learner-1") throw new Error("Missing learner scope");
     if (table === "practice_answers") return Promise.resolve({ data: [], error: null });

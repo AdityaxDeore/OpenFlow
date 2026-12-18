@@ -33,12 +33,15 @@ if (process.env.TEST_WORKER_INDEX === undefined) {
   for (const file of ["app/account/page.tsx", "app/layout.tsx", "app/flow-mark.tsx", "app/branded-loader.tsx", "app/branded-loader.module.css", "app/globals.css", "tsconfig.json"]) {
     copyFileSync(resolve(root, file), resolve(fixture, file));
   }
-  for (const folder of ["app/achievements", "generated"]) {
+  for (const folder of ["app/achievements", "generated", "app/roadmap", "app/readiness", "app/mistakes"]) {
     mkdirSync(resolve(fixture, folder), { recursive: true });
   }
   for (const file of [
     "app/achievements/page.tsx", "app/achievements/account-history.ts", "app/achievements/rules.ts",
     "app/achievements/badges.module.css", "lib/catalog.ts", "lib/progress.ts", "lib/guest-progress.ts",
+    "app/roadmap/page.tsx", "app/roadmap/Roadmap.tsx", "app/roadmap/plan.ts", "app/roadmap/roadmap.module.css",
+    "app/readiness/engine.ts", "app/readiness/questions.ts", "lib/review-queue.ts", "lib/study-items.ts",
+    "app/mistakes/Editor.tsx", "app/mistakes/entries.ts", "app/mistakes/page.tsx", "app/mistakes/notebook.module.css",
     "generated/dsa.json", "generated/aptitude.json", "generated/cs.json",
   ]) {
     copyFileSync(resolve(root, file), resolve(fixture, file));
