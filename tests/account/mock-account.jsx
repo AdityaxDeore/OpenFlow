@@ -6,7 +6,7 @@ export function AccountLink() { return null; }
 export function useAccount() {
   const [loading, setLoading] = useState(true);
   useEffect(() => setLoading(false), []);
-  return { loading, user: !loading && location.search === "?signed-in" ? { email: "test@example.com" } : null };
+  return { loading, user: !loading && location.search === "?signed-in" ? { id: "learner-1", email: "test@example.com" } : null };
 }
 
 function request(method) {
@@ -19,7 +19,22 @@ function request(method) {
   });
 }
 
-export const auth = { auth: {
+function from(table) {
+  return { select: () => ({ eq: (column, learner) => {
+    if (column !== "learner_id" || learner !== "learner-1") throw new Error("Missing learner scope");
+    if (table === "practice_answers") return Promise.resolve({ data: [], error: null });
+    if (table !== "achievement_evidence") throw new Error("Unknown table");
+    return { in: async (field, ids) => {
+      if (field !== "exercise_id") throw new Error("Missing quiz filter");
+      const response = await fetch("/fixture-evidence");
+      if (!response.ok) return { data: null, error: new Error("Unavailable") };
+      const rows = await response.json();
+      return { data: rows.filter(row => ids.includes(row.exercise_id)), error: null };
+    } };
+  } }) };
+}
+
+export const auth = { from, auth: {
   signInWithOtp: () => request("email"),
   signInWithOAuth: () => request("github"),
   signOut: () => request("logout"),

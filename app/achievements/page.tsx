@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { accountDay, fetchHistory } from "./account-history";
 import { useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
 import { achievements, dayNumber, prefix, readHistory, type Badge, type History } from "./rules";
@@ -37,19 +38,37 @@ export default function Achievements() {
   const { user, loading } = useAccount();
   const key = prefix(user?.id);
   return loading ? <main className="wrap">Loading achievements…</main> :
-    <Collection key={key} storageKey={key} />;
+    <Collection key={key} storageKey={key} learner={user?.id} />;
 }
 
-function Collection({ storageKey }: { storageKey: string }) {
+function Collection({ storageKey, learner }: { storageKey: string; learner?: string }) {
   const { ready, warning, retryLoad, answers } = useProgress();
   const [history, setHistory] = useState<History | null>(null);
   const [today, setToday] = useState(0);
   const [issue, setIssue] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [filter, setFilter] = useState("All");
   useEffect(() => {
+    let generation = 0;
+    const clock = learner ? accountDay : dayNumber;
+    let lastDay = clock();
     function sync() {
-      const now = dayNumber();
+      const request = ++generation;
+      const now = clock();
+      lastDay = now;
       setToday(now);
+      if (learner) {
+        fetchHistory(learner).then(entries => {
+          if (request !== generation) return;
+          setHistory(entries);
+          setIssue(false);
+        }).catch(() => {
+          if (request !== generation) return;
+          setHistory(previous => previous ?? new Map());
+          setIssue(true);
+        });
+        return;
+      }
       try {
         setHistory(readHistory(localStorage, storageKey, now));
         setIssue(false);
@@ -62,15 +81,18 @@ function Collection({ storageKey }: { storageKey: string }) {
       if (e.key === null || e.key.startsWith(storageKey)) sync();
     }
     sync();
-    const interval = window.setInterval(() => { if (dayNumber() !== today) sync(); }, 60_000);
-    window.addEventListener("storage", onStorage);
+    const interval = window.setInterval(() => { if (clock() !== lastDay) sync(); }, 60_000);
+    if (learner) window.addEventListener("focus", sync);
+    else window.addEventListener("storage", onStorage);
     window.addEventListener("pageshow", sync);
     return () => {
+      generation++;
+      window.removeEventListener("focus", sync);
       window.clearInterval(interval);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("pageshow", sync);
     };
-  }, [storageKey, today]);
+  }, [storageKey, learner, retry]);
 
   if (!ready || !history) return <main className="wrap">
     {warning ? <p role="alert">{warning} <button onClick={retryLoad}>Retry</button></p> : "Loading achievements…"}
@@ -86,7 +108,7 @@ function Collection({ storageKey }: { storageKey: string }) {
     <h1>Achievements</h1>
     <p>Earn badges by solving different practice quizzes, correcting mistakes and returning on consecutive days.</p>
     {warning && <p role="alert">{warning}</p>}
-    {issue && <p role="alert">Local badge history is unavailable. Some milestones may be missing.</p>}
+    {issue && <p role="alert">{learner ? "Account badge history is unavailable." : "Local badge history is unavailable."} Some milestones may be missing. <button onClick={() => setRetry(n => n + 1)}>Reload badges</button></p>}
     <section aria-label="Practice summary" className={styles.summary}>
       <div className={styles.stats}>
         <div><strong>{earned} / {badges.length}</strong>Badges earned</div>
@@ -105,7 +127,7 @@ function Collection({ storageKey }: { storageKey: string }) {
           </li>;
         })}
       </ol>
-      <p>A day counts when you first solve a quiz in this browser’s badge history. Repeating it adds no days. Yesterday’s streak stays active until today ends.</p>
+      <p>A day counts when you first solve a quiz in {learner ? "your account history (UTC)" : "this browser’s badge history"}. Repeating it adds no days. Yesterday’s streak stays active until today ends.</p>
     </section>
     <div className={styles.filters} role="group" aria-label="Filter badges">
       {["All", "Earned", "In progress"].map(label => <button key={label}
@@ -115,7 +137,9 @@ function Collection({ storageKey }: { storageKey: string }) {
     <div className={styles.grid}>{visible.map(b => <Medal badge={b} key={b.title} />)}</div>
     {!visible.length && <p>{filter === "Earned" ? "No badges earned yet." : "All badges earned."} <Link href="/dashboard">Practise now</Link></p>}
     <h2>How progress counts</h2>
-    <p>Existing correct practice answers count toward quiz totals. Streaks and corrections start with new submissions on this browser, separately for guests and each account. Clearing site data removes this local history.</p>
+    <p>Existing correct practice answers count toward quiz totals. {learner
+      ? "New signed-in quiz choices sync across devices. Your account keeps the first UTC day of each distinct choice, even after a retry. Previous browser-only activity is not uploaded."
+      : "Guest streaks and corrections stay in this browser. Clearing site data removes this local history."}</p>
     <p>Only practice quizzes count toward graded badges. Mock tests and self-reported coding work are excluded. Undoing a self-solved drill updates the coding badge.</p>
   </main>;
 }

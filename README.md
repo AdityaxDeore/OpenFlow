@@ -34,6 +34,7 @@ The [learning hub](https://open-flow-sable.vercel.app/tracks) shows live exercis
 | Guest practice | Tabs on the same site and browser profile share answers. Clearing site data removes them. |
 | Signed-in practice | When accounts are enabled, answers sync across devices. Guest answers stay separate. |
 | Mock assessment | Refreshing the same tab preserves the answers and original deadline for that learner. |
+| Achievements | Guests keep browser-local badge history. Signed-in quiz achievements use private account records across devices, with UTC days. Old browser history is never uploaded. |
 | Bookmarks | Saved in the browser profile, including when signed in. |
 
 Guest answers are saved per exercise. If two tabs edit the same exercise, the last save wins. Older progress is read as a fallback until you update or clear that exercise.
@@ -56,7 +57,7 @@ Open [localhost:3000](http://localhost:3000) and try [Find a pair within the exa
 <details>
 <summary>Optional setup for email sign-in, GitHub OAuth and synced progress</summary>
 
-1. Create or select a Supabase project for OpenFlow. Apply [the practice answers migration](supabase/migrations/202612090001_practice_answers.sql) with the SQL editor or the Supabase CLI. It enables row-level security and restricts each learner to their own rows.
+1. Create or select a Supabase project for OpenFlow. Apply [the practice answers migration](supabase/migrations/202612090001_practice_answers.sql) with the SQL editor or the Supabase CLI. It enables row-level security and restricts each learner to their own rows. Then apply the [achievement migration](supabase/migrations/202612180001_achievement_evidence.sql) before deploying the account badge UI. [Storage design, checks and rollback](docs/account-achievements.md).
 2. Enable the Email provider and configure an email sender for public sign-ups. Set the Auth Site URL to your OpenFlow origin. Allow the exact callback URL `https://YOUR-OPENFLOW-DOMAIN/account`. For local development, also allow `http://localhost:3000/account`. Email sign-in links must be opened in the browser that requested them.
 3. Copy [.env.example](.env.example) to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add the same values to the OpenFlow Vercel project and rebuild. Keep secret and service-role keys out of frontend settings.
 4. For GitHub sign-in, configure a GitHub OAuth application using the callback URL displayed by Supabase, enable the GitHub provider there, then set `NEXT_PUBLIC_GITHUB_SIGN_IN=true` and rebuild.

@@ -1,0 +1,56 @@
+name: Achievement database checks
+on:
+  push:
+    paths:
+      - 'supabase/migrations/**'
+      - 'supabase/tests/achievement_evidence.sql'
+      - '.github/workflows/achievement-db.yml'
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - 'supabase/tests/achievement_evidence.sql'
+      - '.github/workflows/achievement-db.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  owner-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ephemeral_test_only
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 55432
+      PGUSER: postgres
+      PGPASSWORD: ephemeral_test_only
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare disposable auth fixture and test achievement isolation
+        run: |
+          psql -X -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon;
+          create role authenticated;
+          create schema auth;
+          create table auth.users (id uuid primary key);
+          create function auth.uid() returns uuid language sql stable as $$
+            select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+          $$;
+          grant usage on schema auth to authenticated;
+          SQL
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612090001_practice_answers.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612180001_achievement_evidence.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/achievement_evidence.sql
