@@ -24,7 +24,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: ephemeral_test_only
         ports:
-          - 5432/tcp
+          - 55432:5432
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 5s
@@ -32,7 +32,7 @@ jobs:
           --health-retries 10
     env:
       PGHOST: 127.0.0.1
-      PGPORT: ${{ job.services.postgres.ports['5432'] }}
+      PGPORT: 55432
       PGUSER: postgres
       PGPASSWORD: ephemeral_test_only
     steps:
