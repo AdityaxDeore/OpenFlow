@@ -1,0 +1,70 @@
+{
+  "id": "binary-tree-leaf-count",
+  "track": "DSA",
+  "topic": "Trees & DFS",
+  "title": "Count endpoints in a binary tree",
+  "level": "Easy",
+  "prompt": "An art installation branches into at most two paths at each junction. Its layout is a binary tree: each node is [label, left, right], where label is a string and left and right are subtrees or null. A junction has an endpoint only if both child slots are null. Given the root, return the number of endpoints (leaf nodes). An empty layout is null and has zero endpoints. The tree has 0 to 1,000 nodes; labels may repeat.",
+  "hint": "Use a stack of non-null nodes. When a node is popped, inspect both child slots before deciding whether to count it.",
+  "explanation": "Return zero for an empty tree. Start with the root on an explicit stack. For each popped node, add one only when both children are null. Otherwise push every non-null child. Each node is visited once without using its label as an identity. In a binary tree, the stack holds at most one pending sibling per level.",
+  "complexity": "O(n) time · O(h) auxiliary space, where n is the number of nodes and h is the tree height",
+  "code": "def solve(root):\n    if root is None:\n        return 0\n\n    leaves = 0\n    stack = [root]\n    while stack:\n        _, left, right = stack.pop()\n        if left is None and right is None:\n            leaves += 1\n        else:\n            if left is not None:\n                stack.append(left)\n            if right is not None:\n                stack.append(right)\n    return leaves",
+  "examples": [
+    [
+      [
+        null
+      ],
+      0
+    ],
+    [
+      [
+        [
+          "tip",
+          null,
+          null
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        [
+          "hub",
+          [
+            "tip",
+            null,
+            null
+          ],
+          [
+            "bend",
+            null,
+            [
+              "tip",
+              null,
+              null
+            ]
+          ]
+        ]
+      ],
+      2
+    ],
+    [
+      [
+        [
+          "start",
+          null,
+          [
+            "middle",
+            [
+              "end",
+              null,
+              null
+            ],
+            null
+          ]
+        ]
+      ],
+      1
+    ]
+  ]
+}
