@@ -1,0 +1,50 @@
+{
+  "id": "linked-list-middle-value",
+  "track": "DSA",
+  "topic": "Linked lists",
+  "title": "Find the middle value of a linked list",
+  "level": "Easy",
+  "prompt": "Create one node per array value in order. Return the value of the middle node. For an even number of nodes return the second middle (the one closer to the tail). For an empty list return null.",
+  "hint": "Advance one pointer by one node and another by two. When the fast pointer reaches the end, the slow pointer is at the middle.",
+  "explanation": "With slow and fast pointers starting at the head, each step moves slow by one and fast by two. When fast reaches the end (or null for even length), slow is at the middle. For even length, fast becomes null after moving past the last node, leaving slow at the second middle. This uses O(1) auxiliary space; the node construction from the input array uses O(n) space which is not counted.",
+  "complexity": "O(n) time and O(1) auxiliary space. Node construction from the input array uses O(n) space.",
+  "code": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\n\ndef solve(values):\n    if not values:\n        return None\n    \n    nodes = [Node(value) for value in values]\n    for i in range(1, len(nodes)):\n        nodes[i - 1].next = nodes[i]\n    \n    slow = fast = nodes[0]\n    while fast is not None and fast.next is not None:\n        slow = slow.next\n        fast = fast.next.next\n    \n    return slow.value",
+  "examples": [
+    [
+      [
+        []
+      ],
+      null
+    ],
+    [
+      [
+        [5]
+      ],
+      5
+    ],
+    [
+      [
+        [1, 2]
+      ],
+      2
+    ],
+    [
+      [
+        [1, 2, 3]
+      ],
+      2
+    ],
+    [
+      [
+        [1, 2, 3, 4]
+      ],
+      3
+    ],
+    [
+      [
+        [10, 20, 30, 40, 50]
+      ],
+      30
+    ]
+  ]
+}
