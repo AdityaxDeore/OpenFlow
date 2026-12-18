@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAccount } from "@/lib/account";
 import { sections } from "./questions";
 import { minutes, questions, report, restore, start, transition, type Action, type Attempt } from "./engine";
+import Roadmap from "../roadmap/Roadmap";
 import styles from "./readiness.module.css";
 
 function Results({ attempt, restart }: { attempt: Attempt; restart: () => void }) {
@@ -25,6 +26,7 @@ function Results({ attempt, restart }: { attempt: Attempt; restart: () => void }
         <Link href={"/tracks/" + t.track}>Browse the {t.track === "dsa" ? "DSA" : t.track === "aptitude" ? "aptitude" : "CS fundamentals"} track</Link>
       </li>)}</ol>
     </> : <p>Full marks. Try a <Link href="/tracks/dsa">coding exercise</Link> to test implementation skills.</p>}
+    <Roadmap result={result} />
     <h2>Section breakdown</h2>
     <div className={styles.grid}>{result.groups.map(group => <section className={styles.panel} key={group.name}>
       <h3>{group.name}</h3>
@@ -42,7 +44,7 @@ function Results({ attempt, restart }: { attempt: Attempt; restart: () => void }
       <p>{row.explanation}</p>
     </details>)}
     <p>Starting again replaces this report and repeats the same questions.</p>
-    <button onClick={restart}>Retake assessment</button>
+    <button id="assessment" onClick={restart}>Retake assessment</button>
   </>;
 }
 
@@ -137,7 +139,8 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
         </section>)}</div>
         <p>One timer covers all sections. Skip and return freely. Correct answers earn one point each, with no penalty for guessing.</p>
         <p>The clock keeps running during refreshes. Answers submit automatically at zero. This tab keeps your latest attempt separate from practice and mock scores.</p>
-        <button onClick={begin}>Start assessment</button>
+        <button id="assessment" onClick={begin}>Start assessment</button>
+        <p>Already have a plan? <Link href="/roadmap">Open saved roadmap</Link></p>
       </> : attempt.status !== "active" ? <Results attempt={attempt} restart={begin} /> : <>
         <div className={styles.row}>
           <strong>{answered} of {questions.length} answered</strong>
