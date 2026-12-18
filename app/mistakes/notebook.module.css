@@ -1,0 +1,39 @@
+.page h1 { margin-top: 1.25rem; }
+.page h2 { margin: .4rem 0; font-size: 1.25rem; }
+.card, .practice {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-block: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.counts, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-top: .8rem;
+}
+.counts { gap: 1.25rem; margin-block: 1.5rem; }
+.counts strong { color: var(--accent); }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: .75rem; margin-bottom: 1.2rem; }
+.filters label, .editor label { display: grid; gap: .35rem; min-width: 0; }
+.filters input, .filters select, .editor select, .editor textarea {
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  background: var(--bg);
+  font: inherit;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.editor textarea { resize: vertical; }
+.editor textarea:focus-visible { outline: 3px solid #ffd87f; outline-offset: 3px; }
+.editor, .editor label, .editor p { margin-top: .75rem; }
+.note { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .filters { grid-template-columns: minmax(0, 1fr); }
+  .actions button { flex-grow: 1; }
+}

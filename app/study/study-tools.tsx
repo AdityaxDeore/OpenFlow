@@ -86,6 +86,7 @@ export default function StudyTools() {
   }
   return <main className="wrap">
     <h1>Study tools</h1>
+    <p><Link href="/mistakes">Mistake notebook</Link> · Review missed questions and save corrections.</p>
     <p>Plan your next practice session and revisit saved exercises.</p>
     {warning && <p role="status">{warning} <button onClick={retryLoad}>Retry</button></p>}
     <LearningInsights answers={answers} ready={ready} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeNote } from "@/app/mistakes/Editor";
 import Link from "next/link";
 import { useState } from "react";
 import { isDrill, type Question } from "@/lib/catalog";
@@ -168,6 +169,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
         </>
       )}
       {warning && <p role="status">{warning} {!ready && <button onClick={retryLoad}>Retry</button>}</p>}
+      {(isDrill(q) || saved !== undefined) && <PracticeNote question={q} />}
       <footer>
         {next ? (
           <Link href={`/practice/${next}`}>Next exercise →</Link>
