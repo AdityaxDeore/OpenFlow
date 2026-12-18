@@ -29,6 +29,7 @@ export default function RootLayout({
               <Link href="/tracks">Learn</Link>
               <Link href="/dashboard">Practice</Link>
               <Link href="/mock">Mock</Link>
+              <Link href="/readiness">Readiness</Link>
               <Link href="/study">Study tools</Link>
               <AccountLink />
               <a href="https://github.com/ali0786mehdi/OpenFlow/blob/main/CONTRIBUTING.md">
