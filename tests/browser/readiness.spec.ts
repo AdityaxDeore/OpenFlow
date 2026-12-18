@@ -50,12 +50,12 @@ test("expired session grades automatically without touching mock state", async (
     sessionStorage.setItem("openflow.readiness.v1:guest", JSON.stringify({
       end: Date.now() - 1, index: 1, answers: Array(30).fill(null), status: "active",
     }));
-    sessionStorage.setItem("openflow.mock.test", "unchanged");
+    sessionStorage.setItem("openflow.mock.v1", "unchanged");
   });
   await page.reload();
   await expect(page.getByText(/Time expired/)).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
-  expect(await page.evaluate(() => sessionStorage.getItem("openflow.mock.test"))).toBe("unchanged");
+  expect(await page.evaluate(() => sessionStorage.getItem("openflow.mock.v1"))).toBe("unchanged");
 });
 
 test("blocked storage still allows an in-memory attempt", async ({ page }) => {
@@ -67,4 +67,15 @@ test("blocked storage still allows an in-memory attempt", async ({ page }) => {
   await expect(page.getByText(/Storage unavailable/)).toBeVisible();
   await page.getByRole("radio").first().check();
   await expect(page.getByText("1 of 30 answered")).toBeVisible();
+});
+
+test("the running timer locks answers at the deadline", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/readiness");
+  await page.getByRole("button", { name: "Start assessment" }).click();
+  await page.getByRole("radio").nth(1).check();
+  await page.clock.fastForward(35 * 60_000 + 1000);
+  await expect(page.getByText(/Time expired/)).toBeVisible();
+  await expect(page.getByText("1 correct · 0 incorrect · 29 skipped")).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
 });

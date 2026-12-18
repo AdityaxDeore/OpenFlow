@@ -1,4 +1,5 @@
 .root { overflow-wrap: anywhere; }
+.root > div { scroll-margin-top: 3rem; }
 .root > div:focus { outline: none; }
 .root h2 { margin-top: 2rem; }
 .root h3, .panel h2 { margin: .4rem 0; }

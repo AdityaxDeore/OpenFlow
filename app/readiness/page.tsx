@@ -22,7 +22,7 @@ function Results({ attempt, restart }: { attempt: Attempt; restart: () => void }
       <p>Topics with the most incorrect answers come first. Skips break ties.</p>
       <ol>{result.priorities.map(t => <li key={t.name}>
         <strong>{t.name}</strong> · {t.wrong ? t.wrong + " incorrect" : "Unfinished"} — {t.task}{" "}
-        <Link href={"/tracks/" + t.track}>Browse {t.name} practice track</Link>
+        <Link href={"/tracks/" + t.track}>Browse the {t.track === "dsa" ? "DSA" : t.track === "aptitude" ? "aptitude" : "CS fundamentals"} track</Link>
       </li>)}</ol>
     </> : <p>Full marks. Try a <Link href="/tracks/dsa">coding exercise</Link> to test implementation skills.</p>}
     <h2>Section breakdown</h2>
@@ -99,7 +99,10 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
   }, [attempt?.status, attempt?.end]);
 
   useEffect(() => {
-    if (attempt) focus.current?.focus();
+    if (attempt) {
+      focus.current?.focus();
+      focus.current?.scrollIntoView({ block: "start" });
+    }
   }, [attempt?.index, attempt?.status, confirming]);
 
   function begin() {
@@ -126,7 +129,7 @@ function Diagnostic({ storageKey }: { storageKey: string }) {
       {!attempt ? <>
         <small>DIAGNOSTIC · {questions.length} QUESTIONS · {minutes} MINUTES</small>
         <h1>Placement readiness</h1>
-        <p>Check your fundamentals and get three or fewer focused practice tasks. No sign-in required.</p>
+        <p>Check your fundamentals and get up to three focused practice tasks. No sign-in required.</p>
         <div className={styles.grid}>{sections.map(section => <section key={section.name} className={styles.panel}>
           <small>{section.topics.reduce((n, t) => n + t.items.length, 0)} questions · {section.minutes} min suggested</small>
           <h2>{section.name}</h2>
