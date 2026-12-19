@@ -1,0 +1,92 @@
+{
+  "id": "longest-k-distinct-stretch",
+  "track": "DSA",
+  "topic": "Sliding window",
+  "title": "Longest stretch with at most k distinct values",
+  "level": "Medium",
+  "prompt": "A sensor logs a reading code every minute as an integer list, values. Given a nonnegative integer k, return the length of the longest contiguous stretch of readings that contains at most k distinct codes. The list can be empty, and k can be 0, in which case no nonempty stretch qualifies. The list has at most 100,000 readings.",
+  "hint": "Keep a window that always holds at most k distinct values. When adding the next value breaks that, drop values from the left until it holds again.",
+  "explanation": "Slide a window [left, right] across the list while a frequency map counts how often each value occurs inside it, so the number of keys in the map is the distinct count. Move right one step at a time and add values[right]. While the map has more than k keys, remove values[left], deleting its key when its count reaches zero, and move left forward. After shrinking, the window is valid and is the longest valid stretch ending at right, because any longer stretch ending there would still contain the extra distinct value. Record its length if it beats the best so far. Each index enters and leaves the window at most once, and k = 0 or an empty list naturally gives 0 because the window is always shrunk back to empty. For example, [1, 2, 1, 2, 3] with k = 2 keeps [1, 2, 1, 2] (length 4) before the 3 forces the left edge past [1, 2, 1], leaving [2, 3].",
+  "complexity": "O(n) time · O(k) auxiliary space for the frequency map",
+  "code": "def solve(values, k):\n    counts = {}\n    left = 0\n    best = 0\n    for right, value in enumerate(values):\n        counts[value] = counts.get(value, 0) + 1\n        while len(counts) > k:\n            leaving = values[left]\n            counts[leaving] -= 1\n            if counts[leaving] == 0:\n                del counts[leaving]\n            left += 1\n        best = max(best, right - left + 1)\n    return best",
+  "examples": [
+    [
+      [
+        [
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      4
+    ],
+    [
+      [
+        [
+          1,
+          2,
+          3,
+          2,
+          2
+        ],
+        2
+      ],
+      4
+    ],
+    [
+      [
+        [
+          4,
+          4,
+          4
+        ],
+        1
+      ],
+      3
+    ],
+    [
+      [
+        [
+          1,
+          1,
+          2,
+          3,
+          2,
+          2
+        ],
+        2
+      ],
+      4
+    ],
+    [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        0
+      ],
+      0
+    ],
+    [
+      [
+        [],
+        3
+      ],
+      0
+    ],
+    [
+      [
+        [
+          7
+        ],
+        1
+      ],
+      1
+    ]
+  ]
+}
