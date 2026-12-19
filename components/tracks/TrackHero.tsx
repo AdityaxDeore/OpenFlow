@@ -15,23 +15,33 @@ export function TrackHero({ track, topicCount, exerciseCount }: Props) {
 
   return (
     <header className={styles.hero}>
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <ol className={styles.breadcrumbList}>
-          <li>
-            <Link className={styles.breadcrumbLink} href="/tracks">
-              Learning tracks
-            </Link>
-          </li>
-          <li aria-hidden="true" className={styles.separator}>
-            /
-          </li>
-          <li>
-            <span aria-current="page" className={styles.current}>
-              {track.title}
-            </span>
-          </li>
-        </ol>
-      </nav>
+      <div className={styles.navigation}>
+        <Link className={styles.homeLink} href="/">
+          <span className={styles.homeIcon}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M19 12H5m7 7-7-7 7-7" />
+            </svg>
+          </span>
+          Back to home
+        </Link>
+        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+          <ol className={styles.breadcrumbList}>
+            <li>
+              <Link className={styles.breadcrumbLink} href="/tracks">
+                Learning tracks
+              </Link>
+            </li>
+            <li aria-hidden="true" className={styles.separator}>
+              /
+            </li>
+            <li>
+              <span aria-current="page" className={styles.current}>
+                {track.title}
+              </span>
+            </li>
+          </ol>
+        </nav>
+      </div>
 
       <div className={styles.header}>
         <span className={styles.icon}>

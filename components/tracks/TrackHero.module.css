@@ -1,10 +1,80 @@
 .hero {
+  --track-accent: var(--accent);
   margin-bottom: 2.5rem;
 }
 
-.breadcrumb {
+/* Match TrackGrid's existing accents without changing the rest of the page. */
+:global(.track-page.track-dsa) .hero {
+  --track-accent: #93c5fd;
+}
+
+:global(.track-page.track-aptitude) .hero {
+  --track-accent: #d8b4fe;
+}
+
+:global(.track-page.track-cs-fundamentals) .hero {
+  --track-accent: #86efac;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
   margin-bottom: 1.25rem;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.homeIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex-shrink: 0;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--track-accent) 12%, var(--bg));
+  color: var(--track-accent);
+}
+
+.homeIcon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.homeLink:hover {
+  border-color: var(--track-accent);
+  background: color-mix(in srgb, var(--track-accent) 7%, var(--surface));
+}
+
+.homeLink:focus-visible {
+  outline: 3px solid var(--track-accent);
+  outline-offset: 4px;
+}
+
+.breadcrumb {
+  min-width: 0;
   font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeLink {
+    transition: none;
+  }
 }
 
 .breadcrumbList {
