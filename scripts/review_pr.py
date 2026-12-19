@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json
 import os
+import sys
 from pathlib import Path
 import re
 import subprocess
@@ -94,7 +95,11 @@ def scoring_notes(pr, repo, fetch):
     issue_wocs = any(
         "wocs" in {name.casefold() for name in labels} for _, labels in issues
     )
-    candidate = pr_wocs or issue_wocs
+    candidate = (
+        pr_wocs
+        or issue_wocs
+        or any(name.casefold() in LEVEL_LABELS for name in names)
+    )
     if not candidate:
         if unavailable:
             return ["WOCS status unclear: the PR has no wocs label and linked issue lookup was "
@@ -192,6 +197,22 @@ def catalog(base):
         records[path] = data
     return records, changed & records.keys(), errors, len(changed - files)
 
+def scoring_summary(pr, repo, fetch_issue):
+    """Format the standalone, read-only scoring report."""
+    lines = [
+        "## WOCS scoring readiness",
+        "Label-change event: advisory only.",
+        *("- " + note for note in scoring_notes(pr, repo, fetch_issue)),
+    ]
+
+    if len(linked(pr, repo)) > 5:
+        lines.append(
+            "- Only the first five linked issues were checked; "
+            "WOCS candidate detection and level comparisons "
+            "may be incomplete."
+        )
+
+    return lines
 
 def main():
     pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["pull_request"]
@@ -204,6 +225,19 @@ def main():
         })
         with urlopen(request, timeout=5) as response:
             return json.load(response)
+
+    def fetch_issue(number):
+        return fetch(f"issues/{number}")
+
+    if sys.argv[1:] == ["--scoring-only"]:
+        lines = scoring_summary(pr, repo, fetch_issue)
+        summary = "\n".join(lines) + "\n"
+        print(summary)
+        with open(
+            os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8"
+        ) as output:
+            output.write(summary)
+        return 0
 
     records, changed, invalid, removed = catalog(pr["base"]["sha"])
     errors, warnings = review(records, changed)

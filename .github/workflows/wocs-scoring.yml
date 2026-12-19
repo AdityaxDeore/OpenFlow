@@ -1,0 +1,24 @@
+
+name: WOCS Scoring Readiness
+
+on:
+  pull_request:
+    types: [labeled, unlabeled]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  scoring-readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Report WOCS scoring readiness
+        run: python3 -I scripts/review_pr.py --scoring-only
+        env:
+          GH_TOKEN: ${{ github.token }}

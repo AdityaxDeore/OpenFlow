@@ -1,7 +1,8 @@
 import unittest
 from urllib.error import HTTPError
+from pathlib import Path
 
-from scripts.review_pr import issue_notes, overlap_notes, references, review, scoring_notes
+from scripts.review_pr import issue_notes, overlap_notes, references, review, scoring_notes, scoring_summary
 
 
 class ReviewTest(unittest.TestCase):
@@ -40,12 +41,14 @@ class ReviewTest(unittest.TestCase):
             raise TimeoutError
 
         pr = {"title": "Docs", "body": None}
-        self.assertIn("No local issue", issue_notes(pr, "owner/repo", offline)[0])
+        self.assertIn("No local issue", issue_notes(
+            pr, "owner/repo", offline)[0])
         pr["body"] = "Refs #42"
         self.assertIn("unavailable", issue_notes(pr, "owner/repo", offline)[0])
 
     def test_duplicate_against_base_and_within_pr(self):
-        q = {"prompt": "Pick one", "options": ["A", "B", "C", "D"], "answer": 0}
+        q = {"prompt": "Pick one", "options": [
+            "A", "B", "C", "D"], "answer": 0}
         records = {"one": q, "two": dict(q, title="Renamed")}
         for changed in [{"one"}, {"one", "two"}]:
             self.assertEqual(len(review(records, changed)[0]), 1)
@@ -144,3 +147,82 @@ class ReviewTest(unittest.TestCase):
         errors, warnings = review(records, set(records))
         self.assertFalse(errors)
         self.assertEqual(len(warnings), 3)
+
+
+class ScoringReadinessTest(unittest.TestCase):
+    REPO = "owner/repo"
+
+    def pr(self, labels=(), body="WOCS contribution", **updates):
+        result = {
+            "number": 42,
+            "title": "Improve review",
+            "body": body,
+            "user": {"login": "contributor", "type": "User"},
+            "author_association": "CONTRIBUTOR",
+            "labels": [{"name": label} for label in labels],
+        }
+        result.update(updates)
+        return result
+
+    def notes(self, pr, issues=None):
+        issues = issues or {}
+        return "\n".join(
+            scoring_notes(pr, self.REPO, lambda n: issues[n])
+        )
+
+    def test_unchanged_template_does_not_imply_wocs(self):
+        template_path = (
+            Path(__file__).resolve().parents[1]
+            / ".github"
+            / "PULL_REQUEST_TEMPLATE.md"
+        )
+        template = template_path.read_text(encoding="utf-8")
+
+        report = self.notes(self.pr([], body=template))
+
+        self.assertIn("Not a WOCS candidate", report)
+
+    def test_level_label_identifies_missing_wocs(self):
+        report = self.notes(
+            self.pr(["level 2"], body="Improve catalog validation")
+        )
+
+        self.assertIn(
+            "missing the exact lowercase 'wocs'",
+            report,
+        )
+
+    def test_scoring_summary_warns_when_issue_lookup_is_bounded(self):
+        pr = self.pr(
+            ["wocs", "level 2"],
+            body="Refs #1 #2 #3 #4 #5 #6",
+        )
+
+        checked = []
+
+        def fetch_issue(number):
+            checked.append(number)
+            return {
+                "labels": [
+                    {"name": "wocs"},
+                    {"name": "level 2"},
+                ]
+            }
+
+        report = "\n".join(
+            scoring_summary(pr, self.REPO, fetch_issue)
+        )
+
+        # Preserve the existing five-issue lookup limit.
+        self.assertEqual(checked, [1, 2, 3, 4, 5])
+
+        # Explicitly disclose incomplete scoring comparison.
+        self.assertIn(
+            "Only the first five linked issues were checked",
+            report,
+        )
+        self.assertIn(
+            "candidate detection and level comparisons "
+            "may be incomplete",
+            report,
+        )
